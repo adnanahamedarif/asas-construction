@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | ASAS Construction & Consultancy</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    .nav-link { position: relative; }
+    .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #f97316; transition: width 0.3s; }
+    .nav-link:hover:after { width: 100%; }
+    .bg-orange-custom { background-color: #f97316; }
+    .text-orange-custom { color: #f97316; }
+    .logo-hover:hover { transform: scale(1.02); transition: transform 0.3s ease; }
+    .project-card:hover .project-img { transform: scale(1.05); }
+    .project-card:hover { box-shadow: 0 25px 30px -10px rgba(0,0,0,0.15); transform: translateY(-4px); }
+    .project-card { transition: all 0.3s ease; }
+    .filter-btn.active { background-color: #f97316; color: white; border-color: #f97316; }
+    .status-badge { position: absolute; top: 12px; right: 12px; z-index: 10; }
+    .tab-btn.active { background-color: #f97316; color: white; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="bg-black/90 backdrop-blur-md shadow-lg fixed w-full z-50">
+    <div class="container mx-auto px-5 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center space-x-2 logo-hover transition">
+        <img src="assets/images/logo.jpeg" alt="ASAS Logo" width="52" height="42" class="object-contain rounded-lg" />
+        <div class="flex flex-col leading-tight">
+          <span class="text-xl font-extrabold tracking-tight text-white">ASAS</span>
+          <span class="text-[15px] font-semibold text-orange-500 tracking-wider">CONSTRUCTION & CONSULTANCY</span>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-white">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="projects.html" class="nav-link text-orange-custom">Projects</a>
+        <a href="gallery.html" class="nav-link">Photo Gallery</a>
+        <a href="learning.html" class="nav-link">Learning</a>
+        <a href="career.html" class="nav-link">Career</a>
+        <a href="#contact" class="nav-link">Contact Us</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-block bg-orange-custom text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:bg-orange-600 transition">Get a Quote</a>
+        <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl focus:outline-none">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-black/90 backdrop-blur-md border-t border-white/10 py-4 px-5 flex flex-col space-y-1 text-sm font-semibold text-white shadow-lg">
+      <a href="index.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Home</a>
+      <a href="about.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">About Us</a>
+      <a href="services.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Services</a>
+      <a href="projects.html" class="text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Projects</a>
+      <a href="gallery.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Photo Gallery</a>
+      <a href="learning.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Learning</a>
+      <a href="career.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Career</a>
+      <a href="contact.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Contact Us</a>
+      <a href="contact.html" class="mt-3 bg-orange-custom text-white text-center px-4 py-2 rounded-full hover:bg-orange-600 transition">Get a Quote</a>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <section class="pt-32 pb-20 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon fill="#ffffff" points="0,100 100,0 100,100" />
+      </svg>
+    </div>
+    <div class="container mx-auto px-5 relative z-10 text-center">
+      <span class="inline-block bg-orange-custom text-white text-xs font-bold px-4 py-1 rounded-full mb-4 tracking-wider uppercase">Our Portfolio</span>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
+        Projects that <span class="text-orange-custom">speak</span> for us.
+      </h1>
+      <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto">
+        From ongoing builds to completed landmarks — every project reflects our commitment to responsible engineering and enduring quality.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======= STATS BAR ======= -->
+  <section class="py-8 bg-white border-b border-gray-100">
+    <div class="container mx-auto px-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <div class="text-3xl font-extrabold text-orange-custom" id="statAll">0</div>
+          <div class="text-sm text-gray-500 font-medium">Total Projects</div>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold text-orange-custom" id="statOngoing">0</div>
+          <div class="text-sm text-gray-500 font-medium">Ongoing</div>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold text-orange-custom" id="statUpcoming">0</div>
+          <div class="text-sm text-gray-500 font-medium">Upcoming</div>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold text-orange-custom" id="statCompleted">0</div>
+          <div class="text-sm text-gray-500 font-medium">Completed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PROJECTS SECTION ======= -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-5">
+
+      <!-- Tabs: All / Ongoing / Completed -->
+      <div class="flex flex-wrap justify-center gap-4 mb-6">
+        <button class="tab-btn active px-6 py-2 rounded-full  font-bold border border-gray-300 bg-white text-gray-700 transition" data-status="all">All Projects</button>
+        <button class="tab-btn px-6 py-2 rounded-full font-bold border border-gray-300 bg-white text-gray-700 transition" data-status="ongoing">Ongoing</button>
+        <button class="tab-btn px-6 py-2 rounded-full font-bold border border-gray-300 bg-white text-gray-700 transition" data-status="upcoming">Upcoming</button>
+        <button class="tab-btn px-6 py-2 rounded-full font-bold border border-gray-300 bg-white text-gray-700 transition" data-status="completed">Completed</button>
+      </div>
+
+     
+      <!-- Grid -->
+      <div id="projectGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="col-span-full text-center py-12 text-gray-500" id="projectLoading">
+          <i class="fas fa-spinner fa-spin text-3xl mb-3 text-orange-custom"></i>
+          <p>Loading projects...</p>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="hidden text-center py-12 text-gray-500">
+        <i class="fas fa-folder-open text-4xl mb-3 text-gray-300"></i>
+        <p>No projects match the selected filters.</p>
+      </div>
+
+      <div id="projectError" class="hidden text-center py-12 text-red-500">
+        <i class="fas fa-triangle-exclamation text-3xl mb-3"></i>
+        <p>Unable to load projects right now. Please try again later.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= CTA ======= -->
+  <section class="py-20 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon fill="#ffffff" points="0,100 100,0 100,100" />
+      </svg>
+    </div>
+    <div class="container mx-auto px-5 relative z-10 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Have a project in mind?</h2>
+      <p class="text-blue-100 mb-8 max-w-2xl mx-auto text-lg">Let's turn your vision into a lasting structure. Reach out and our team will guide you from concept to completion.</p>
+      <a href="contact.html" class="inline-block bg-orange-custom hover:bg-orange-600 text-white px-8 py-3 rounded-full font-bold shadow-lg transition">
+        Start Your Project
+      </a>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="container mx-auto px-5">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <a href="index.html" class="flex items-center space-x-2 logo-hover transition mb-3">
+            <img src="assets/images/logo.jpeg" alt="ASAS Logo" width="42" height="34" class="object-contain rounded-lg brightness-0 invert">
+            <span class="text-xl font-extrabold text-white">ASAS<span class="text-orange-custom">.</span></span>
+          </a>
+          <p class="text-sm text-gray-400">Ultimate Dream Maker. Building confidence, creating value, shaping possibilities since 2025.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-orange-custom transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-orange-custom transition">About Us</a></li>
+            <li><a href="services.html" class="hover:text-orange-custom transition">Services</a></li>
+            <li><a href="projects.html" class="hover:text-orange-custom transition">Projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li>Architectural Design</li>
+            <li>Structural Design</li>
+            <li>Construction Consultancy</li>
+            <li>Estimating & Costing</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Follow Us</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
+        © 2025 ASAS Construction & Consultancy. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======= SCRIPTS ======= -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Load projects from the ASAS backend.
+    const API_BASE_URL = 'http://127.0.0.1:5000';
+    const API_URL = `${API_BASE_URL}/api/projects`;
+    const projectGrid = document.getElementById('projectGrid');
+    const emptyState = document.getElementById('emptyState');
+    const projectError = document.getElementById('projectError');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    let allProjects = [];
+    let activeStatus = 'all';
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, function (character) {
+        const characters = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        };
+        return characters[character];
+      });
+    }
+
+    // Convert backend upload paths into full URLs.
+    function getImageUrl(imagePath) {
+      if (!imagePath) return '';
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+      }
+      return `${API_BASE_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+    }
+
+    function getStatusClass(status) {
+      if (status === 'Completed') {
+        return 'bg-green-500 text-white';
+      }
+      if (status === 'Upcoming') {
+        return 'bg-blue-500 text-white';
+      }
+      return 'bg-yellow-400 text-yellow-900';
+    }
+
+    function updateProjectStats(projects) {
+      document.getElementById('statAll').textContent = projects.length;
+      document.getElementById('statOngoing').textContent =
+        projects.filter(project => project.status === 'Ongoing').length;
+      document.getElementById('statUpcoming').textContent =
+        projects.filter(project => project.status === 'Upcoming').length;
+      document.getElementById('statCompleted').textContent =
+        projects.filter(project => project.status === 'Completed').length;
+    }
+
+    function renderProjects() {
+      const filteredProjects = activeStatus === 'all'
+        ? allProjects
+        : allProjects.filter(project =>
+            String(project.status || '').toLowerCase() === activeStatus
+          );
+
+      projectGrid.innerHTML = '';
+
+      if (filteredProjects.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      filteredProjects.forEach(project => {
+        const status = escapeHTML(project.status || 'Ongoing');
+        const category = escapeHTML(project.category || 'Project');
+        const title = escapeHTML(project.title || 'Untitled Project');
+        const location = escapeHTML(project.location || 'Location not provided');
+        const description = escapeHTML(project.description || '');
+        // Support both the main image field and the multiple-images array.
+        const imagePath = project.image || (Array.isArray(project.images) ? project.images[0] : '');
+        const image = imagePath ? escapeHTML(getImageUrl(imagePath)) : '';
+
+        const card = document.createElement('a');
+        card.href = `project-details.html?id=${encodeURIComponent(project._id)}`;
+        card.setAttribute('aria-label', `View details for ${title}`);
+        card.className = 'project-card block relative bg-white rounded-2xl overflow-hidden shadow-sm';
+        card.innerHTML = `
+          <span class="status-badge ${getStatusClass(project.status)} text-xs font-bold px-3 py-1 rounded-full">
+            ${status}
+          </span>
+          <div class="overflow-hidden h-64 bg-gray-100">
+            ${image
+              ? `<img src="${image}" alt="${title}" class="project-img w-full h-full object-cover transition duration-500" loading="lazy" onerror="this.style.display='none';">`
+              : `<div class="w-full h-full flex items-center justify-center text-gray-300"><i class="fas fa-building text-6xl"></i></div>`
+            }
+          </div>
+          <div class="p-6">
+            <span class="inline-block bg-orange-100 text-orange-custom text-xs font-bold px-3 py-1 rounded-full mb-3">
+              ${category}
+            </span>
+            <h3 class="text-xl font-bold mb-2">${title}</h3>
+            <p class="text-sm text-gray-500">
+              <i class="fas fa-map-marker-alt text-orange-custom mr-1"></i>${location}
+            </p>
+            ${description ? `<p class="text-sm text-gray-600 mt-3">${description}</p>` : ''}
+          </div>
+        `;
+        projectGrid.appendChild(card);
+      });
+    }
+
+    async function loadProjects() {
+      projectError.classList.add('hidden');
+      emptyState.classList.add('hidden');
+      projectGrid.innerHTML = `
+        <div class="col-span-full text-center py-12 text-gray-500">
+          <i class="fas fa-spinner fa-spin text-3xl mb-3 text-orange-custom"></i>
+          <p>Loading projects...</p>
+        </div>
+      `;
+
+      try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error('Could not load projects.');
+        }
+
+        const data = await response.json();
+        allProjects = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.projects) ? data.projects : []);
+
+        updateProjectStats(allProjects);
+        renderProjects();
+      } catch (error) {
+        console.error('Project loading error:', error);
+        projectGrid.innerHTML = '';
+        projectError.classList.remove('hidden');
+      }
+    }
+
+    tabBtns.forEach(button => {
+      button.addEventListener('click', () => {
+        tabBtns.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        activeStatus = button.dataset.status;
+        renderProjects();
+      });
+    });
+
+    loadProjects();
+  </script>
+  <script src="page-animations.js"></script>
+</body>
+</html>

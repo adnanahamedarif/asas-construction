@@ -1,0 +1,3263 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | ASAS Construction & Consultancy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      font-family: Inter, sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+    }
+
+    .brand-orange {
+      background: #F26522;
+    }
+
+    .text-brand-orange {
+      color: #F26522;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+      background: rgba(242, 101, 34, .16);
+      color: #fff;
+    }
+
+    .sidebar-link.active {
+      border-left: 3px solid #F26522;
+    }
+
+    .sidebar-link i {
+      width: 18px;
+      text-align: center;
+    }
+
+    .stat-card {
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, .08);
+    }
+
+    @media (max-width: 767px) {
+      #sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+      }
+
+      #sidebar.open {
+        transform: translateX(0);
+      }
+
+      #sidebar-overlay.show {
+        display: block;
+      }
+    }
+
+    /* Dashboard collapsible sections */
+    .dashboard-collapse {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .dashboard-collapse>summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      list-style: none;
+      padding: 15px 18px;
+      background: #fff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .dashboard-collapse>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .dashboard-collapse>summary:hover {
+      background: #f8fafc;
+    }
+
+    .dashboard-collapse>summary .collapse-chevron {
+      color: #94a3b8;
+      transition: transform .2s ease;
+      flex: 0 0 auto;
+    }
+
+    .dashboard-collapse[open]>summary {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dashboard-collapse[open]>summary .collapse-chevron {
+      transform: rotate(180deg);
+    }
+
+    .dashboard-collapse-content {
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .dashboard-collapse-content> :first-child {
+      margin-top: 0;
+    }
+
+    @media (max-width: 767px) {
+      .dashboard-collapse-content {
+        padding: 12px;
+      }
+
+      .dashboard-collapse>summary {
+        padding: 14px;
+      }
+    }
+  </style>
+
+  <style id="dashboard-layout-fix">
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-width: 320px;
+    }
+
+    body>div.min-h-screen.md\:pl-64 {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    main {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    main>section,
+    main>section>*,
+    #about-content,
+    #home-content,
+    #aboutContentForm,
+    #homeContentForm {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    #aboutContentForm details,
+    #aboutContentForm details>div,
+    #home-content details,
+    #home-content details>div {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    #aboutContentForm .grid,
+    #home-content .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #aboutContentForm input,
+    #aboutContentForm textarea,
+    #home-content input,
+    #home-content textarea,
+    .hc-input {
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 767px) {
+      main {
+        padding: 16px !important;
+      }
+
+      #aboutContentForm .grid,
+      #home-content .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #aboutContentForm summary {
+        padding: 14px;
+      }
+
+      #aboutContentForm details>div {
+        padding: 14px;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="min-h-screen text-slate-800">
+
+  <!-- Mobile overlay -->
+  <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-slate-950/50 md:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-950 text-white">
+    <div class="flex h-20 items-center justify-between border-b border-white/10 px-5">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/images/logo.jpeg" alt="ASAS Logo" class="h-10 w-11 rounded object-contain">
+        <div>
+          <p class="text-lg font-extrabold tracking-wide">ASAS <span class="text-orange-400">ADMIN</span></p>
+          <p class="text-[10px] tracking-widest text-slate-400">CONTROL PANEL</p>
+        </div>
+      </a>
+      <button id="close-sidebar" class="text-xl text-slate-400 hover:text-white md:hidden" aria-label="Close menu"><i
+          class="fas fa-xmark"></i></button>
+    </div>
+
+    <div class="px-4 pt-6">
+      <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-slate-500">Main Menu</p>
+      <nav class="space-y-1">
+        <a href="dashboard.html" class="sidebar-link active"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a href="#projects" class="sidebar-link"><i class="fas fa-building"></i> Projects</a>
+        <a href="#home-content" class="sidebar-link"><i class="fas fa-house"></i> Home Page Content</a><a
+          href="#about-content" class="sidebar-link"><i class="fas fa-circle-info"></i> About Page Content</a>
+        <a href="#services" class="sidebar-link"><i class="fas fa-screwdriver-wrench"></i> Services</a>
+        <a href="#gallery" class="sidebar-link"><i class="fas fa-images"></i> Photo Gallery</a>
+        <a href="#messages" class="sidebar-link"><i class="fas fa-envelope"></i> Messages <span id="unreadMessageBadge"
+            class="ml-auto hidden rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-bold text-white">0</span></a>
+        <a href="#team" class="sidebar-link"><i class="fas fa-users"></i> Team Members</a>
+      </nav>
+    </div>
+
+    <div class="px-4 pt-7">
+      <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-slate-500">Website</p>
+      <nav class="space-y-1">
+        <a href="#settings" class="sidebar-link"><i class="fas fa-gear"></i> Company Settings</a>
+        <a href="#admin-account" class="sidebar-link"><i class="fas fa-user-shield"></i> Admin Account</a>
+        <a href="../index.html" target="_blank" rel="noopener" class="sidebar-link"><i
+            class="fas fa-arrow-up-right-from-square"></i> View Website</a>
+      </nav>
+    </div>
+
+    <div class="mt-auto border-t border-white/10 p-4">
+      <div class="mb-3 flex items-center gap-3 rounded-xl bg-white/5 p-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 font-bold text-white">A</div>
+        <div class="min-w-0">
+          <p class="truncate text-sm font-semibold text-white">Administrator</p>
+          <p class="text-xs text-slate-400">Admin Account</p>
+        </div>
+      </div>
+      <button type="button" onclick="adminLogout()"
+        class="sidebar-link w-full text-left text-red-300 hover:bg-red-500/10 hover:text-red-200"><i
+          class="fas fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="min-h-screen md:pl-64">
+    <!-- TOPBAR -->
+    <header
+      class="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <button id="open-sidebar"
+          class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 md:hidden"
+          aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        <div>
+          <h1 class="text-lg font-extrabold text-slate-900 sm:text-xl">Dashboard</h1>
+          <p class="hidden text-xs text-slate-500 sm:block">Welcome back! Here's what's happening with your website.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#messages"
+          class="relative flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50"
+          aria-label="Notifications">
+          <i class="far fa-bell"></i><span
+            class="absolute right-2 top-2 h-2 w-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
+        </a>
+        <div class="hidden text-right sm:block">
+          <p class="text-sm font-bold text-slate-800">Administrator</p>
+          <p class="text-xs text-slate-500">Super Admin</p>
+        </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold text-brand-orange">A
+        </div>
+      </div>
+    </header>
+
+    <main class="space-y-7 p-4 sm:p-6 lg:p-8 w-full min-w-0">
+      <!-- WELCOME -->
+      <section
+        class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 p-6 text-white shadow-lg sm:p-8">
+        <div class="absolute -right-8 -top-16 h-64 w-64 rounded-full border-[28px] border-orange-500/10"></div>
+        <div class="relative">
+          <p class="mb-2 text-xs font-bold uppercase tracking-[.2em] text-orange-400">ASAS Construction &amp;
+            Consultancy</p>
+          <h2 class="text-2xl font-extrabold sm:text-3xl">Welcome to your Admin Panel</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">Manage your website content, project
+            portfolio, gallery and customer inquiries from one place.</p>
+          <a href="../index.html" target="_blank" rel="noopener"
+            class="mt-5 inline-flex items-center gap-2 rounded-full bg-orange-custom px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600">View
+            Live Website <i class="fas fa-arrow-up-right-from-square text-xs"></i></a>
+        </div>
+      </section>
+
+      <!-- OVERVIEW: LIVE DATA -->
+      <section id="overviewSection">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Overview</h2>
+            <p class="text-xs text-slate-500">Live summary from your website data</p>
+          </div>
+          <span id="overviewStatus"
+            class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">Loading...</span>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="stat-card rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between"><span class="text-sm font-medium text-slate-500">Total
+                Projects</span><span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><i
+                  class="fas fa-building"></i></span></div>
+            <p id="overviewTotalProjects" class="mt-4 text-3xl font-extrabold text-slate-900">—</p>
+            <p class="mt-1 text-xs text-slate-500">Portfolio entries</p>
+          </div>
+          <div class="stat-card rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between"><span class="text-sm font-medium text-slate-500">Gallery
+                Images</span><span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600"><i
+                  class="fas fa-images"></i></span></div>
+            <p id="overviewGalleryImages" class="mt-4 text-3xl font-extrabold text-slate-900">—</p>
+            <p class="mt-1 text-xs text-slate-500">Uploaded images</p>
+          </div>
+          <div class="stat-card rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between"><span class="text-sm font-medium text-slate-500">New
+                Messages</span><span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-brand-orange"><i
+                  class="fas fa-envelope"></i></span></div>
+            <p id="overviewNewMessages" class="mt-4 text-3xl font-extrabold text-slate-900">—</p>
+            <p class="mt-1 text-xs text-slate-500">Awaiting review</p>
+          </div>
+          <div class="stat-card rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between"><span
+                class="text-sm font-medium text-slate-500">Services</span><span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-600"><i
+                  class="fas fa-screwdriver-wrench"></i></span></div>
+            <p id="overviewServices" class="mt-4 text-3xl font-extrabold text-slate-900">—</p>
+            <p class="mt-1 text-xs text-slate-500">Listed services</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK ACTIONS -->
+      <section id="quickActionsSection">
+        <div class="mb-4">
+          <h2 class="text-lg font-extrabold text-slate-900">Quick Actions</h2>
+          <p class="text-xs text-slate-500">Shortcuts to common content management tasks</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <a href="#projects"
+            class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"><span
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-brand-orange"><i
+                class="fas fa-plus"></i></span><span><b class="block text-sm">Add Project</b><small
+                class="text-xs text-slate-500">Create a portfolio entry</small></span></a>
+          <a href="#gallery"
+            class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"><span
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600"><i
+                class="fas fa-cloud-arrow-up"></i></span><span><b class="block text-sm">Upload Images</b><small
+                class="text-xs text-slate-500">Add gallery photos</small></span></a>
+          <a href="#services"
+            class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"><span
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><i
+                class="fas fa-list-check"></i></span><span><b class="block text-sm">Manage Services</b><small
+                class="text-xs text-slate-500">Edit service information</small></span></a>
+          <a href="#messages"
+            class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-orange-300 hover:shadow-sm"><span
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-green-600"><i
+                class="fas fa-inbox"></i></span><span><b class="block text-sm">View Messages</b><small
+                class="text-xs text-slate-500">Review customer inquiries</small></span></a>
+        </div>
+      </section>
+
+
+      <!-- PROJECT MANAGEMENT -->
+      <section id="projects" class="space-y-5" data-collapse-label="Projects Management">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Projects Management</h2>
+            <p class="mt-1 text-sm text-slate-500">Add, update and remove projects stored in MongoDB.</p>
+          </div>
+          <button id="showProjectFormBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">
+            <i class="fas fa-plus"></i> Add New Project
+          </button>
+        </div>
+
+        <div id="projectFormPanel" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div class="mb-5 flex items-center justify-between">
+            <div>
+              <h3 id="projectFormTitle" class="text-lg font-extrabold text-slate-900">Add New Project</h3>
+              <p class="text-xs text-slate-500">Fields marked * are required.</p>
+            </div>
+            <button id="cancelProjectFormBtn" type="button"
+              class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close form"><i
+                class="fas fa-xmark"></i></button>
+          </div>
+
+          <form id="projectForm" class="grid gap-4 md:grid-cols-2">
+            <input type="hidden" id="projectId">
+            <div>
+              <label for="projectTitle" class="mb-1.5 block text-sm font-semibold text-slate-700">Project Title
+                *</label>
+              <input id="projectTitle" required maxlength="150"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                placeholder="e.g. Residential Building">
+            </div>
+            <div>
+              <label for="projectLocation" class="mb-1.5 block text-sm font-semibold text-slate-700">Location *</label>
+              <input id="projectLocation" required maxlength="150"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                placeholder="e.g. Uttara, Dhaka">
+            </div>
+            <div>
+              <label for="projectCategory" class="mb-1.5 block text-sm font-semibold text-slate-700">Category *</label>
+              <input id="projectCategory" required maxlength="100"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                placeholder="e.g. Residential">
+            </div>
+            <div>
+              <label for="projectStatus" class="mb-1.5 block text-sm font-semibold text-slate-700">Status</label>
+              <select id="projectStatus"
+                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100">
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label for="projectImages" class="mb-1.5 block text-sm font-semibold text-slate-700">Project
+                Images</label>
+              <input id="projectImages" type="file" accept="image/jpeg,image/png,image/webp" multiple
+                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100">
+              <p class="mt-1 text-xs text-slate-400">Select up to 10 JPG, PNG or WEBP images. Maximum 5 MB per image.
+              </p>
+              <div id="existingImagesWrap" class="hidden mt-4">
+                <p class="mb-2 text-sm font-semibold text-slate-700">Currently saved images</p>
+                <div id="existingImagesPreview" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+                <p class="mt-2 text-xs text-slate-400">New images will be added to the existing images when you update
+                  this project.</p>
+              </div>
+              <div id="newImagesPreview" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+              <p id="imageSelectionInfo" class="mt-2 text-xs text-slate-500" aria-live="polite"></p>
+            </div>
+            <div class="md:col-span-2">
+              <label for="projectDescription" class="mb-1.5 block text-sm font-semibold text-slate-700">Description
+                *</label>
+              <textarea id="projectDescription" required rows="4" maxlength="3000"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                placeholder="Write a short description of this project..."></textarea>
+            </div>
+            <label class="flex items-center gap-2 text-sm text-slate-700 md:col-span-2">
+              <input id="projectFeatured" type="checkbox"
+                class="h-4 w-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+              Feature this project
+            </label>
+            <div class="flex flex-wrap gap-3 md:col-span-2">
+              <button id="saveProjectBtn" type="submit"
+                class="rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">Save
+                Project</button>
+              <button id="cancelProjectBtn" type="button"
+                class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="projectNotice" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+        <div class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+          <div class="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="font-extrabold text-slate-900">All Projects</h3>
+              <p id="projectCount" class="mt-1 text-xs text-slate-500">Loading projects...</p>
+            </div>
+            <button id="refreshProjectsBtn" type="button"
+              class="self-start rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 sm:self-auto"><i
+                class="fas fa-rotate mr-1"></i> Refresh</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[760px] text-left text-sm">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                <tr>
+                  <th class="px-5 py-3 font-semibold">Project</th>
+                  <th class="px-5 py-3 font-semibold">Location</th>
+                  <th class="px-5 py-3 font-semibold">Category</th>
+                  <th class="px-5 py-3 font-semibold">Status</th>
+                  <th class="px-5 py-3 text-right font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="5" class="px-5 py-10 text-center text-slate-400">Loading projects...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS + MESSAGES -->
+
+      <!-- DASHBOARD ACTIVITY -->
+      <div class="space-y-4">
+
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Dashboard Activity</h2>
+          <p class="text-xs text-slate-500">Recent projects and customer messages</p>
+        </div>
+
+        <div class="grid gap-6 xl:grid-cols-2">
+
+          <!-- RECENT PROJECTS -->
+          <section id="projects-preview" class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+
+            <div class="flex items-center justify-between border-b border-slate-100 p-5">
+              <div>
+                <h2 class="font-extrabold">Recent Projects</h2>
+                <p id="recentProjectsCount" class="mt-1 text-xs text-slate-500">
+                  Loading recent projects...
+                </p>
+              </div>
+              <a href="#projects" class="text-xs font-bold text-brand-orange hover:underline">
+                Manage Projects
+              </a>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[520px] text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th class="px-5 py-3 font-semibold">Project</th>
+                    <th class="px-5 py-3 font-semibold">Location</th>
+                    <th class="px-5 py-3 font-semibold">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentProjectsTableBody" class="divide-y divide-slate-100">
+                  <tr>
+                    <td colspan="3" class="px-5 py-8 text-center text-slate-400">
+                      Loading recent projects...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- CONTACT MESSAGES -->
+          <section id="messages" class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+
+            <div class="flex flex-col gap-4 border-b border-slate-100 p-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="font-extrabold text-slate-900">Contact Messages</h2>
+                  <p id="messageCount" class="mt-1 text-xs text-slate-500">
+                    Loading messages...
+                  </p>
+                </div>
+
+                <button id="refreshMessagesBtn" type="button"
+                  class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                  <i class="fas fa-rotate mr-1"></i> Refresh
+                </button>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-[1fr_190px]">
+                <input id="messageSearch" type="search" placeholder="Search name, email or message..."
+                  class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-orange-400">
+
+                <select id="messageStatusFilter"
+                  class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
+                  <option value="all">All messages</option>
+                  <option value="unread">Unread</option>
+                  <option value="read">Read</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="messageNotice" class="hidden mx-5 mt-4 rounded-xl px-4 py-3 text-sm" role="status"
+              aria-live="polite"></div>
+
+            <div id="messagesList" class="divide-y divide-slate-100">
+              <div class="p-8 text-center text-sm text-slate-400">
+                Loading messages...
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+      </div>
+
+      <!-- CONTENT MANAGEMENT SECTIONS -->
+      <!-- SERVICES MANAGEMENT -->
+      <section id="services" class="space-y-5" data-collapse-label="Services Management">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Services Management</h2>
+            <p class="mt-1 text-sm text-slate-500">Add, update, publish or hide services stored in MongoDB.</p>
+          </div>
+          <button id="showServiceFormBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">
+            <i class="fas fa-plus"></i> Add New Service
+          </button>
+        </div>
+
+        <div id="serviceFormPanel" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div class="mb-5 flex items-center justify-between">
+            <div>
+              <h3 id="serviceFormTitle" class="text-lg font-extrabold text-slate-900">Add New Service</h3>
+              <p class="text-xs text-slate-500">Fields marked * are required.</p>
+            </div>
+            <button id="cancelServiceFormBtn" type="button"
+              class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close form"><i
+                class="fas fa-xmark"></i></button>
+          </div>
+
+          <form id="serviceForm" class="grid gap-4 md:grid-cols-2">
+            <input type="hidden" id="serviceId">
+            <div>
+              <label for="serviceTitle" class="mb-1.5 block text-sm font-semibold text-slate-700">Service Title
+                *</label>
+              <input id="serviceTitle" required maxlength="150"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                placeholder="e.g. Architectural Design">
+            </div>
+            <div class="md:col-span-2">
+              <label for="serviceDescription" class="mb-1.5 block text-sm font-semibold text-slate-700">Description
+                *</label>
+              <textarea id="serviceDescription" required rows="4" maxlength="2000"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                placeholder="Describe this service..."></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label for="serviceIncludes" class="mb-1.5 block text-sm font-semibold text-slate-700">Services
+                Include</label>
+              <textarea id="serviceIncludes" rows="6" maxlength="5000"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                placeholder="Enter one item per line, e.g.&#10;Architectural Concept Development &amp; Space Planning&#10;Residential &amp; Commercial Building Design"></textarea>
+              <p class="mt-1 text-xs text-slate-400">Write each included service on a separate line.</p>
+            </div>
+            <div>
+              <label for="serviceStatus" class="mb-1.5 block text-sm font-semibold text-slate-700">Status</label>
+              <select id="serviceStatus"
+                class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2 self-end pb-3 text-sm text-slate-700">
+              <input id="serviceFeatured" type="checkbox"
+                class="h-4 w-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+              Feature this service
+            </label>
+            <div class="flex flex-wrap gap-3 md:col-span-2">
+              <button id="saveServiceBtn" type="submit"
+                class="rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">Save
+                Service</button>
+              <button id="cancelServiceBtn" type="button"
+                class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="serviceNotice" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+        <div class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+          <div class="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="font-extrabold text-slate-900">All Services</h3>
+              <p id="serviceCount" class="mt-1 text-xs text-slate-500">Loading services...</p>
+            </div>
+            <button id="refreshServicesBtn" type="button"
+              class="self-start rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 sm:self-auto"><i
+                class="fas fa-rotate mr-1"></i> Refresh</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[760px] text-left text-sm">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                <tr>
+                  <th class="px-5 py-3 font-semibold">Service</th>
+                  <th class="px-5 py-3 font-semibold">Description</th>
+                  <th class="px-5 py-3 font-semibold">Status</th>
+                  <th class="px-5 py-3 font-semibold">Featured</th>
+                  <th class="px-5 py-3 text-right font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="servicesTableBody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="5" class="px-5 py-10 text-center text-slate-400">Loading services...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="space-y-5" data-collapse-label="Gallery Management">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Gallery Management</h2>
+            <p class="mt-1 text-sm text-slate-500">Upload, edit, publish and remove photos shown on the public Photo
+              Gallery page.</p>
+          </div>
+          <button id="showGalleryFormBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">
+            <i class="fas fa-plus"></i> Add Gallery Photo
+          </button>
+        </div>
+
+        <div id="galleryFormPanel" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div class="mb-5 flex items-center justify-between">
+            <div>
+              <h3 id="galleryFormTitle" class="text-lg font-extrabold text-slate-900">Add Gallery Photo</h3>
+              <p class="text-xs text-slate-500">Choose a photo, category and caption. JPG, PNG or WEBP up to 5 MB.</p>
+            </div>
+            <button id="cancelGalleryFormTopBtn" type="button" class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+              aria-label="Close form">
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+          <form id="galleryForm" class="grid min-w-0 gap-4 md:grid-cols-2">
+            <input type="hidden" id="galleryId">
+            <div>
+              <label for="galleryPhotoTitle" class="mb-1.5 block text-sm font-semibold text-slate-700">Photo Title
+                *</label>
+              <input id="galleryPhotoTitle" required maxlength="150"
+                class="w-full min-w-0 rounded-xl border border-slate-200 px-4 py-3 text-sm"
+                placeholder="e.g. Site Inspection">
+            </div>
+            <div>
+              <label for="galleryCategory" class="mb-1.5 block text-sm font-semibold text-slate-700">Category
+                *</label>
+              <select id="galleryCategory" required
+                class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+                <option value="projects">Projects</option>
+                <option value="team">Team & Events</option>
+                <option value="training">Training</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label for="gallerySubtitle" class="mb-1.5 block text-sm font-semibold text-slate-700">Short Caption /
+                Location</label>
+              <input id="gallerySubtitle" maxlength="200"
+                class="w-full min-w-0 rounded-xl border border-slate-200 px-4 py-3 text-sm"
+                placeholder="e.g. Uttara, Dhaka">
+            </div>
+            <div class="md:col-span-2">
+              <label for="galleryImage" class="mb-1.5 block text-sm font-semibold text-slate-700">Photo *</label>
+              <input id="galleryImage" type="file" accept="image/jpeg,image/png,image/webp"
+                class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+              <p class="mt-1 text-xs text-slate-400">When editing, choose a new photo only if you want to replace the
+                current one.</p>
+              <div id="galleryImagePreview" class="mt-3"></div>
+            </div>
+            <div>
+              <label for="galleryStatus" class="mb-1.5 block text-sm font-semibold text-slate-700">Visibility</label>
+              <select id="galleryStatus"
+                class="w-full min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+                <option value="true">Published</option>
+                <option value="false">Hidden</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-3 md:col-span-2">
+              <button id="saveGalleryBtn" type="submit"
+                class="rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">Save
+                Photo</button>
+              <button id="cancelGalleryFormBtn" type="button"
+                class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="galleryNotice" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+        <div class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+          <div class="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="font-extrabold text-slate-900">All Gallery Photos</h3>
+              <p id="galleryCount" class="mt-1 text-xs text-slate-500">Loading photos...</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="galleryCategoryFilter" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
+                <option value="all">All Categories</option>
+                <option value="projects">Projects</option>
+                <option value="team">Team & Events</option>
+                <option value="training">Training</option>
+              </select>
+              <button id="refreshGalleryBtn" type="button"
+                class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fas fa-rotate mr-1"></i> Refresh
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[720px] text-left text-sm">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                <tr>
+                  <th class="px-5 py-3 font-semibold">Photo</th>
+                  <th class="px-5 py-3 font-semibold">Title / Caption</th>
+                  <th class="px-5 py-3 font-semibold">Category</th>
+                  <th class="px-5 py-3 font-semibold">Visibility</th>
+                  <th class="px-5 py-3 text-right font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="galleryTableBody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="5" class="px-5 py-10 text-center text-slate-400">Loading photos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="settings" class="space-y-5" data-collapse-label="Company Settings">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Company Settings</h2>
+          <p class="mt-1 text-sm text-slate-500">Update your company information once. The public Contact page will
+            use these details automatically.</p>
+        </div>
+        <form id="companySettingsForm" class="space-y-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <h3 class="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><i
+                class="fas fa-building text-[#F26522]"></i> Company Information</h3>
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="block text-sm font-semibold text-slate-700">Company Name
+                <input id="settingCompanyName" required maxlength="150"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="ASAS Construction & Consultancy">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">Tagline
+                <input id="settingTagline" maxlength="200"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="The Ultimate Dream Maker">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700 md:col-span-2">Short Contact Description
+                <textarea id="settingDescription" rows="2" maxlength="500"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="A short description shown on Contact page."></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <h3 class="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><i
+                class="fas fa-address-book text-[#F26522]"></i> Contact Information</h3>
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="block text-sm font-semibold text-slate-700">Official Email
+                <input id="settingEmail" type="email" maxlength="150"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="company@example.com">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">Office Hours
+                <input id="settingHours" maxlength="120"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="Sat – Thu, 9:00 AM – 6:00 PM">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">Phone Number 1
+                <input id="settingPhone1" maxlength="30"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="09613 245245">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">Phone Number 2
+                <input id="settingPhone2" maxlength="30"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="01708 676509">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">Phone Number 3
+                <input id="settingPhone3" maxlength="30"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="01931 729320">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">WhatsApp Number (country code, digits only)
+                <input id="settingWhatsapp" maxlength="20"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="8801708676509">
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <h3 class="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><i
+                class="fas fa-location-dot text-[#F26522]"></i> Office Addresses</h3>
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="block text-sm font-semibold text-slate-700">Dhaka Office Address
+                <textarea id="settingDhakaAddress" rows="3" maxlength="400"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"></textarea>
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">Gazipur Office Address
+                <textarea id="settingGazipurAddress" rows="3" maxlength="400"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"></textarea>
+              </label>
+              <label class="block text-sm font-semibold text-slate-700 md:col-span-2">Google Maps Embed URL
+                <input id="settingMapUrl" type="url" maxlength="1000"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="https://www.google.com/maps/embed?...">
+                <span class="mt-1 block text-xs font-normal text-slate-400">Paste the Google Maps Embed URL, not a
+                  normal share link.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <h3 class="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><i
+                class="fas fa-share-nodes text-[#F26522]"></i> Social Media Links</h3>
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="block text-sm font-semibold text-slate-700">Facebook URL
+                <input id="settingFacebook" type="url" maxlength="300"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="https://facebook.com/...">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">LinkedIn URL
+                <input id="settingLinkedin" type="url" maxlength="300"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="https://linkedin.com/...">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">YouTube URL
+                <input id="settingYoutube" type="url" maxlength="300"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="https://youtube.com/...">
+              </label>
+              <label class="block text-sm font-semibold text-slate-700">Instagram URL
+                <input id="settingInstagram" type="url" maxlength="300"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="https://instagram.com/...">
+              </label>
+            </div>
+          </div>
+
+          <div id="companySettingsNotice" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite">
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="saveCompanySettingsBtn" type="submit"
+              class="rounded-xl bg-[#F26522] px-6 py-3 text-sm font-bold text-white hover:bg-orange-600"><i
+                class="fas fa-save mr-2"></i>Save Company Settings</button>
+            <button id="reloadCompanySettingsBtn" type="button"
+              class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"><i
+                class="fas fa-rotate mr-2"></i>Reload Saved Settings</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="home-content" class="space-y-5" data-collapse-label="Home Page Content">
+        <div>
+          <h2 class="text-xl font-extrabold">Home Page Content</h2>
+          <p class="text-sm text-slate-500">Edit homepage information using simple fields. No coding knowledge required.
+          </p>
+        </div>
+        <form id="homeContentForm" class="space-y-5">
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Hero Banner</h3>
+            <label class="hc-label">Small badge<input id="heroBadge" class="hc-input"></label>
+            <label class="hc-label">Heading first part<input id="heroTitle1" class="hc-input"></label>
+            <label class="hc-label">Highlighted word<input id="heroHighlight" class="hc-input"></label>
+            <label class="hc-label">Heading second part<input id="heroTitle2" class="hc-input"></label>
+            <label class="hc-label">Description<textarea id="heroDescription" class="hc-input"
+                rows="3"></textarea></label>
+            <label class="hc-label">Background image URL<input id="heroImage" class="hc-input"
+                placeholder="Paste image URL here"></label>
+            <div class="grid md:grid-cols-2 gap-3"><label class="hc-label">First button text<input id="heroButton1"
+                  class="hc-input"></label><label class="hc-label">Second button text<input id="heroButton2"
+                  class="hc-input"></label></div>
+          </div>
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Statistics</h3>
+            <div class="grid md:grid-cols-3 gap-3">
+              <div><label class="hc-label">Statistic 1<input id="stat1n" class="hc-input" placeholder="5+"><input
+                    id="stat1l" class="hc-input mt-2" placeholder="Founding Members"></label></div>
+              <div><label class="hc-label">Statistic 2<input id="stat2n" class="hc-input" placeholder="6"><input
+                    id="stat2l" class="hc-input mt-2" placeholder="Core Services"></label></div>
+              <div><label class="hc-label">Statistic 3<input id="stat3n" class="hc-input" placeholder="100%"><input
+                    id="stat3l" class="hc-input mt-2" placeholder="Client Commitment"></label></div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">About ASAS</h3>
+            <label class="hc-label">Small heading<input id="aboutEyebrow" class="hc-input"></label><label
+              class="hc-label">Main heading<input id="aboutTitle" class="hc-input"></label>
+            <label class="hc-label">First paragraph<textarea id="aboutP1" rows="3"
+                class="hc-input"></textarea></label><label class="hc-label">Second paragraph<textarea id="aboutP2"
+                rows="3" class="hc-input"></textarea></label>
+            <label class="hc-label">About image URL<input id="aboutImage" class="hc-input"
+                placeholder="Paste image URL here"></label><label class="hc-label">Founded year<input id="aboutYear"
+                class="hc-input"></label>
+            <label class="hc-label">Highlights <span class="font-normal text-slate-400">(one item per
+                line)</span><textarea id="aboutHighlights" rows="4" class="hc-input"></textarea></label>
+          </div>
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Mission & Vision</h3>
+            <label class="hc-label">Mission heading<input id="missionTitle" class="hc-input"></label><label
+              class="hc-label">Mission description<textarea id="missionText" rows="4"
+                class="hc-input"></textarea></label>
+            <label class="hc-label">Vision heading<input id="visionTitle" class="hc-input"></label><label
+              class="hc-label">Vision description<textarea id="visionText" rows="4" class="hc-input"></textarea></label>
+          </div>
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Services Section Heading</h3>
+            <label class="hc-label">Small heading<input id="servicesEyebrow" class="hc-input"></label><label
+              class="hc-label">Main heading<input id="servicesTitle" class="hc-input"></label><label
+              class="hc-label">Description<textarea id="servicesDescription" class="hc-input"></textarea></label>
+            <p class="text-xs text-slate-500">Service cards are managed in the Services section.</p>
+          </div>
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Photo Gallery</h3>
+            <label class="hc-label">Small heading<input id="galleryEyebrow" class="hc-input"></label><label
+              class="hc-label">Main heading<input id="galleryTitle" class="hc-input"></label><label
+              class="hc-label">Description<textarea id="galleryDescription" class="hc-input"></textarea></label>
+            <label class="hc-label">Gallery image URLs <span class="font-normal text-slate-400">(one URL per
+                line)</span><textarea id="galleryImages" rows="5" class="hc-input"
+                placeholder="https://..."></textarea></label>
+          </div>
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Projects Section Heading</h3>
+            <label class="hc-label">Small heading<input id="projectsEyebrow" class="hc-input"></label><label
+              class="hc-label">Main heading<input id="projectsTitle" class="hc-input"></label><label
+              class="hc-label">Button text<input id="projectsButton" class="hc-input"></label>
+            <p class="text-xs text-slate-500">Project cards are managed in Projects.</p>
+          </div>
+          <div class="mt-2 rounded-xl border border-orange-100 bg-orange-50 p-4 text-sm text-slate-700">
+            <i class="fas fa-circle-info mr-1 text-orange-500"></i>
+            Team members (directors, architects, engineers) are now managed in <a href="#team"
+              class="font-bold text-orange-600 underline">Team Members</a>. Only the heading texts above are edited
+            here.
+          </div>
+          <textarea id="teamMembers" class="hidden" tabindex="-1" aria-hidden="true"></textarea>
+          <textarea id="teamExperts" class="hidden" tabindex="-1" aria-hidden="true"></textarea>
+
+
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Contact Information</h3>
+            <label class="hc-label">Small heading<input id="contactEyebrow" class="hc-input"></label><label
+              class="hc-label">Main heading<input id="contactTitle" class="hc-input"></label><label
+              class="hc-label">Description<textarea id="contactDescription" class="hc-input"></textarea></label>
+            <label class="hc-label">Dhaka office address<textarea id="officeDhaka"
+                class="hc-input"></textarea></label><label class="hc-label">Gazipur office address<textarea
+                id="officeGazipur" class="hc-input"></textarea></label>
+            <div class="grid md:grid-cols-2 gap-3"><label class="hc-label">Phone 1<input id="phone1"
+                  class="hc-input"></label><label class="hc-label">Phone 2<input id="phone2"
+                  class="hc-input"></label><label class="hc-label">Phone 3<input id="phone3"
+                  class="hc-input"></label><label class="hc-label">Email<input id="contactEmail"
+                  class="hc-input"></label></div>
+            <label class="hc-label">WhatsApp number (with country code)<input id="contactWhatsapp" class="hc-input"
+                placeholder="8801XXXXXXXXX"></label><label class="hc-label">Contact form heading<input
+                id="contactFormTitle" class="hc-input"></label><label class="hc-label">Contact form description<textarea
+                id="contactFormDescription" class="hc-input"></textarea></label>
+          </div>
+
+
+          <div class="rounded-2xl bg-white border p-5 space-y-3">
+            <h3 class="font-extrabold text-lg">Footer & Social Links</h3>
+            <label class="hc-label">Footer description<textarea id="footerDescription"
+                class="hc-input"></textarea></label><label class="hc-label">Copyright text<input id="footerCopyright"
+                class="hc-input"></label>
+            <label class="hc-label">Facebook URL<input id="socialFacebook" class="hc-input"></label><label
+              class="hc-label">LinkedIn URL<input id="socialLinkedin" class="hc-input"></label><label
+              class="hc-label">WhatsApp
+              URL<input id="socialWhatsapp" class="hc-input"></label><label class="hc-label">YouTube URL<input
+                id="socialYoutube" class="hc-input"></label><label class="hc-label">Messenger page URL<input
+                id="messengerUrl" class="hc-input"></label>
+          </div>
+          <div class="sticky bottom-3 bg-white border rounded-xl p-4 shadow-lg flex flex-wrap items-center gap-3">
+            <button type="submit" id="saveHomeContentBtn"
+              class="rounded-xl bg-[#F26522] px-6 py-3 text-sm font-bold text-white">Save Home Page</button><button
+              type="button" id="reloadHomeContentBtn" class="rounded-xl border px-5 py-3 text-sm font-semibold">Reload
+              Saved Content</button><span id="homeContentNotice" class="text-sm text-slate-500"></span>
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+        </form>
+      </section>
+      <style>
+        .hc-label {
+          display: block;
+          font-size: 13px;
+          font-weight: 600;
+          color: #334155
+        }
+
+        .hc-input {
+          display: block;
+          width: 100%;
+          margin-top: 7px;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          padding: 11px 13px;
+          font-size: 14px;
+          font-weight: 400;
+          outline: none
+        }
+
+        .hc-input:focus {
+          border-color: #F26522;
+          box-shadow: 0 0 0 3px rgba(242, 101, 34, .1)
+        }
+      </style>
+
+
+
+
+      <!-- About page content -->
+      <section id="about-content" class="space-y-5" data-collapse-label="About Page Content">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold">About Page Content</h2>
+            <p class="text-sm text-slate-500">Open a section, change the text, then press <b>Save About Page</b>. Team
+              members are managed in <a href="#team" class="font-bold text-orange-600 underline">Team Members</a>.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="abExpandAll"
+              class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Expand
+              all</button>
+            <button type="button" id="abCollapseAll"
+              class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Collapse
+              all</button>
+          </div>
+        </div>
+
+        <form id="aboutContentForm" class="space-y-4">
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm" open>
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600"><i
+                  class="fas fa-image"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Top Banner</b><small
+                  class="text-xs text-slate-500">The big heading at the top of the About page</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 border-t border-slate-100 p-5">
+              <div class="grid gap-3 md:grid-cols-2">
+                <label class="hc-label">Small badge<input id="abBadge" class="hc-input"
+                    placeholder="About ASAS"></label>
+                <label class="hc-label">Main heading<input id="abTitle" class="hc-input"
+                    placeholder="We build confidence, create value."></label>
+              </div>
+              <label class="hc-label">Short description<textarea id="abDesc" rows="2"
+                  class="hc-input"></textarea></label>
+              <label class="hc-label">Background image link<input id="abHeroImage" class="hc-input"
+                  placeholder="https://..."></label>
+              <img data-preview-for="abHeroImage" alt="" class="hidden h-24 rounded-lg border object-cover">
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm" open>
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><i
+                  class="fas fa-book-open"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Our Story</b><small
+                  class="text-xs text-slate-500">Company history and founding year</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 border-t border-slate-100 p-5">
+              <div class="grid gap-3 md:grid-cols-2">
+                <label class="hc-label">Small label<input id="abStoryEyebrow" class="hc-input"
+                    placeholder="Our Story"></label>
+                <label class="hc-label">Founded year<input id="abYear" class="hc-input" placeholder="2025"></label>
+              </div>
+              <label class="hc-label">Heading<input id="abStoryTitle" class="hc-input"></label>
+              <label class="hc-label">Paragraph 1<textarea id="abP1" rows="3" class="hc-input"></textarea></label>
+              <label class="hc-label">Paragraph 2<textarea id="abP2" rows="3" class="hc-input"></textarea></label>
+              <label class="hc-label">Paragraph 3<textarea id="abP3" rows="3" class="hc-input"></textarea></label>
+              <label class="hc-label">Image link<input id="abStoryImage" class="hc-input"
+                  placeholder="https://..."></label>
+              <img data-preview-for="abStoryImage" alt="" class="hidden h-24 rounded-lg border object-cover">
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600"><i
+                  class="fas fa-list-ol"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Business Approach</b><small
+                  class="text-xs text-slate-500">The step-by-step "How we work" cards</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 border-t border-slate-100 p-5">
+              <label class="hc-label">Section heading<input id="abApproachTitle" class="hc-input"></label>
+              <label class="hc-label">Short description<textarea id="abApproachDesc" rows="2"
+                  class="hc-input"></textarea></label>
+              <div id="abStepsBox"></div>
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-600"><i
+                  class="fas fa-bullseye"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Mission &amp; Vision</b><small
+                  class="text-xs text-slate-500">What the company stands for</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="grid gap-4 border-t border-slate-100 p-5 md:grid-cols-2">
+              <div class="space-y-3">
+                <label class="hc-label">Mission heading<input id="abMissionTitle" class="hc-input"
+                    placeholder="Our Mission"></label>
+                <label class="hc-label">Mission text<textarea id="abMission" rows="5"
+                    class="hc-input"></textarea></label>
+              </div>
+              <div class="space-y-3">
+                <label class="hc-label">Vision heading<input id="abVisionTitle" class="hc-input"
+                    placeholder="Our Vision"></label>
+                <label class="hc-label">Vision text<textarea id="abVision" rows="5" class="hc-input"></textarea></label>
+              </div>
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600"><i
+                  class="fas fa-heart"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Core Values</b><small
+                  class="text-xs text-slate-500">Integrity, Quality and similar value cards</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 border-t border-slate-100 p-5">
+              <label class="hc-label">Section heading<input id="abValuesTitle" class="hc-input"
+                  placeholder="Our Core Values"></label>
+              <div id="abValuesBox"></div>
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><i
+                  class="fas fa-circle-check"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Why Choose Us</b><small
+                  class="text-xs text-slate-500">Tick-mark reasons next to the image</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 border-t border-slate-100 p-5">
+              <label class="hc-label">Section heading<input id="abWhyTitle" class="hc-input"
+                  placeholder="What sets ASAS apart."></label>
+              <label class="hc-label">Image link<input id="abWhyImage" class="hc-input"
+                  placeholder="https://..."></label>
+              <img data-preview-for="abWhyImage" alt="" class="hidden h-24 rounded-lg border object-cover">
+              <div id="abWhyBox"></div>
+            </div>
+          </details>
+
+          <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-orange-200 bg-orange-50 p-5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-orange-600"><i
+                class="fas fa-users"></i></span>
+            <div class="min-w-[200px] flex-1">
+              <b class="block text-slate-900">Board of Directors, Architects, Engineers</b>
+              <p class="text-xs text-slate-600">These are managed in one place, so they appear on both the Home page and
+                this About page.</p>
+            </div>
+            <a href="#team"
+              class="rounded-xl bg-[#F26522] px-4 py-2 text-sm font-bold text-white hover:bg-orange-600">Open
+              Team
+              Members</a>
+          </div>
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600"><i
+                  class="fas fa-file-contract"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Legal Documents</b><small
+                  class="text-xs text-slate-500">Trade license, TIN, registration etc.</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 border-t border-slate-100 p-5">
+              <p class="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">Paste a public link to the PDF (for example a
+                Google Drive "Anyone with the link" link), or a file path on your website such as
+                <code>assets/documents/trade-license.pdf</code>. Remove personal or confidential information before
+                publishing.
+              </p>
+              <div id="abDocsBox"></div>
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-5 [&::-webkit-details-marker]:hidden">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600"><i
+                  class="fas fa-bullhorn"></i></span>
+              <span class="flex-1"><b class="block font-extrabold text-slate-900">Contact Banner</b><small
+                  class="text-xs text-slate-500">The orange call-to-action at the bottom</small></span>
+              <i class="fas fa-chevron-down text-xs text-slate-400 transition group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 border-t border-slate-100 p-5">
+              <label class="hc-label">Heading<input id="abCtaTitle" class="hc-input"></label>
+              <label class="hc-label">Description<textarea id="abCtaDesc" rows="2" class="hc-input"></textarea></label>
+              <label class="hc-label">Button text<input id="abCtaButton" class="hc-input"
+                  placeholder="Contact Us Today"></label>
+            </div>
+          </details>
+
+          <div class="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-xl border bg-white p-4 shadow-lg">
+            <button type="submit" id="saveAboutBtn"
+              class="rounded-xl bg-[#F26522] px-6 py-3 text-sm font-bold text-white hover:bg-orange-600">Save About
+              Page</button>
+            <button type="button" id="reloadAboutBtn"
+              class="rounded-xl border px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Reload</button>
+            <span id="abDirty"
+              class="hidden rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">Unsaved
+              changes</span>
+            <span id="aboutNotice" class="text-sm text-slate-500"></span>
+          </div>
+        </form>
+      </section>
+
+
+
+
+      <!-- team member -->
+      <section id="team" class="space-y-5 sm:col-span-2 xl:col-span-3" data-collapse-label="Team Members">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Team Members</h2>
+            <p class="mt-1 text-sm text-slate-500">Add everyone here once. They show automatically on the Home page and
+              the About page.</p>
+          </div>
+          <button type="button" id="tmImportBtn"
+            class="hidden rounded-xl border border-orange-300 bg-orange-50 px-4 py-2.5 text-sm font-bold text-orange-700 hover:bg-orange-100"><i
+              class="fas fa-file-import mr-1"></i> Import old Home page team</button>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <div id="tmTabs" class="flex flex-wrap gap-2 border-b border-slate-100 pb-4" role="tablist"></div>
+          <div id="tmPanes" class="pt-5"></div>
+        </div>
+
+        <div class="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-xl border bg-white p-4 shadow-lg">
+          <button type="button" id="saveTeamBtn"
+            class="rounded-xl bg-[#F26522] px-6 py-3 text-sm font-bold text-white hover:bg-orange-600">Save Team
+            Members</button>
+          <button type="button" id="tmReloadBtn"
+            class="rounded-xl border px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Reload</button>
+          <span id="tmDirty" class="hidden rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">Unsaved
+            changes</span>
+          <span id="tmNotice" class="text-sm text-slate-500"></span>
+        </div>
+      </section>
+
+
+      <!-- ADMIN ACCOUNT MANAGEMENT -->
+      <section id="admin-account" class="space-y-5" data-collapse-label="Admin Account">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Admin Account</h2>
+          <p class="mt-1 text-sm text-slate-500">Change the email address or password used to log in to this dashboard.
+          </p>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#F26522]"><i
+                  class="fas fa-envelope"></i></span>
+              <div>
+                <h3 class="font-extrabold text-slate-900">Change Email</h3>
+                <p class="text-xs text-slate-500">Update your login email address.</p>
+              </div>
+            </div>
+            <p class="mb-4 text-sm text-slate-600">Current email: <strong id="adminCurrentEmail"
+                class="break-all">Loading...</strong></p>
+            <form id="adminEmailForm" class="space-y-4">
+              <label class="block text-sm font-semibold text-slate-700">New Email Address
+                <input id="adminNewEmail" type="email" required maxlength="150" autocomplete="email"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal"
+                  placeholder="Enter new email address">
+              </label>
+
+              <label class="block text-sm font-semibold text-slate-700">
+                Current Password
+
+                <div class="relative mt-1.5">
+                  <input id="adminEmailCurrentPassword" type="password" required autocomplete="current-password"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm font-normal"
+                    placeholder="Enter current password">
+
+                  <button type="button" onclick="togglePassword('adminEmailCurrentPassword', this)"
+                    class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 hover:text-[#F26522]"
+                    aria-label="Show password">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </label>
+
+              <div id="adminEmailNotice" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite">
+              </div>
+              <button id="adminEmailSaveBtn" type="submit"
+                class="rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600"><i
+                  class="fas fa-save mr-2"></i>Update Email</button>
+            </form>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><i
+                  class="fas fa-lock"></i></span>
+              <div>
+                <h3 class="font-extrabold text-slate-900">Change Password</h3>
+                <p class="text-xs text-slate-500">Choose a password you can remember.</p>
+              </div>
+            </div>
+            
+<form id="adminPasswordForm" class="space-y-4">
+
+  <!-- Current Password -->
+  <label class="block text-sm font-semibold text-slate-700">
+    Current Password
+    <div class="relative mt-1.5">
+      <input
+        id="adminPasswordCurrent"
+        type="password"
+        required
+        autocomplete="current-password"
+        class="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm font-normal"
+        placeholder="Enter current password">
+
+      <button
+        type="button"
+        onclick="togglePassword('adminPasswordCurrent', this)"
+        class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 hover:text-[#F26522]"
+        aria-label="Show password">
+        <i class="fas fa-eye"></i>
+      </button>
+    </div>
+  </label>
+
+  <!-- New Password -->
+  <label class="block text-sm font-semibold text-slate-700">
+    New Password
+    <div class="relative mt-1.5">
+      <input
+        id="adminPasswordNew"
+        type="password"
+        required
+        minlength="8"
+        autocomplete="new-password"
+        class="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm font-normal"
+        placeholder="At least 8 characters">
+
+      <button
+        type="button"
+        onclick="togglePassword('adminPasswordNew', this)"
+        class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 hover:text-[#F26522]"
+        aria-label="Show password">
+        <i class="fas fa-eye"></i>
+      </button>
+    </div>
+  </label>
+
+  <!-- Confirm New Password -->
+  <label class="block text-sm font-semibold text-slate-700">
+    Confirm New Password
+    <div class="relative mt-1.5">
+      <input
+        id="adminPasswordConfirm"
+        type="password"
+        required
+        minlength="8"
+        autocomplete="new-password"
+        class="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm font-normal"
+        placeholder="Type the new password again">
+
+      <button
+        type="button"
+        onclick="togglePassword('adminPasswordConfirm', this)"
+        class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 hover:text-[#F26522]"
+        aria-label="Show password">
+        <i class="fas fa-eye"></i>
+      </button>
+    </div>
+  </label>
+
+  <div id="adminPasswordNotice"
+    class="hidden rounded-xl px-4 py-3 text-sm"
+    role="status"
+    aria-live="polite"></div>
+
+  <button
+    id="adminPasswordSaveBtn"
+    type="submit"
+    class="rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">
+    <i class="fas fa-key mr-2"></i>Update Password
+  </button>
+
+</form>
+
+          </div>
+        </div>
+        <p class="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800"><i
+            class="fas fa-circle-info mr-2"></i>After changing your email or password, you will be signed out. Log in
+          again using your updated details.</p>
+      </section>
+
+      <footer class="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">© <span id="year"></span> ASAS
+        Construction &amp; Consultancy Admin Panel</footer>
+    </main>
+  </div>
+  </div>
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebar-overlay");
+    const openButton = document.getElementById("open-sidebar");
+    const closeButton = document.getElementById("close-sidebar");
+
+    function openSidebar() {
+      sidebar.classList.add("open");
+      overlay.classList.add("show");
+    }
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+    }
+
+    openButton.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+    sidebar.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", closeSidebar);
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+
+  <script>
+
+    const API_URL = "http://127.0.0.1:5000";
+    async function checkAdminLogin() {
+      try {
+        const response = await fetch(`${API_URL}/api/admin/verify`, {
+          credentials: "include"
+        });
+
+        if (!response.ok) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        const data = await response.json();
+
+        if (!data.loggedIn) {
+          window.location.href = "login.html";
+        }
+
+      } catch (error) {
+        alert("Unable to connect to server.");
+        window.location.href = "login.html";
+      }
+    }
+
+    checkAdminLogin();
+
+
+    async function adminLogout() {
+      try {
+        const response = await fetch(
+          "http://127.0.0.1:5000/api/admin/logout",
+          {
+            method: "POST",
+            credentials: "include"
+          }
+        );
+
+        if (response.ok) {
+          window.location.href = "login.html";
+        } else {
+          alert("Logout failed. Please try again.");
+        }
+
+      } catch (error) {
+        alert("Unable to connect to server.");
+      }
+    }
+
+  </script>
+
+  <script>
+    const PROJECTS_API = "http://127.0.0.1:5000/api/projects";
+
+    const projectFormPanel = document.getElementById("projectFormPanel");
+    const projectForm = document.getElementById("projectForm");
+    const projectTableBody = document.getElementById("projectsTableBody");
+    const projectNotice = document.getElementById("projectNotice");
+    const projectCount = document.getElementById("projectCount");
+    const saveProjectBtn = document.getElementById("saveProjectBtn");
+    const projectImagesInput = document.getElementById("projectImages");
+    const newImagesPreview = document.getElementById("newImagesPreview");
+    const existingImagesPreview = document.getElementById("existingImagesPreview");
+    const existingImagesWrap = document.getElementById("existingImagesWrap");
+    const imageSelectionInfo = document.getElementById("imageSelectionInfo");
+
+    let selectedProjectImages = [];
+    let currentProjectImages = [];
+    let previewObjectUrls = [];
+
+    function getImageUrl(imagePath) {
+      if (!imagePath) return "";
+      if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+        return imagePath;
+      }
+      return `${API_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
+    }
+
+    function clearNewImagePreviews() {
+      previewObjectUrls.forEach(url => URL.revokeObjectURL(url));
+      previewObjectUrls = [];
+      newImagesPreview.innerHTML = "";
+    }
+
+    function renderNewImagePreviews() {
+      clearNewImagePreviews();
+
+      selectedProjectImages.forEach((file, index) => {
+        const objectUrl = URL.createObjectURL(file);
+        previewObjectUrls.push(objectUrl);
+
+        const item = document.createElement("div");
+        item.className = "relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50";
+        item.innerHTML = `
+        <img src="${objectUrl}" alt="Selected project image ${index + 1}" class="h-28 w-full object-cover">
+        <div class="flex items-center justify-between gap-2 p-2">
+          <span class="truncate text-[11px] text-slate-600">${escapeHTML(file.name)}</span>
+          <button type="button" data-remove-image="${index}" class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">Remove</button>
+        </div>
+      `;
+        newImagesPreview.appendChild(item);
+      });
+
+      imageSelectionInfo.textContent = selectedProjectImages.length
+        ? `${selectedProjectImages.length} new image(s) selected.`
+        : "No new images selected.";
+    }
+
+    function renderExistingImages(images) {
+      currentProjectImages = Array.isArray(images) ? images : [];
+      existingImagesPreview.innerHTML = "";
+
+      if (currentProjectImages.length === 0) {
+        existingImagesWrap.classList.add("hidden");
+        return;
+      }
+
+      existingImagesWrap.classList.remove("hidden");
+
+      currentProjectImages.forEach((imagePath, index) => {
+        const item = document.createElement("div");
+        item.className = "overflow-hidden rounded-xl border border-slate-200 bg-slate-50";
+        const image = document.createElement("img");
+        image.src = getImageUrl(imagePath);
+        image.alt = `Saved project image ${index + 1}`;
+        image.className = "h-28 w-full object-cover";
+        image.onerror = () => { image.style.display = "none"; };
+        const caption = document.createElement("p");
+        caption.className = "truncate p-2 text-[11px] text-slate-600";
+        caption.textContent = `Saved image ${index + 1}`;
+        item.appendChild(image);
+        item.appendChild(caption);
+        existingImagesPreview.appendChild(item);
+      });
+    }
+
+    function showProjectNotice(message, isError = false) {
+      projectNotice.textContent = message;
+      projectNotice.className = isError
+        ? "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        : "rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700";
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[character];
+      });
+    }
+
+    function statusClass(status) {
+      if (status === "Completed") return "bg-green-50 text-green-700";
+      if (status === "Ongoing") return "bg-blue-50 text-blue-700";
+      return "bg-amber-50 text-amber-700";
+    }
+
+    async function loadProjects() {
+      projectTableBody.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">Loading projects...</td></tr>';
+      try {
+        const response = await fetch(PROJECTS_API, { credentials: "include" });
+        const projects = await response.json();
+
+        if (!response.ok) {
+          throw new Error(projects.message || "Could not load projects");
+        }
+
+        projectCount.textContent = `${projects.length} project(s)`;
+        if (projects.length === 0) {
+          projectTableBody.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">No projects yet. Click “Add New Project” to create your first project.</td></tr>';
+          return;
+        }
+
+        projectTableBody.innerHTML = projects.map(project => `
+        <tr>
+          <td class="px-5 py-4">
+            <div class="flex items-center gap-3">
+              ${project.image ? `<img src="${escapeHTML(getImageUrl(project.image))}" alt="" class="h-11 w-14 rounded-lg object-cover" onerror="this.style.display='none'">` : '<div class="flex h-11 w-14 items-center justify-center rounded-lg bg-slate-100 text-slate-400"><i class="fas fa-building"></i></div>'}
+              <div>
+                <p class="font-semibold text-slate-800">${escapeHTML(project.title)}</p>
+                ${project.featured ? '<span class="text-[10px] font-semibold text-orange-600">Featured</span>' : ''}
+              </div>
+            </div>
+          </td>
+          <td class="px-5 py-4 text-slate-500">${escapeHTML(project.location)}</td>
+          <td class="px-5 py-4 text-slate-500">${escapeHTML(project.category)}</td>
+          <td class="px-5 py-4"><span class="rounded-full px-2.5 py-1 text-xs font-semibold ${statusClass(project.status)}">${escapeHTML(project.status)}</span></td>
+          <td class="px-5 py-4">
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="editProject('${project._id}')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:border-orange-300 hover:text-orange-600"><i class="fas fa-pen mr-1"></i>Edit</button>
+              <button type="button" onclick="deleteProject('${project._id}')" class="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"><i class="fas fa-trash mr-1"></i>Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+      } catch (error) {
+        projectCount.textContent = "Unable to load projects";
+        projectTableBody.innerHTML = `<tr><td colspan="5" class="px-5 py-10 text-center text-red-500">${escapeHTML(error.message)}</td></tr>`;
+      }
+    }
+
+    function openProjectForm(project = null) {
+      projectForm.reset();
+      document.getElementById("projectId").value = project?._id || "";
+      document.getElementById("projectTitle").value = project?.title || "";
+      document.getElementById("projectLocation").value = project?.location || "";
+      document.getElementById("projectCategory").value = project?.category || "";
+      document.getElementById("projectStatus").value = project?.status || "Upcoming";
+      document.getElementById("projectDescription").value = project?.description || "";
+      document.getElementById("projectFeatured").checked = Boolean(project?.featured);
+
+      selectedProjectImages = [];
+      projectImagesInput.value = "";
+      renderNewImagePreviews();
+      renderExistingImages(project?.images?.length ? project.images : (project?.image ? [project.image] : []));
+      document.getElementById("projectFormTitle").textContent = project ? "Edit Project" : "Add New Project";
+      saveProjectBtn.textContent = project ? "Update Project" : "Save Project";
+      projectFormPanel.classList.remove("hidden");
+      projectFormPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeProjectForm() {
+      projectForm.reset();
+      document.getElementById("projectId").value = "";
+      selectedProjectImages = [];
+      currentProjectImages = [];
+      clearNewImagePreviews();
+      existingImagesPreview.innerHTML = "";
+      existingImagesWrap.classList.add("hidden");
+      imageSelectionInfo.textContent = "";
+      projectFormPanel.classList.add("hidden");
+    }
+
+    async function editProject(id) {
+      try {
+        const response = await fetch(`${PROJECTS_API}/${encodeURIComponent(id)}`, { credentials: "include" });
+        const project = await response.json();
+        if (!response.ok) throw new Error(project.message || "Could not load project");
+        openProjectForm(project);
+      } catch (error) {
+        showProjectNotice(error.message, true);
+      }
+    }
+
+    async function deleteProject(id) {
+      if (!confirm("Are you sure you want to delete this project?")) return;
+      try {
+        const response = await fetch(`${PROJECTS_API}/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          credentials: "include"
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Could not delete project");
+        showProjectNotice("Project deleted successfully.");
+        await loadProjects();
+      } catch (error) {
+        showProjectNotice(error.message, true);
+      }
+    }
+
+    projectImagesInput.addEventListener("change", function () {
+      const chosenFiles = Array.from(projectImagesInput.files || []);
+      const combinedFiles = [...selectedProjectImages, ...chosenFiles];
+
+      if (combinedFiles.length > 10) {
+        showProjectNotice("You can upload a maximum of 10 images per project.", true);
+        projectImagesInput.value = "";
+        return;
+      }
+
+      const invalidFile = chosenFiles.find(file =>
+        !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+        file.size > 5 * 1024 * 1024
+      );
+
+      if (invalidFile) {
+        showProjectNotice("Only JPG, PNG or WEBP images up to 5 MB each are allowed.", true);
+        projectImagesInput.value = "";
+        return;
+      }
+
+      selectedProjectImages = combinedFiles;
+      renderNewImagePreviews();
+      projectImagesInput.value = "";
+    });
+
+    newImagesPreview.addEventListener("click", function (event) {
+      const removeButton = event.target.closest("[data-remove-image]");
+      if (!removeButton) return;
+
+      const index = Number(removeButton.dataset.removeImage);
+      selectedProjectImages.splice(index, 1);
+      renderNewImagePreviews();
+    });
+
+    projectForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const id = document.getElementById("projectId").value;
+      const formData = new FormData();
+
+      formData.append("title", document.getElementById("projectTitle").value.trim());
+      formData.append("location", document.getElementById("projectLocation").value.trim());
+      formData.append("category", document.getElementById("projectCategory").value.trim());
+      formData.append("status", document.getElementById("projectStatus").value);
+      formData.append("description", document.getElementById("projectDescription").value.trim());
+      formData.append("featured", document.getElementById("projectFeatured").checked);
+
+      selectedProjectImages.forEach(file => {
+        formData.append("images", file);
+      });
+
+      saveProjectBtn.disabled = true;
+      saveProjectBtn.textContent = id ? "Updating..." : "Uploading & Saving...";
+
+      try {
+        const response = await fetch(
+          id ? `${PROJECTS_API}/${encodeURIComponent(id)}` : PROJECTS_API,
+          {
+            method: id ? "PUT" : "POST",
+            credentials: "include",
+            body: formData
+          }
+        );
+
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Could not save project");
+
+        closeProjectForm();
+        showProjectNotice(
+          id ? "Project updated successfully." : "Project added successfully."
+        );
+        await loadProjects();
+      } catch (error) {
+        showProjectNotice(error.message, true);
+      } finally {
+        saveProjectBtn.disabled = false;
+        saveProjectBtn.textContent = document.getElementById("projectId").value
+          ? "Update Project"
+          : "Save Project";
+      }
+    });
+
+    document.getElementById("showProjectFormBtn").addEventListener("click", () => openProjectForm());
+    document.getElementById("cancelProjectFormBtn").addEventListener("click", closeProjectForm);
+    document.getElementById("cancelProjectBtn").addEventListener("click", closeProjectForm);
+    document.getElementById("refreshProjectsBtn").addEventListener("click", loadProjects);
+
+    loadProjects();
+  </script>
+
+
+  <script>
+    // SERVICES MANAGEMENT
+    const SERVICES_API = `${API_URL}/api/services`;
+
+    const serviceFormPanel = document.getElementById("serviceFormPanel");
+    const serviceForm = document.getElementById("serviceForm");
+    const servicesTableBody = document.getElementById("servicesTableBody");
+    const serviceNotice = document.getElementById("serviceNotice");
+    const serviceCount = document.getElementById("serviceCount");
+    const saveServiceBtn = document.getElementById("saveServiceBtn");
+
+    function showServiceNotice(message, isError = false) {
+      serviceNotice.textContent = message;
+      serviceNotice.className = isError
+        ? "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        : "rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700";
+    }
+
+    function serviceStatusClass(status) {
+      return status === "Active"
+        ? "bg-green-50 text-green-700"
+        : "bg-slate-100 text-slate-600";
+    }
+
+    // Automatically choose a Font Awesome icon based on the service title.
+    function getServiceIcon(title) {
+      const name = String(title || "").toLowerCase();
+
+      if (name.includes("architect") || name.includes("interior") || name.includes("design")) {
+        return "fa-solid fa-drafting-compass";
+      }
+      if (name.includes("structural") || name.includes("construction") || name.includes("building")) {
+        return "fa-solid fa-building";
+      }
+      if (name.includes("estimating") || name.includes("cost") || name.includes("quantity") || name.includes("boq")) {
+        return "fa-solid fa-calculator";
+      }
+      if (name.includes("safety") || name.includes("security")) {
+        return "fa-solid fa-shield-halved";
+      }
+      if (name.includes("training") || name.includes("education")) {
+        return "fa-solid fa-graduation-cap";
+      }
+      if (name.includes("electrical")) {
+        return "fa-solid fa-bolt";
+      }
+      if (name.includes("plumbing") || name.includes("piping")) {
+        return "fa-solid fa-faucet";
+      }
+      if (name.includes("soil") || name.includes("survey")) {
+        return "fa-solid fa-compass-drafting";
+      }
+      if (name.includes("project") || name.includes("management") || name.includes("consult")) {
+        return "fa-solid fa-helmet-safety";
+      }
+      return "fa-solid fa-screwdriver-wrench";
+    }
+
+    function getServiceIncludes(service) {
+      if (Array.isArray(service.servicesInclude)) return service.servicesInclude;
+      if (Array.isArray(service.includes)) return service.includes;
+      return [];
+    }
+
+    async function loadServices() {
+      servicesTableBody.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">Loading services...</td></tr>';
+
+      try {
+        const response = await fetch(SERVICES_API, { credentials: "include" });
+        const services = await response.json();
+
+        if (!response.ok) {
+          throw new Error(services.message || "Could not load services");
+        }
+
+        serviceCount.textContent = `${services.length} service(s)`;
+
+        if (services.length === 0) {
+          servicesTableBody.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">No services yet. Click “Add New Service” to create one.</td></tr>';
+          return;
+        }
+
+        servicesTableBody.innerHTML = services.map(service => `
+        <tr>
+          <td class="px-5 py-4">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-orange">
+                <i class="${escapeHTML(getServiceIcon(service.title))}"></i>
+              </span>
+              <div>
+                <p class="font-semibold text-slate-800">${escapeHTML(service.title)}</p>
+              </div>
+            </div>
+          </td>
+          <td class="max-w-xs px-5 py-4 text-slate-500">
+            <p class="line-clamp-2">${escapeHTML(service.description)}</p>
+            <p class="mt-1 text-xs font-medium text-slate-400">${getServiceIncludes(service).length} included item(s)</p>
+          </td>
+          <td class="px-5 py-4">
+            <span class="rounded-full px-2.5 py-1 text-xs font-semibold ${serviceStatusClass(service.status)}">${escapeHTML(service.status || "Active")}</span>
+          </td>
+          <td class="px-5 py-4 text-slate-500">${service.featured ? "Yes" : "No"}</td>
+          <td class="px-5 py-4">
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="editService('${service._id}')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:border-orange-300 hover:text-orange-600"><i class="fas fa-pen mr-1"></i>Edit</button>
+              <button type="button" onclick="deleteService('${service._id}')" class="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"><i class="fas fa-trash mr-1"></i>Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+      } catch (error) {
+        serviceCount.textContent = "Unable to load services";
+        servicesTableBody.innerHTML = `<tr><td colspan="5" class="px-5 py-10 text-center text-red-500">${escapeHTML(error.message)}</td></tr>`;
+      }
+    }
+
+    function openServiceForm(service = null) {
+      serviceForm.reset();
+      document.getElementById("serviceId").value = service?._id || "";
+      document.getElementById("serviceTitle").value = service?.title || "";
+      document.getElementById("serviceDescription").value = service?.description || "";
+      document.getElementById("serviceIncludes").value = getServiceIncludes(service || {}).join("\\n");
+      document.getElementById("serviceStatus").value = service?.status || "Active";
+      document.getElementById("serviceFeatured").checked = Boolean(service?.featured);
+
+      document.getElementById("serviceFormTitle").textContent = service ? "Edit Service" : "Add New Service";
+      saveServiceBtn.textContent = service ? "Update Service" : "Save Service";
+      serviceFormPanel.classList.remove("hidden");
+      serviceFormPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeServiceForm() {
+      serviceForm.reset();
+      document.getElementById("serviceId").value = "";
+      serviceFormPanel.classList.add("hidden");
+    }
+
+    async function editService(id) {
+      try {
+        const response = await fetch(`${SERVICES_API}/${encodeURIComponent(id)}`, {
+          credentials: "include"
+        });
+        const service = await response.json();
+
+        if (!response.ok) {
+          throw new Error(service.message || "Could not load service");
+        }
+
+        openServiceForm(service);
+      } catch (error) {
+        showServiceNotice(error.message, true);
+      }
+    }
+
+    async function deleteService(id) {
+      if (!confirm("Are you sure you want to delete this service?")) return;
+
+      try {
+        const response = await fetch(`${SERVICES_API}/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          credentials: "include"
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Could not delete service");
+        }
+
+        showServiceNotice("Service deleted successfully.");
+        await loadServices();
+      } catch (error) {
+        showServiceNotice(error.message, true);
+      }
+    }
+
+    serviceForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const id = document.getElementById("serviceId").value;
+      const serviceData = {
+        title: document.getElementById("serviceTitle").value.trim(),
+        icon: getServiceIcon(document.getElementById("serviceTitle").value.trim()),
+        description: document.getElementById("serviceDescription").value.trim(),
+        servicesInclude: document.getElementById("serviceIncludes").value
+          .split(/\r?\n/)
+          .map(item => item.trim())
+          .filter(item => item.length > 0),
+        status: document.getElementById("serviceStatus").value,
+        featured: document.getElementById("serviceFeatured").checked
+      };
+
+      saveServiceBtn.disabled = true;
+      saveServiceBtn.textContent = id ? "Updating..." : "Saving...";
+
+      try {
+        const response = await fetch(
+          id ? `${SERVICES_API}/${encodeURIComponent(id)}` : SERVICES_API,
+          {
+            method: id ? "PUT" : "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(serviceData)
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Could not save service");
+        }
+
+        closeServiceForm();
+        showServiceNotice(id ? "Service updated successfully." : "Service added successfully.");
+        await loadServices();
+      } catch (error) {
+        showServiceNotice(error.message, true);
+      } finally {
+        saveServiceBtn.disabled = false;
+        saveServiceBtn.textContent = document.getElementById("serviceId").value
+          ? "Update Service"
+          : "Save Service";
+      }
+    });
+
+    document.getElementById("showServiceFormBtn").addEventListener("click", () => openServiceForm());
+    document.getElementById("cancelServiceFormBtn").addEventListener("click", closeServiceForm);
+    document.getElementById("cancelServiceBtn").addEventListener("click", closeServiceForm);
+    document.getElementById("refreshServicesBtn").addEventListener("click", loadServices);
+
+    loadServices();
+  </script>
+
+
+
+  <script>
+    const HOME_CONTENT_URL = `${API_URL}/api/home-content`;
+    const $ = id => document.getElementById(id);
+    const val = id => { const el = $(id); return el ? el.value.trim() : ""; };
+    let savedHome = {};
+    function lines(s) { return s.split("\n").map(x => x.trim()).filter(Boolean); }
+    function fillHome(c) {
+      savedHome = c || {};
+      const h = c.hero || {}, a = c.about || {}, m = c.mission || {}, v = c.vision || {}, s = c.servicesIntro || {}, g = c.gallery || {}, p = c.projectsIntro || {}, t = c.team || {}, ct = c.contact || {}, f = c.footer || {};
+      const set = (id, x) => { const el = $(id); if (el) el.value = x ?? ""; };
+      [["heroBadge", h.badge], ["heroTitle1", h.titleLine1], ["heroHighlight", h.titleHighlight], ["heroTitle2", h.titleLine2], ["heroDescription", h.description], ["heroImage", h.backgroundImage], ["heroButton1", h.primaryButton], ["heroButton2", h.secondaryButton],
+      ["aboutEyebrow", a.eyebrow], ["aboutTitle", a.title], ["aboutP1", a.paragraphs?.[0]], ["aboutP2", a.paragraphs?.[1]], ["aboutImage", a.image], ["aboutYear", a.foundedYear], ["aboutHighlights", (a.highlights || []).join("\n")],
+      ["missionTitle", m.title], ["missionText", m.text], ["visionTitle", v.title], ["visionText", v.text],
+      ["servicesEyebrow", s.eyebrow], ["servicesTitle", s.title], ["servicesDescription", s.description],
+      ["galleryEyebrow", g.eyebrow], ["galleryTitle", g.title], ["galleryDescription", g.description], ["galleryImages", (g.images || []).map(x => x.url).join("\n")],
+      ["projectsEyebrow", p.eyebrow], ["projectsTitle", p.title], ["projectsButton", p.button],
+      ["teamEyebrow", t.eyebrow], ["teamTitle", t.title], ["teamDescription", t.description],
+      ["teamMembers", (t.members || []).map(x => [x.name, x.role, x.image].join(" | ")).join("\n")],
+      ["teamExperts", (t.experts || []).map(x => [x.name, x.role].join(" | ")).join("\n")],
+      ["contactEyebrow", ct.eyebrow], ["contactTitle", ct.title], ["contactDescription", ct.description],
+      ["officeDhaka", ct.offices?.[0]?.address], ["officeGazipur", ct.offices?.[1]?.address],
+      ["phone1", ct.phones?.[0]], ["phone2", ct.phones?.[1]], ["phone3", ct.phones?.[2]], ["contactEmail", ct.email], ["contactWhatsapp", ct.whatsapp],
+      ["contactFormTitle", ct.formTitle], ["contactFormDescription", ct.formDescription],
+      ["footerDescription", f.description], ["footerCopyright", f.copyright], ["messengerUrl", c.floatingChat?.messengerUrl]
+      ].forEach(([id, x]) => set(id, x));
+      [1, 2, 3].forEach((n) => { set("stat" + n + "n", c.stats?.[n - 1]?.number); set("stat" + n + "l", c.stats?.[n - 1]?.label); });
+      const social = Object.fromEntries((f.social || []).map(x => [x.platform, x.url]));
+      [["socialFacebook", social.facebook], ["socialLinkedin", social.linkedin], ["socialWhatsapp", social.whatsapp], ["socialYoutube", social.youtube]].forEach(([id, x]) => set(id, x));
+    }
+    function collectHome() {
+      const old = savedHome, oldOff = old.contact?.offices || [];
+      const members = lines(val("teamMembers")).map(x => { const z = x.split("|").map(y => y.trim()); return { name: z[0] || "", role: z[1] || "", image: z[2] || "" }; }).filter(x => x.name);
+      const experts = lines(val("teamExperts")).map(x => { const z = x.split("|").map(y => y.trim()); return { name: z[0] || "", role: z[1] || "" }; }).filter(x => x.name);
+      const social = [["facebook", "socialFacebook"], ["linkedin", "socialLinkedin"], ["whatsapp", "socialWhatsapp"], ["youtube", "socialYoutube"]].map(([platform, id]) => ({ platform, url: val(id) })).filter(x => x.url);
+      return {
+        hero: { badge: val("heroBadge"), titleLine1: val("heroTitle1"), titleHighlight: val("heroHighlight"), titleLine2: val("heroTitle2"), description: val("heroDescription"), backgroundImage: val("heroImage"), primaryButton: val("heroButton1"), secondaryButton: val("heroButton2") },
+        stats: [1, 2, 3].map(n => ({ number: val("stat" + n + "n"), label: val("stat" + n + "l") })),
+        about: { eyebrow: val("aboutEyebrow"), title: val("aboutTitle"), paragraphs: [val("aboutP1"), val("aboutP2")], image: val("aboutImage"), foundedYear: val("aboutYear"), highlights: lines(val("aboutHighlights")) },
+        mission: { title: val("missionTitle"), text: val("missionText") }, vision: { title: val("visionTitle"), text: val("visionText") },
+        servicesIntro: { eyebrow: val("servicesEyebrow"), title: val("servicesTitle"), description: val("servicesDescription") },
+        gallery: { eyebrow: val("galleryEyebrow"), title: val("galleryTitle"), description: val("galleryDescription"), images: lines(val("galleryImages")).map(url => ({ url, alt: "ASAS gallery image" })) },
+        projectsIntro: { eyebrow: val("projectsEyebrow"), title: val("projectsTitle"), button: val("projectsButton") },
+        team: old.team || { eyebrow: "", title: "", description: "", members: [], experts: [] },
+        contact: { eyebrow: val("contactEyebrow"), title: val("contactTitle"), description: val("contactDescription"), offices: [{ name: oldOff[0]?.name || "Dhaka Office", address: val("officeDhaka") }, { name: oldOff[1]?.name || "Gazipur Office", address: val("officeGazipur") }], phones: [1, 2, 3].map(n => val("phone" + n)).filter(Boolean), email: val("contactEmail"), whatsapp: val("contactWhatsapp"), formTitle: val("contactFormTitle"), formDescription: val("contactFormDescription") },
+        footer: { description: val("footerDescription"), copyright: val("footerCopyright"), social },
+        floatingChat: { messengerUrl: val("messengerUrl"), whatsapp: val("contactWhatsapp") }
+      };
+    }
+    async function loadHomeForm() {
+      const note = $("homeContentNotice"); note.textContent = "Loading...";
+      try {
+        const r = await fetch(HOME_CONTENT_URL, { credentials: "include" }); const d = await r.json(); if (!r.ok) throw Error(d.message || "Unable to load");
+        if (d.content) fillHome(d.content); else { fillHome({ "hero": { "badge": "Established 2025", "titleLine1": "We build", "titleHighlight": "confidence", "titleLine2": "create value.", "description": "ASAS Construction & Consultancy brings vision, engineering, and execution together to shape spaces built for lasting value.", "backgroundImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop", "primaryButton": "Explore Services", "secondaryButton": "View Projects" }, "stats": [{ "number": "5+", "label": "Founding Members" }, { "number": "6", "label": "Core Services" }, { "number": "100%", "label": "Client Commitment" }], "about": { "eyebrow": "About ASAS", "title": "Built on vision, driven by integrity.", "paragraphs": ["Founded in 2025 by five founding members, ASAS Construction & Consultancy began its journey in Bangladesh's construction sector with a commitment to quality, integrity, and professional excellence.", "We bring vision, engineering, and execution together to shape spaces built for lasting value. Through integrated construction, architectural and structural consultancy, project management, and interior design, we transform ideas into practical, well-coordinated solutions."], "image": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2071&auto=format&fit=crop", "foundedYear": "2025", "highlights": ["Integrity & Transparency", "Quality Workmanship", "Innovation & Sustainability", "Timely Delivery"] }, "mission": { "title": "Mission", "text": "To deliver world-class infrastructure through quality, safety, sustainability, and cost-effective solutions. We are committed to innovation, timely delivery, environmental responsibility, and the highest standards of integrity, transparency, and professionalism to build a better future for society and the nation." }, "vision": { "title": "Vision", "text": "To be a leading national and international construction company, recognized for innovative, sustainable, and world-class infrastructure that inspires trust and shapes a better future." }, "servicesIntro": { "eyebrow": "What we do", "title": "Integrated construction services", "description": "We bring design, engineering, construction, and project management together for coordinated solutions." }, "gallery": { "eyebrow": "Our Gallery", "title": "Moments from Our Work", "description": "Explore our construction activities, project progress and work environment.", "images": [{ "url": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800", "alt": "Construction work" }, { "url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800", "alt": "Building construction" }, { "url": "https://images.unsplash.com/photo-1590644365607-1c5a38e2c1a1?w=800", "alt": "Construction planning" }] }, "projectsIntro": { "eyebrow": "Portfolio", "title": "Our recent projects", "button": "View all projects" }, "team": { "eyebrow": "Leadership", "title": "Meet our team", "description": "Experts in architecture, structural engineering, construction, and project management.", "members": [{ "name": "Md. Ashik Alahe", "role": "Chairman", "image": "https://randomuser.me/api/portraits/men/32.jpg" }, { "name": "Md. Arnob Adib", "role": "Vice-Chairman", "image": "https://randomuser.me/api/portraits/men/45.jpg" }, { "name": "Md. Abul Bashar", "role": "Managing Director", "image": "https://randomuser.me/api/portraits/men/22.jpg" }, { "name": "Md. Ashraful Khan", "role": "Director & CEO", "image": "https://randomuser.me/api/portraits/men/67.jpg" }, { "name": "Md. Omar Abdulla", "role": "Finance Director", "image": "https://randomuser.me/api/portraits/men/85.jpg" }], "experts": [{ "name": "ENGR. Md. Kamrul Islam", "role": "Head of Engineer" }, { "name": "ENGR. Md. Ashraful Alam", "role": "Structural Engineer" }, { "name": "Md. Sadi Ahmed", "role": "Safety Expert (IOSH, OSHA)" }, { "name": "Md. Wasim Hasan", "role": "Surveyor Expert" }] }, "contact": { "eyebrow": "Get in touch", "title": "Ready to build your dream?", "description": "We don't just build structures; we build confidence, create value, and shape possibilities for the future.", "offices": [{ "name": "Dhaka Office", "address": "Road No. 20, Sector-10, Uttara Model Town, Dhaka-1230, Bangladesh." }, { "name": "Gazipur Office", "address": "House No. 722/2, Block C, Gazipur Chowrasta, Gazipur-1702, Bangladesh." }], "phones": ["09613 245245", "01708 676509", "01931 729320 (Gazipur)"], "email": "asasconstructionconsultancy@gmail.com", "whatsapp": "8801708676509", "formTitle": "Get a free consultation", "formDescription": "Fill the form and we'll connect with you on WhatsApp instantly." }, "footer": { "description": "Ultimate Dream Maker. Building confidence, creating value, shaping possibilities since 2025.", "copyright": "© 2025 ASAS Construction & Consultancy. All rights reserved.", "social": [{ "platform": "facebook", "url": "#" }, { "platform": "linkedin", "url": "#" }, { "platform": "whatsapp", "url": "https://wa.me/8801708676509" }, { "platform": "youtube", "url": "#" }] }, "floatingChat": { "messengerUrl": "https://m.me/YOUR_FACEBOOK_PAGE_USERNAME", "whatsapp": "8801708676509" } }); note.textContent = "Starter content loaded. Save once to publish it."; }
+      } catch (e) { note.textContent = "Could not load: " + e.message; note.className = "text-sm text-red-600"; }
+    }
+    async function saveHomeForm(e) {
+      e.preventDefault(); const b = $("saveHomeContentBtn"), n = $("homeContentNotice"); b.disabled = true; b.textContent = "Saving...";
+      try { const content = collectHome(); const r = await fetch(HOME_CONTENT_URL, { method: "PUT", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }) }); const d = await r.json(); if (!r.ok) throw Error(d.message || "Save failed"); savedHome = d.content; n.textContent = "Saved successfully! Refresh your homepage to see changes."; n.className = "text-sm text-green-600"; }
+      catch (e) { n.textContent = e.message; n.className = "text-sm text-red-600"; } finally { b.disabled = false; b.textContent = "Save Home Page"; }
+    }
+    $("homeContentForm").addEventListener("submit", saveHomeForm);
+    $("reloadHomeContentBtn").addEventListener("click", loadHomeForm);
+    loadHomeForm();
+  </script>
+
+
+
+  <script>
+    /* Team member visual editor: keeps #teamMembers / #teamExperts textareas in sync,
+       so the existing fillHome() / collectHome() code works unchanged. */
+    (function () {
+      var tm = [], te = [];
+      var $id = function (id) { return document.getElementById(id); };
+      // Disable this legacy visual editor unless all of its old controls exist.
+      // The current Team Members module handles the data when these containers are absent.
+      if (!$id("teamMembers") || !$id("teamExperts") || !$id("tmList") || !$id("teList") || !$id("tmAddBtn") || !$id("teAddBtn")) return;
+      var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+      var clean = function (s) { return String(s || "").replace(/[|\r\n]+/g, " "); };
+      var initials = function (n) { var p = String(n || "").replace(/^(md\.?|engr\.?)\s+/i, "").trim().split(/\s+/).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase(); };
+
+      function parse(txt, withImage) {
+        return String(txt || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) {
+          var z = x.split("|").map(function (y) { return y.trim(); });
+          var o = { name: z[0] || "", role: z[1] || "" }; if (withImage) o.image = z[2] || ""; return o;
+        });
+      }
+      function sync() {
+        $id("teamMembers").value = tm.filter(function (m) { return clean(m.name).trim(); }).map(function (m) {
+          return [clean(m.name).trim(), clean(m.role).trim(), clean(m.image).trim()].join(" | ");
+        }).join("\n");
+        $id("teamExperts").value = te.filter(function (m) { return clean(m.name).trim(); }).map(function (m) {
+          return [clean(m.name).trim(), clean(m.role).trim()].join(" | ");
+        }).join("\n");
+        $id("tmCount").textContent = tm.length;
+        $id("teCount").textContent = te.length;
+      }
+      function load() {
+        tm = parse($id("teamMembers").value, true);
+        te = parse($id("teamExperts").value, false);
+        render();
+      }
+
+      var btn = "rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed";
+      function avatar(m) {
+        var img = m.image ? '<img src="' + esc(m.image) + '" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display=\'none\'">' : "";
+        return '<div class="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-orange-100 text-lg font-extrabold text-orange-600 shadow">' + esc(initials(m.name)) + img + '</div>';
+      }
+      function emptyBox(text) { return '<div class="rounded-xl border-2 border-dashed border-slate-200 p-6 text-center text-sm text-slate-400 md:col-span-2">' + text + '</div>'; }
+
+      function renderMembers() {
+        var box = $id("tmList");
+        if (!tm.length) { box.innerHTML = emptyBox('No members yet. Click <b>Add Member</b> to add the first one.'); return; }
+        box.innerHTML = tm.map(function (m, i) {
+          var shown = (m.image && m.image.indexOf("data:") === 0) ? "" : m.image;
+          return '<div class="rounded-xl border border-slate-200 bg-slate-50 p-3" data-i="' + i + '">'
+            + '<div class="flex gap-3"><div data-avatar>' + avatar(m) + '</div>'
+            + '<div class="min-w-0 flex-1 space-y-2">'
+            + '<input data-f="name" value="' + esc(m.name) + '" placeholder="Full name (e.g. Md. Ashik Alahe)" class="hc-input" style="margin-top:0">'
+            + '<input data-f="role" value="' + esc(m.role) + '" placeholder="Position (e.g. Chairman)" class="hc-input" style="margin-top:0"></div></div>'
+            + '<p data-warn class="mt-1 text-[11px] font-semibold text-red-500 ' + (m.name.trim() ? 'hidden' : '') + '">Name is required, otherwise this member will not be saved.</p>'
+            + '<div class="mt-2 flex flex-wrap items-center gap-2">'
+            + '<label class="cursor-pointer ' + btn + '"><i class="fas fa-camera mr-1"></i> Upload photo<input type="file" accept="image/*" data-act="file" class="hidden"></label>'
+            + (m.image ? '<button type="button" data-act="clearimg" class="' + btn + ' text-red-600">Remove photo</button>' : '')
+            + '<input data-f="image" value="' + esc(shown) + '" placeholder="' + (m.image && !shown ? 'Photo uploaded' : 'or paste photo URL') + '" class="hc-input min-w-[130px] flex-1 !text-xs" style="margin-top:0;padding:7px 10px">'
+            + '<span class="ml-auto flex gap-1">'
+            + '<button type="button" data-act="up" class="' + btn + '" ' + (i === 0 ? 'disabled' : '') + ' aria-label="Move up"><i class="fas fa-arrow-up"></i></button>'
+            + '<button type="button" data-act="down" class="' + btn + '" ' + (i === tm.length - 1 ? 'disabled' : '') + ' aria-label="Move down"><i class="fas fa-arrow-down"></i></button>'
+            + '<button type="button" data-act="del" class="' + btn + ' text-red-600" aria-label="Remove member"><i class="fas fa-trash"></i></button></span>'
+            + '</div></div>';
+        }).join("");
+      }
+      function renderExperts() {
+        var box = $id("teList");
+        if (!te.length) { box.innerHTML = emptyBox('No experts yet. Click <b>Add Expert</b>.'); return; }
+        box.innerHTML = te.map(function (m, i) {
+          return '<div class="grid items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[1fr_1fr_auto]" data-i="' + i + '">'
+            + '<input data-f="name" value="' + esc(m.name) + '" placeholder="Name (e.g. ENGR. Md. Kamrul Islam)" class="hc-input" style="margin-top:0">'
+            + '<input data-f="role" value="' + esc(m.role) + '" placeholder="Position (e.g. Structural Engineer)" class="hc-input" style="margin-top:0">'
+            + '<span class="flex gap-1">'
+            + '<button type="button" data-act="up" class="' + btn + '" ' + (i === 0 ? 'disabled' : '') + ' aria-label="Move up"><i class="fas fa-arrow-up"></i></button>'
+            + '<button type="button" data-act="down" class="' + btn + '" ' + (i === te.length - 1 ? 'disabled' : '') + ' aria-label="Move down"><i class="fas fa-arrow-down"></i></button>'
+            + '<button type="button" data-act="del" class="' + btn + ' text-red-600" aria-label="Remove expert"><i class="fas fa-trash"></i></button></span>'
+            + '<p data-warn class="text-[11px] font-semibold text-red-500 sm:col-span-3 ' + (m.name.trim() ? 'hidden' : '') + '">Name is required, otherwise this person will not be saved.</p></div>';
+        }).join("");
+      }
+      function render() { renderMembers(); renderExperts(); sync(); }
+
+      function photoToDataUrl(file, cb) {
+        if (!file || file.type.indexOf("image/") !== 0) { alert("Please choose an image file."); return; }
+        if (file.size > 8 * 1024 * 1024) { alert("Image is too large. Please choose one under 8 MB."); return; }
+        var url = URL.createObjectURL(file), img = new Image();
+        img.onload = function () {
+          var S = 300, c = document.createElement("canvas"); c.width = c.height = S;
+          var side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+          c.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, S, S);
+          URL.revokeObjectURL(url); cb(c.toDataURL("image/jpeg", 0.85));
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); alert("Could not read this image."); };
+        img.src = url;
+      }
+
+      function wire(listId, arr, isMembers) {
+        var box = $id(listId);
+        box.addEventListener("input", function (e) {
+          var card = e.target.closest("[data-i]"), f = e.target.getAttribute("data-f");
+          if (!card || !f) return;
+          var m = arr()[+card.getAttribute("data-i")]; m[f] = e.target.value;
+          var warn = card.querySelector("[data-warn]"); if (warn) warn.classList.toggle("hidden", !!m.name.trim());
+          if (isMembers) { var av = card.querySelector("[data-avatar]"); if (av) av.innerHTML = avatar(m); }
+          sync();
+        });
+        box.addEventListener("change", function (e) {
+          if (e.target.getAttribute("data-act") !== "file") return;
+          var card = e.target.closest("[data-i]"), m = arr()[+card.getAttribute("data-i")];
+          photoToDataUrl(e.target.files[0], function (d) { m.image = d; render(); });
+        });
+        box.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-act]"); if (!b) return;
+          var act = b.getAttribute("data-act"), card = b.closest("[data-i]"); if (!card || act === "file") return;
+          var a = arr(), i = +card.getAttribute("data-i");
+          if (act === "up" && i > 0) { var t = a[i - 1]; a[i - 1] = a[i]; a[i] = t; }
+          else if (act === "down" && i < a.length - 1) { var t2 = a[i + 1]; a[i + 1] = a[i]; a[i] = t2; }
+          else if (act === "clearimg") { a[i].image = ""; }
+          else if (act === "del") {
+            var nm = a[i].name.trim();
+            if (!confirm(nm ? 'Remove "' + nm + '" from the team?' : "Remove this entry?")) return;
+            a.splice(i, 1);
+          }
+          render();
+        });
+      }
+      wire("tmList", function () { return tm; }, true);
+      wire("teList", function () { return te; }, false);
+
+      function focusLast(listId) {
+        var items = $id(listId).querySelectorAll("[data-i]"), last = items[items.length - 1];
+        if (last) { last.scrollIntoView({ behavior: "smooth", block: "center" }); var inp = last.querySelector('[data-f="name"]'); if (inp) inp.focus({ preventScroll: true }); }
+      }
+      $id("tmAddBtn").addEventListener("click", function () { tm.push({ name: "", role: "", image: "" }); render(); focusLast("tmList"); });
+      $id("teAddBtn").addEventListener("click", function () { te.push({ name: "", role: "" }); render(); focusLast("teList"); });
+
+      // Re-draw the editor whenever the page loads / reloads saved content
+      var origFill = window.fillHome;
+      if (typeof origFill === "function") { window.fillHome = function (c) { origFill(c); load(); }; }
+      load();
+    })();
+  </script>
+
+
+  <script>
+    /* Team Members + About Page editor. Both save into /api/about-content,
+       so the Home page and the About page read the same team data. */
+    (() => {
+      const API = `${API_URL}/api/about-content`;
+      const $ = id => document.getElementById(id);
+      const v = id => $(id).value.trim();
+      const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const BTN = "rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed";
+      const initials = n => { const p = String(n || "").replace(/^(md\.?|engr\.?|ar\.?)\s+/i, "").trim().split(/\s+/).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase(); };
+      const note = (id, msg, cls) => { const e = $(id); e.textContent = msg; e.className = "text-sm " + (cls || "text-slate-500"); };
+
+      function avatarHTML(m) {
+        const img = m.image ? '<img src="' + esc(m.image) + '" alt="" class="absolute inset-0 h-full w-full object-cover" onerror="this.style.display=\'none\'">' : "";
+        return '<div class="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-orange-100 text-lg font-extrabold text-orange-600 shadow">' + esc(initials(m.name)) + img + '</div>';
+      }
+      function photoToDataUrl(file, cb) {
+        if (!file || file.type.indexOf("image/") !== 0) { alert("Please choose an image file."); return; }
+        if (file.size > 8 * 1024 * 1024) { alert("Image is too large. Please choose one under 8 MB."); return; }
+        const url = URL.createObjectURL(file), img = new Image();
+        img.onload = () => {
+          const S = 300, c = document.createElement("canvas"); c.width = c.height = S;
+          const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+          c.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, S, S); URL.revokeObjectURL(url); cb(c.toDataURL("image/jpeg", 0.85));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); alert("Could not read this image."); };
+        img.src = url;
+      }
+
+      /* ---------- generic card-list editor (people, steps, values, documents ...) ---------- */
+      function listEditor(root, cfg) {
+        let items = [];
+        const fields = cfg.fields, req = cfg.required || [];
+        const blank = () => { const o = {}; fields.forEach(f => o[f.key] = ""); if (cfg.photo) o.image = ""; return o; };
+        const missing = m => req.some(k => !String(m[k] || "").trim());
+        const changed = () => { cfg.onChange && cfg.onChange(); };
+        root.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-3"><p class="text-sm font-bold text-slate-800">' + esc(cfg.title || "") + ' <span data-count class="ml-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs font-bold text-orange-600">0</span></p>' +
+          '<button type="button" data-add class="rounded-lg bg-[#F26522] px-4 py-2 text-sm font-bold text-white hover:bg-orange-600"><i class="fas fa-plus mr-1"></i> ' + esc(cfg.addLabel || "Add") + '</button></div>' +
+          (cfg.hint ? '<p class="mt-1 text-xs text-slate-500">' + esc(cfg.hint) + '</p>' : "") +
+          '<div data-list class="mt-3 grid gap-3 ' + (cfg.cols || "") + '"></div>';
+        const list = root.querySelector("[data-list]"), countEl = root.querySelector("[data-count]");
+
+        function fieldHTML(f, m) {
+          const val = esc(m[f.key] || "");
+          const lab = cfg.photo ? "" : '<span class="mb-1 block text-xs font-semibold text-slate-600">' + esc(f.label) + '</span>';
+          const ctl = f.multiline
+            ? '<textarea data-f="' + f.key + '" rows="' + (f.rows || 3) + '" placeholder="' + esc(f.ph || "") + '" class="hc-input" style="margin-top:0">' + val + '</textarea>'
+            : '<input data-f="' + f.key + '" value="' + val + '" placeholder="' + esc(f.ph || "") + '" class="hc-input" style="margin-top:0">';
+          return '<label class="block">' + lab + ctl + '</label>';
+        }
+        function actions(i) {
+          return '<span class="ml-auto flex gap-1">' +
+            '<button type="button" data-act="up" class="' + BTN + '" ' + (i === 0 ? "disabled" : "") + ' aria-label="Move up"><i class="fas fa-arrow-up"></i></button>' +
+            '<button type="button" data-act="down" class="' + BTN + '" ' + (i === items.length - 1 ? "disabled" : "") + ' aria-label="Move down"><i class="fas fa-arrow-down"></i></button>' +
+            '<button type="button" data-act="del" class="' + BTN + ' text-red-600" aria-label="Remove"><i class="fas fa-trash"></i></button></span>';
+        }
+        function card(m, i) {
+          const fs = fields.map(f => fieldHTML(f, m)).join("");
+          const warn = '<p data-warn class="mt-1 text-[11px] font-semibold text-amber-600 ' + (missing(m) ? "" : "hidden") + '">' + esc(cfg.warn || "Please fill the required fields, otherwise this item will not be saved.") + '</p>';
+          if (cfg.photo) {
+            const shown = (m.image && m.image.indexOf("data:") === 0) ? "" : m.image;
+            return '<div class="rounded-xl border border-slate-200 bg-slate-50 p-3" data-i="' + i + '">' +
+              '<div class="flex gap-3"><div data-avatar>' + avatarHTML(m) + '</div><div class="min-w-0 flex-1 space-y-2">' + fs + '</div></div>' + warn +
+              '<div class="mt-2 flex flex-wrap items-center gap-2">' +
+              '<label class="cursor-pointer ' + BTN + '"><i class="fas fa-camera mr-1"></i> Upload photo<input type="file" accept="image/*" data-act="file" class="hidden"></label>' +
+              (m.image ? '<button type="button" data-act="clearimg" class="' + BTN + ' text-red-600">Remove photo</button>' : "") +
+              '<input data-f="image" value="' + esc(shown) + '" placeholder="' + (m.image && !shown ? "Photo uploaded" : "or paste photo link") + '" class="hc-input min-w-[130px] flex-1" style="margin-top:0;padding:7px 10px;font-size:12px">' +
+              actions(i) + '</div></div>';
+          }
+          return '<div class="rounded-xl border border-slate-200 bg-slate-50 p-3" data-i="' + i + '">' +
+            '<p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">' + esc(cfg.itemName || "Item") + ' ' + (i + 1) + '</p>' +
+            '<div class="space-y-2">' + fs + '</div>' + warn + '<div class="mt-2 flex">' + actions(i) + '</div></div>';
+        }
+        function render() {
+          list.innerHTML = items.length ? items.map(card).join("") : '<div class="col-span-full rounded-xl border-2 border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">' + (cfg.empty || "Nothing added yet.") + '</div>';
+          countEl.textContent = items.length;
+          cfg.onCount && cfg.onCount(items.length);
+        }
+        function focusLast() {
+          const last = list.querySelector("[data-i]:last-child"); if (!last) return;
+          if (last.scrollIntoView) last.scrollIntoView({ behavior: "smooth", block: "center" });
+          const inp = last.querySelector("[data-f]"); if (inp) inp.focus({ preventScroll: true });
+        }
+        list.addEventListener("input", e => {
+          const c = e.target.closest("[data-i]"), f = e.target.getAttribute("data-f"); if (!c || !f) return;
+          const m = items[+c.getAttribute("data-i")]; m[f] = e.target.value;
+          const w = c.querySelector("[data-warn]"); if (w) w.classList.toggle("hidden", !missing(m));
+          if (cfg.photo) { const av = c.querySelector("[data-avatar]"); if (av) av.innerHTML = avatarHTML(m); }
+          changed();
+        });
+        list.addEventListener("change", e => {
+          if (e.target.getAttribute("data-act") !== "file") return;
+          const m = items[+e.target.closest("[data-i]").getAttribute("data-i")];
+          photoToDataUrl(e.target.files[0], d => { m.image = d; render(); changed(); });
+        });
+        list.addEventListener("click", e => {
+          const b = e.target.closest("[data-act]"); if (!b) return;
+          const act = b.getAttribute("data-act"), c = b.closest("[data-i]"); if (!c || act === "file") return;
+          const i = +c.getAttribute("data-i");
+          if (act === "up" && i > 0) { const t = items[i - 1]; items[i - 1] = items[i]; items[i] = t; }
+          else if (act === "down" && i < items.length - 1) { const t = items[i + 1]; items[i + 1] = items[i]; items[i] = t; }
+          else if (act === "clearimg") { items[i].image = ""; }
+          else if (act === "del") {
+            const nm = String(items[i][fields[0].key] || "").trim();
+            if (!confirm(nm ? 'Remove "' + nm.slice(0, 60) + '"?' : "Remove this entry?")) return;
+            items.splice(i, 1);
+          }
+          render(); changed();
+        });
+        root.querySelector("[data-add]").addEventListener("click", () => { items.push(blank()); render(); changed(); focusLast(); });
+        render();
+        return {
+          set(arr) { items = (arr || []).map(x => Object.assign(blank(), x)); render(); },
+          get() { return items.filter(m => !missing(m)).map(m => { const o = {}; fields.forEach(f => o[f.key] = String(m[f.key] || "").trim()); if (cfg.photo) o.image = String(m.image || "").trim(); return o; }); },
+          skipped() { return items.filter(missing).length; },
+          count() { return items.length; }
+        };
+      }
+
+      /* ---------- shared data ---------- */
+      let content = {}, dirtyTeam = false, dirtyAbout = false;
+      async function saveAbout(patch) {
+        const body = Object.assign({}, content, patch);
+        const r = await fetch(API, { method: "PUT", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: body }) });
+        const d = await r.json(); if (!r.ok) throw Error(d.message || "Save failed");
+        content = d.content || body; return content;
+      }
+      const setTeamDirty = x => { dirtyTeam = x; $("tmDirty").classList.toggle("hidden", !x); };
+      const setAboutDirty = x => { dirtyAbout = x; $("abDirty").classList.toggle("hidden", !x); };
+      window.addEventListener("beforeunload", e => { if (dirtyTeam || dirtyAbout) { e.preventDefault(); e.returnValue = ""; } });
+
+      /* ---------- Team Members module ---------- */
+      const CATS = [
+        { key: "boardOfDirectors", label: "Board of Directors", icon: "fa-users", add: "Add Director", role: "Designation (e.g. Chairman)", hint: "Chairman, Vice-Chairman, Directors... Shown with photos on the Home page and the About page." },
+        { key: "architects", label: "Architects", icon: "fa-drafting-compass", add: "Add Architect", role: "Designation (e.g. Senior Architect)", hint: "Shown on the About page (and as short names on the Home page)." },
+        { key: "engineers", label: "Engineers", icon: "fa-hard-hat", add: "Add Engineer", role: "Designation (e.g. Structural Engineer)", hint: "Shown on the About page (and as short names on the Home page)." },
+        { key: "otherExperts", label: "Other Experts", icon: "fa-user-gear", add: "Add Expert", role: "Designation (e.g. Safety Expert)", hint: "Safety expert, surveyor and other specialists. This group appears on the About page only when it has someone." }
+      ];
+      const teamEd = {}, tabBtns = {};
+      let activeTab = CATS[0].key;
+      function paintTabs() {
+        CATS.forEach(c => {
+          const on = c.key === activeTab, b = tabBtns[c.key];
+          b.className = "rounded-xl px-4 py-2.5 text-sm font-bold transition " + (on ? "bg-[#F26522] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200");
+          b.querySelector("[data-n]").className = "ml-1 rounded-full px-2 py-0.5 text-xs font-bold " + (on ? "bg-white/25 text-white" : "bg-white text-slate-600");
+          b.setAttribute("aria-selected", on);
+          $("tmPanes").querySelector('[data-pane="' + c.key + '"]').classList.toggle("hidden", !on);
+        });
+      }
+      function updateImportBtn() {
+        const total = CATS.reduce((n, c) => n + (teamEd[c.key] ? teamEd[c.key].count() : 0), 0);
+        $("tmImportBtn").classList.toggle("hidden", total > 0);
+      }
+      CATS.forEach(c => {
+        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
+        b.innerHTML = '<i class="fas ' + c.icon + ' mr-2"></i>' + esc(c.label) + ' <span data-n>0</span>';
+        b.addEventListener("click", () => { activeTab = c.key; paintTabs(); });
+        $("tmTabs").appendChild(b); tabBtns[c.key] = b;
+        const pane = document.createElement("div"); pane.setAttribute("data-pane", c.key); $("tmPanes").appendChild(pane);
+        teamEd[c.key] = listEditor(pane, {
+          title: c.label, addLabel: c.add, hint: c.hint, photo: true, required: ["name"], cols: "md:grid-cols-2",
+          fields: [{ key: "name", ph: "Full name (e.g. Md. Ashik Alahe)" }, { key: "role", ph: c.role }],
+          warn: "Name is required, otherwise this person will not be saved.",
+          empty: "Nobody here yet. Click <b>" + esc(c.add) + "</b> to add the first person.",
+          onChange: () => setTeamDirty(true),
+          onCount: n => { b.querySelector("[data-n]").textContent = n; updateImportBtn(); }
+        });
+      });
+      paintTabs();
+
+      function fillTeam(t) { CATS.forEach(c => teamEd[c.key].set(t[c.key] || [])); }
+
+      $("saveTeamBtn").addEventListener("click", async () => {
+        const b = $("saveTeamBtn"); b.disabled = true; b.textContent = "Saving...";
+        try {
+          const team = {}; let skipped = 0;
+          CATS.forEach(c => { team[c.key] = teamEd[c.key].get(); skipped += teamEd[c.key].skipped(); });
+          await saveAbout({ team }); setTeamDirty(false);
+          note("tmNotice", "Saved! The Home and About pages will show these members." + (skipped ? " (" + skipped + " entry without a name was skipped.)" : ""), "text-green-600");
+        } catch (e) { note("tmNotice", e.message, "text-red-600"); }
+        finally { b.disabled = false; b.textContent = "Save Team Members"; }
+      });
+      $("tmImportBtn").addEventListener("click", async () => {
+        try {
+          const r = await fetch(`${API_URL}/api/home-content`, { credentials: "include" }), d = await r.json();
+          const t = (d && d.content && d.content.team) || {}, mem = t.members || [], exp = t.experts || [];
+          if (!r.ok || (!mem.length && !exp.length)) { note("tmNotice", "No old Home page team found to import.", "text-amber-600"); return; }
+          const g = { boardOfDirectors: mem.map(x => ({ name: x.name, role: x.role, image: x.image })), architects: [], engineers: [], otherExperts: [] };
+          exp.forEach(x => {
+            const s = ((x.name || "") + " " + (x.role || "")).toLowerCase();
+            const k = /architect/.test(s) ? "architects" : (/engr|engineer|structural/.test(s) ? "engineers" : "otherExperts");
+            g[k].push({ name: x.name, role: x.role, image: "" });
+          });
+          fillTeam(g); setTeamDirty(true);
+          note("tmNotice", "Imported " + (mem.length + exp.length) + " people. Check the groups, then press Save Team Members.", "text-green-600");
+        } catch (e) { note("tmNotice", e.message, "text-red-600"); }
+      });
+
+      /* ---------- About Page form ---------- */
+      const aboutChanged = () => setAboutDirty(true);
+      const stepsEd = listEditor($("abStepsBox"), {
+        title: "Steps", itemName: "Step", addLabel: "Add Step", required: ["title"], cols: "md:grid-cols-2",
+        fields: [{ key: "title", label: "Title", ph: "e.g. 01. Understand" }, { key: "description", label: "Description", ph: "What happens in this step?", multiline: true }],
+        warn: "Title is required, otherwise this step will not be saved.", empty: "No steps yet. Click <b>Add Step</b>.", onChange: aboutChanged
+      });
+      const valuesEd = listEditor($("abValuesBox"), {
+        title: "Values", itemName: "Value", addLabel: "Add Value", required: ["title"], cols: "md:grid-cols-2",
+        fields: [{ key: "title", label: "Title", ph: "e.g. Integrity" }, { key: "description", label: "Description", ph: "One short sentence", multiline: true }],
+        warn: "Title is required, otherwise this value will not be saved.", empty: "No values yet. Click <b>Add Value</b>.", onChange: aboutChanged
+      });
+      const whyEd = listEditor($("abWhyBox"), {
+        title: "Reasons", itemName: "Reason", addLabel: "Add Reason", required: ["text"],
+        fields: [{ key: "text", label: "Reason", ph: "Why should clients choose ASAS?", multiline: true, rows: 2 }],
+        warn: "Write the reason, otherwise it will not be saved.", empty: "No reasons yet. Click <b>Add Reason</b>.", onChange: aboutChanged
+      });
+      const docsEd = listEditor($("abDocsBox"), {
+        title: "Documents", itemName: "Document", addLabel: "Add Document", required: ["title", "url"], cols: "md:grid-cols-2",
+        fields: [{ key: "title", label: "Document title", ph: "e.g. Trade License" }, { key: "detail", label: "Number / note (optional)", ph: "e.g. License No: 12345" }, { key: "url", label: "Document link (PDF)", ph: "https://... or assets/documents/trade-license.pdf" }],
+        warn: "Title and link are both required, otherwise this document will not be saved.", empty: "No documents yet. Click <b>Add Document</b>.", onChange: aboutChanged
+      });
+
+      const previewFns = ["abHeroImage", "abStoryImage", "abWhyImage"].map(id => {
+        const inp = $(id), img = document.querySelector('[data-preview-for="' + id + '"]');
+        img.onload = () => img.classList.remove("hidden"); img.onerror = () => img.classList.add("hidden");
+        const upd = () => { const u = inp.value.trim(); if (u) img.src = u; else img.classList.add("hidden"); };
+        inp.addEventListener("input", upd); return upd;
+      });
+      $("aboutContentForm").addEventListener("input", aboutChanged);
+      $("abExpandAll").addEventListener("click", () => document.querySelectorAll("#aboutContentForm details").forEach(d => d.open = true));
+      $("abCollapseAll").addEventListener("click", () => document.querySelectorAll("#aboutContentForm details").forEach(d => d.open = false));
+
+      function fillAbout(c) {
+        const h = c.hero || {}, s = c.story || {}, a = c.approach || {}, m = c.mission || {}, vi = c.vision || {}, va = c.values || {}, w = c.whyChooseUs || {}, cta = c.cta || {};
+        const f = { abBadge: h.badge, abTitle: h.title, abDesc: h.description, abHeroImage: h.image, abStoryEyebrow: s.eyebrow, abStoryTitle: s.title, abP1: s.paragraphs && s.paragraphs[0], abP2: s.paragraphs && s.paragraphs[1], abP3: s.paragraphs && s.paragraphs[2], abStoryImage: s.image, abYear: s.foundedYear, abApproachTitle: a.title, abApproachDesc: a.description, abMissionTitle: m.title, abMission: m.text, abVisionTitle: vi.title, abVision: vi.text, abValuesTitle: va.title, abWhyTitle: w.title, abWhyImage: w.image, abCtaTitle: cta.title, abCtaDesc: cta.description, abCtaButton: cta.button };
+        Object.entries(f).forEach(([id, x]) => $(id).value = x == null ? "" : x);
+        stepsEd.set(a.steps || []); valuesEd.set(va.items || []); whyEd.set((w.items || []).map(t => ({ text: t }))); docsEd.set(c.legalDocuments || []);
+        previewFns.forEach(fn => fn());
+      }
+      function collectAbout() {
+        return {
+          hero: { badge: v("abBadge"), title: v("abTitle"), description: v("abDesc"), image: v("abHeroImage") },
+          story: { eyebrow: v("abStoryEyebrow"), title: v("abStoryTitle"), paragraphs: [v("abP1"), v("abP2"), v("abP3")], image: v("abStoryImage"), foundedYear: v("abYear") },
+          approach: { title: v("abApproachTitle"), description: v("abApproachDesc"), steps: stepsEd.get() },
+          mission: { title: v("abMissionTitle"), text: v("abMission") }, vision: { title: v("abVisionTitle"), text: v("abVision") },
+          values: { title: v("abValuesTitle"), items: valuesEd.get() },
+          whyChooseUs: { title: v("abWhyTitle"), image: v("abWhyImage"), items: whyEd.get().map(x => x.text) },
+          legalDocuments: docsEd.get(),
+          cta: { title: v("abCtaTitle"), description: v("abCtaDesc"), button: v("abCtaButton") }
+        };
+      }
+      $("aboutContentForm").addEventListener("submit", async e => {
+        e.preventDefault(); const b = $("saveAboutBtn"); b.disabled = true; b.textContent = "Saving...";
+        try {
+          const skipped = stepsEd.skipped() + valuesEd.skipped() + whyEd.skipped() + docsEd.skipped();
+          await saveAbout(collectAbout()); setAboutDirty(false);
+          note("aboutNotice", "About page saved." + (skipped ? " " + skipped + " incomplete item(s) were skipped." : ""), "text-green-600");
+        } catch (err) { note("aboutNotice", err.message, "text-red-600"); }
+        finally { b.disabled = false; b.textContent = "Save About Page"; }
+      });
+
+      /* ---------- load / reload ---------- */
+      async function load() {
+        note("aboutNotice", "Loading..."); note("tmNotice", "Loading...");
+        try {
+          const r = await fetch(API, { credentials: "include" }), d = await r.json();
+          if (!r.ok) throw Error(d.message || "Load failed");
+          content = d.content || {};
+          fillAbout(content); fillTeam(content.team || {});
+          setAboutDirty(false); setTeamDirty(false);
+          const msg = d.content ? "Saved content loaded." : "No saved content yet. Fill it in and save.";
+          note("aboutNotice", msg); note("tmNotice", msg);
+        } catch (e) { note("aboutNotice", e.message, "text-red-600"); note("tmNotice", e.message, "text-red-600"); }
+      }
+      const reload = () => { if ((dirtyAbout || dirtyTeam) && !confirm("Reload saved content? Unsaved changes will be lost.")) return; load(); };
+      $("reloadAboutBtn").addEventListener("click", reload);
+      $("tmReloadBtn").addEventListener("click", reload);
+      load();
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const GALLERY_ADMIN_API = "http://127.0.0.1:5000/api/gallery";
+      const GALLERY_ADMIN_HOST = "http://127.0.0.1:5000";
+      const byId = id => document.getElementById(id);
+      const form = byId("galleryForm");
+      if (!form) return;
+
+      const panel = byId("galleryFormPanel");
+      const tableBody = byId("galleryTableBody");
+      const notice = byId("galleryNotice");
+      const saveButton = byId("saveGalleryBtn");
+      const imageInput = byId("galleryImage");
+      let galleryRecords = [];
+      let currentImage = "";
+
+      function imageUrl(path) {
+        if (!path) return "";
+        return path.startsWith("http") ? path : `${GALLERY_ADMIN_HOST}${path}`;
+      }
+      function safeText(value) {
+        return String(value || "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        }[char]));
+      }
+      function showNotice(message, isError = false) {
+        notice.textContent = message;
+        notice.className = `rounded-xl px-4 py-3 text-sm ${isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"}`;
+      }
+      function openForm(photo = null) {
+        form.reset();
+        byId("galleryId").value = photo?._id || "";
+        byId("galleryPhotoTitle").value = photo?.title || "";
+        byId("galleryCategory").value = photo?.category || "projects";
+        byId("gallerySubtitle").value = photo?.subtitle || "";
+        byId("galleryStatus").value = String(photo?.isActive !== false);
+        currentImage = photo?.image || "";
+        byId("galleryFormTitle").textContent = photo ? "Update Gallery Photo" : "Add Gallery Photo";
+        saveButton.textContent = photo ? "Update Photo" : "Save Photo";
+        byId("galleryImagePreview").innerHTML = currentImage
+          ? `<img src="${imageUrl(currentImage)}" alt="Current gallery photo" class="h-36 w-48 rounded-xl border object-cover">`
+          : '<p class="text-xs text-slate-400">No photo selected yet.</p>';
+        imageInput.required = !photo;
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      function closeForm() {
+        panel.classList.add("hidden");
+        form.reset();
+        currentImage = "";
+        byId("galleryImagePreview").innerHTML = "";
+      }
+      function renderRows() {
+        const filter = byId("galleryCategoryFilter").value;
+        const rows = galleryRecords.filter(photo => filter === "all" || photo.category === filter);
+        byId("galleryCount").textContent = `${rows.length} photo${rows.length === 1 ? "" : "s"} shown`;
+        if (!rows.length) {
+          tableBody.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">No gallery photos found. Click “Add Gallery Photo” to upload one.</td></tr>';
+          return;
+        }
+        tableBody.innerHTML = rows.map(photo => `
+      <tr>
+        <td class="px-5 py-3"><img src="${imageUrl(photo.image)}" alt="${safeText(photo.title)}" class="h-14 w-20 rounded-lg border object-cover"></td>
+        <td class="px-5 py-3"><p class="font-semibold text-slate-800">${safeText(photo.title)}</p><p class="mt-1 text-xs text-slate-500">${safeText(photo.subtitle)}</p></td>
+        <td class="px-5 py-3"><span class="rounded-full bg-purple-50 px-2.5 py-1 text-xs font-semibold text-purple-700">${photo.category === "team" ? "Team & Events" : photo.category === "training" ? "Training" : "Projects"}</span></td>
+        <td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-semibold ${photo.isActive ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-600"}">${photo.isActive ? "Published" : "Hidden"}</span></td>
+        <td class="px-5 py-3 text-right whitespace-nowrap">
+          <button type="button" data-edit-gallery="${photo._id}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50">Edit</button>
+          <button type="button" data-delete-gallery="${photo._id}" class="ml-1 rounded-lg border border-red-100 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+      }
+      async function loadGalleryAdmin() {
+        tableBody.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">Loading photos...</td></tr>';
+        try {
+          const response = await fetch(`${GALLERY_ADMIN_API}/admin/all`, { credentials: "include" });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Could not load gallery photos.");
+          galleryRecords = Array.isArray(result) ? result : (result.photos || []);
+          renderRows();
+        } catch (error) {
+          tableBody.innerHTML = `<tr><td colspan="5" class="px-5 py-10 text-center text-red-500">${safeText(error.message)}</td></tr>`;
+          byId("galleryCount").textContent = "Could not load photos";
+        }
+      }
+      imageInput.addEventListener("change", () => {
+        const file = imageInput.files[0];
+        if (!file) return;
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+          showNotice("Please choose a JPG, PNG or WEBP image up to 5 MB.", true);
+          imageInput.value = "";
+          return;
+        }
+        byId("galleryImagePreview").innerHTML = `<img src="${URL.createObjectURL(file)}" alt="Selected photo preview" class="h-36 w-48 rounded-xl border object-cover">`;
+      });
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const id = byId("galleryId").value;
+        const data = new FormData();
+        data.append("title", byId("galleryPhotoTitle").value.trim());
+        data.append("category", byId("galleryCategory").value);
+        data.append("subtitle", byId("gallerySubtitle").value.trim());
+        data.append("isActive", byId("galleryStatus").value);
+        if (!id && !imageInput.files[0]) {
+          showNotice("Please choose a photo before uploading.", true);
+          imageInput.focus();
+          return;
+        }
+        if (imageInput.files[0]) data.append("image", imageInput.files[0]);
+
+        // Temporary diagnostics: verify the values before sending the upload.
+        console.log("[Gallery Upload] title:", data.get("title"));
+        console.log("[Gallery Upload] image:", data.get("image"));
+        console.log("[Gallery Upload] selected file:", imageInput.files[0]);
+
+        saveButton.disabled = true;
+        saveButton.textContent = id ? "Updating..." : "Uploading...";
+        try {
+          const response = await fetch(id ? `${GALLERY_ADMIN_API}/${encodeURIComponent(id)}` : GALLERY_ADMIN_API, {
+            method: id ? "PUT" : "POST",
+            credentials: "include",
+            body: data
+          });
+          const responseText = await response.text();
+          let result = {};
+          try { result = responseText ? JSON.parse(responseText) : {}; }
+          catch { throw new Error(`Server returned an unexpected response (HTTP ${response.status}). Check the backend terminal.`); }
+          if (!response.ok) throw new Error(result.message || `Upload failed (HTTP ${response.status}).`);
+          closeForm();
+          showNotice(id ? "Gallery photo updated successfully." : "Gallery photo uploaded successfully.");
+          await loadGalleryAdmin();
+        } catch (error) {
+          const message = error instanceof TypeError
+            ? "Cannot reach the backend. Make sure the server is running on http://127.0.0.1:5000 and check CORS settings."
+            : error.message;
+          showNotice(message, true);
+        } finally {
+          saveButton.disabled = false;
+          saveButton.textContent = byId("galleryId").value ? "Update Photo" : "Save Photo";
+        }
+      });
+      tableBody.addEventListener("click", async event => {
+        const editButton = event.target.closest("[data-edit-gallery]");
+        const deleteButton = event.target.closest("[data-delete-gallery]");
+        if (editButton) {
+          const photo = galleryRecords.find(item => item._id === editButton.dataset.editGallery);
+          if (photo) openForm(photo);
+        }
+        if (deleteButton) {
+          const id = deleteButton.dataset.deleteGallery;
+          if (!confirm("Delete this gallery photo permanently?")) return;
+          try {
+            const response = await fetch(`${GALLERY_ADMIN_API}/${encodeURIComponent(id)}`, {
+              method: "DELETE", credentials: "include"
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || "Could not delete photo.");
+            showNotice("Gallery photo deleted successfully.");
+            await loadGalleryAdmin();
+          } catch (error) {
+            showNotice(error.message, true);
+          }
+        }
+      });
+      byId("showGalleryFormBtn").addEventListener("click", () => openForm());
+      byId("cancelGalleryFormTopBtn").addEventListener("click", closeForm);
+      byId("cancelGalleryFormBtn").addEventListener("click", closeForm);
+      byId("refreshGalleryBtn").addEventListener("click", loadGalleryAdmin);
+      byId("galleryCategoryFilter").addEventListener("change", renderRows);
+      loadGalleryAdmin();
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const API = "http://127.0.0.1:5000/api/messages";
+      const $ = id => document.getElementById(id);
+      const list = $("messagesList");
+      if (!list) return;
+
+      let messages = [];
+
+      function escapeHtml(value) {
+        return String(value || "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        }[char]));
+      }
+
+      function notice(message, isError = false) {
+        const box = $("messageNotice");
+        box.textContent = message;
+        box.className = `mx-5 mt-4 rounded-xl px-4 py-3 text-sm ${isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"}`;
+        box.classList.remove("hidden");
+      }
+
+      function formatDate(value) {
+        if (!value) return "";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleString();
+      }
+
+      function renderMessages() {
+        const query = $("messageSearch").value.trim().toLowerCase();
+        const status = $("messageStatusFilter").value;
+
+        const filtered = messages.filter(item => {
+          const matchesStatus = status === "all" || (status === "read" ? item.isRead : !item.isRead);
+          const haystack = `${item.name || ""} ${item.email || ""} ${item.message || ""}`.toLowerCase();
+          return matchesStatus && haystack.includes(query);
+        });
+
+        const unread = messages.filter(item => !item.isRead).length;
+        $("messageCount").textContent = `${messages.length} total · ${unread} unread · ${filtered.length} shown`;
+        const badge = $("unreadMessageBadge");
+        if (badge) {
+          badge.textContent = unread > 99 ? "99+" : String(unread);
+          badge.classList.toggle("hidden", unread === 0);
+        }
+
+        if (!filtered.length) {
+          list.innerHTML = '<div class="p-10 text-center text-sm text-slate-400">No messages found.</div>';
+          return;
+        }
+
+        list.innerHTML = filtered.map(item => `
+      <article class="p-5 ${item.isRead ? "bg-white" : "bg-orange-50/30"}">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.isRead ? "bg-slate-100 text-slate-600" : "bg-orange-100 text-orange-700"} font-bold">
+            ${escapeHtml((item.name || "U").charAt(0).toUpperCase())}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-sm font-bold text-slate-900">${escapeHtml(item.name)}</h3>
+              <span class="rounded-full px-2 py-1 text-[10px] font-semibold ${item.isRead ? "bg-slate-100 text-slate-600" : "bg-orange-100 text-orange-700"}">${item.isRead ? "Read" : "Unread"}</span>
+              <span class="text-xs text-slate-400">${escapeHtml(formatDate(item.createdAt))}</span>
+            </div>
+            <a class="mt-1 inline-block text-xs font-medium text-blue-600 hover:underline" href="mailto:${encodeURIComponent(item.email || "")}">${escapeHtml(item.email)}</a>
+            <p class="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700">${escapeHtml(item.message)}</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="mailto:${encodeURIComponent(item.email || "")}?subject=${encodeURIComponent("Re: Your message to ASAS Construction & Consultancy")}" class="rounded-lg bg-[#F26522] px-3 py-2 text-xs font-semibold text-white hover:bg-orange-600">
+                <i class="fas fa-reply mr-1"></i> Reply by Email
+              </a>
+              <button type="button" data-toggle-read="${item._id}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                <i class="fas fa-${item.isRead ? "envelope" : "envelope-open"} mr-1"></i> Mark ${item.isRead ? "Unread" : "Read"}
+              </button>
+              <button type="button" data-delete-message="${item._id}" class="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50">
+                <i class="fas fa-trash mr-1"></i> Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join("");
+      }
+
+      async function loadMessages() {
+        list.innerHTML = '<div class="p-8 text-center text-sm text-slate-400">Loading messages...</div>';
+        try {
+          const response = await fetch(`${API}/admin/all`, { credentials: "include" });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Could not load messages.");
+          messages = Array.isArray(result) ? result : (Array.isArray(result.messages) ? result.messages : []);
+          renderMessages();
+        } catch (error) {
+          list.innerHTML = `<div class="p-8 text-center text-sm text-red-500">${escapeHtml(error.message)}</div>`;
+          $("messageCount").textContent = "Could not load messages";
+        }
+      }
+
+      async function updateReadStatus(id, isRead) {
+        const response = await fetch(`${API}/${encodeURIComponent(id)}/read`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ isRead })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Could not update message.");
+      }
+
+      async function deleteMessage(id) {
+        if (!confirm("Delete this message permanently?")) return;
+        const response = await fetch(`${API}/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          credentials: "include"
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Could not delete message.");
+        messages = messages.filter(item => item._id !== id);
+        renderMessages();
+        notice("Message deleted.");
+      }
+
+      $("refreshMessagesBtn").addEventListener("click", loadMessages);
+      $("messageSearch").addEventListener("input", renderMessages);
+      $("messageStatusFilter").addEventListener("change", renderMessages);
+
+      list.addEventListener("click", async event => {
+        const toggle = event.target.closest("[data-toggle-read]");
+        const del = event.target.closest("[data-delete-message]");
+        try {
+          if (toggle) {
+            const item = messages.find(x => x._id === toggle.dataset.toggleRead);
+            if (!item) return;
+            await updateReadStatus(item._id, !item.isRead);
+            item.isRead = !item.isRead;
+            renderMessages();
+            notice(item.isRead ? "Message marked as read." : "Message marked as unread.");
+          }
+          if (del) await deleteMessage(del.dataset.deleteMessage);
+        } catch (error) {
+          notice(error.message, true);
+        }
+      });
+
+      loadMessages();
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const API = "http://127.0.0.1:5000/api/company-settings";
+      const $ = id => document.getElementById(id);
+      const form = $("companySettingsForm");
+      if (!form) return;
+
+      const fields = {
+        companyName: "settingCompanyName",
+        tagline: "settingTagline",
+        description: "settingDescription",
+        email: "settingEmail",
+        hours: "settingHours",
+        phone1: "settingPhone1",
+        phone2: "settingPhone2",
+        phone3: "settingPhone3",
+        whatsapp: "settingWhatsapp",
+        dhakaAddress: "settingDhakaAddress",
+        gazipurAddress: "settingGazipurAddress",
+        mapUrl: "settingMapUrl",
+        facebook: "settingFacebook",
+        linkedin: "settingLinkedin",
+        youtube: "settingYoutube",
+        instagram: "settingInstagram"
+      };
+
+      function showNotice(message, error = false) {
+        const box = $("companySettingsNotice");
+        box.textContent = message;
+        box.className = `rounded-xl px-4 py-3 text-sm ${error ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"}`;
+        box.classList.remove("hidden");
+      }
+
+      function fillForm(data) {
+        Object.entries(fields).forEach(([key, id]) => {
+          $(id).value = data?.[key] ?? "";
+        });
+      }
+
+      async function loadSettings() {
+        try {
+          const response = await fetch(API, { credentials: "include" });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Could not load company settings.");
+          fillForm(result.settings || result);
+          showNotice("Saved company settings loaded.");
+        } catch (error) {
+          showNotice(error.message, true);
+        }
+      }
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const settings = {};
+        Object.entries(fields).forEach(([key, id]) => settings[key] = $(id).value.trim());
+
+        const button = $("saveCompanySettingsBtn");
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+        try {
+          const response = await fetch(API, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ settings })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Could not save company settings.");
+          fillForm(result.settings || settings);
+          showNotice("Company settings saved. The public Contact page will show the updated information.");
+        } catch (error) {
+          showNotice(error.message, true);
+        } finally {
+          button.disabled = false;
+          button.innerHTML = '<i class="fas fa-save mr-2"></i>Save Company Settings';
+        }
+      });
+
+      $("reloadCompanySettingsBtn").addEventListener("click", loadSettings);
+      loadSettings();
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const API = "http://127.0.0.1:5000";
+      const byId = id => document.getElementById(id);
+
+      // Make the requested dashboard modules collapsible without removing or renaming
+      // any existing controls, forms, fields, links or API scripts.
+      function makeCollapsible(section) {
+        if (!section || section.dataset.collapseReady === "true") return;
+        const label = section.dataset.collapseLabel || section.querySelector("h2, h3")?.textContent?.trim() || "Section";
+        const children = Array.from(section.childNodes);
+        const details = document.createElement("details");
+        details.className = "dashboard-collapse";
+        details.open = true;
+
+        const summary = document.createElement("summary");
+        summary.innerHTML = `<span class="flex min-w-0 items-center gap-2"><i class="fas fa-layer-group text-[#F26522]"></i><span>${label}</span></span><span class="flex items-center gap-2 text-xs font-semibold text-slate-400"><span class="collapse-state">Collapse</span><i class="fas fa-chevron-down collapse-chevron"></i></span>`;
+
+        const content = document.createElement("div");
+        content.className = "dashboard-collapse-content";
+        children.forEach(child => content.appendChild(child));
+        details.append(summary, content);
+        section.appendChild(details);
+        section.dataset.collapseReady = "true";
+
+        details.addEventListener("toggle", () => {
+          const state = summary.querySelector(".collapse-state");
+          if (state) state.textContent = details.open ? "Collapse" : "Expand";
+        });
+      }
+
+      function setupCollapsibleSections() {
+        document.querySelectorAll("main [data-collapse-label]").forEach(makeCollapsible);
+        // Make the individual editor groups collapsible too, including Home Page content cards.
+        document.querySelectorAll("#home-content form > .rounded-2xl.bg-white.border, #about-content form > details").forEach((item, index) => {
+          if (item.tagName === "DETAILS") return; // About editor already uses native details.
+          if (item.dataset.collapseReady === "true") return;
+          const title = item.querySelector("h3")?.textContent?.trim() || `Content Group ${index + 1}`;
+          const details = document.createElement("details");
+          details.className = "dashboard-collapse";
+          details.open = true;
+          const summary = document.createElement("summary");
+          summary.innerHTML = `<span class="flex items-center gap-2"><i class="fas fa-chevron-circle-down text-[#F26522]"></i>${title}</span><i class="fas fa-chevron-down collapse-chevron"></i>`;
+          const content = document.createElement("div");
+          content.className = "dashboard-collapse-content";
+          Array.from(item.childNodes).forEach(child => content.appendChild(child));
+          details.append(summary, content);
+          item.replaceWith(details);
+          details.addEventListener("toggle", () => {
+            const icon = summary.querySelector(".fa-chevron-circle-down");
+            if (icon) icon.className = `fas ${details.open ? "fa-chevron-circle-down" : "fa-chevron-circle-right"} text-[#F26522]`;
+          });
+        });
+      }
+
+      function safeText(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        }[char]));
+      }
+
+      async function getArray(url, nestedKey) {
+        const response = await fetch(url, { credentials: "include" });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Could not load dashboard data.");
+        if (Array.isArray(result)) return result;
+        return Array.isArray(result?.[nestedKey]) ? result[nestedKey] : [];
+      }
+
+      async function loadOverviewAndRecentProjects() {
+        const status = byId("overviewStatus");
+        const recentBody = byId("recentProjectsTableBody");
+
+        const [projectsResult, galleryResult, servicesResult, messagesResult] = await Promise.allSettled([
+          getArray(`${API}/api/projects`, "projects"),
+          getArray(`${API}/api/gallery`, "photos"),
+          getArray(`${API}/api/services`, "services"),
+          getArray(`${API}/api/messages/admin/all`, "messages")
+        ]);
+
+        const projects = projectsResult.status === "fulfilled" ? projectsResult.value : null;
+        const gallery = galleryResult.status === "fulfilled" ? galleryResult.value : null;
+        const services = servicesResult.status === "fulfilled" ? servicesResult.value : null;
+        const messages = messagesResult.status === "fulfilled" ? messagesResult.value : null;
+
+        if (projects) {
+          byId("overviewTotalProjects").textContent = projects.length;
+          const sorted = [...projects].sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+          const recent = sorted.slice(0, 5);
+          byId("recentProjectsCount").textContent = `${projects.length} total project(s) · Showing latest ${recent.length}`;
+          if (!recent.length) {
+            recentBody.innerHTML = '<tr><td colspan="3" class="px-5 py-8 text-center text-slate-400">No projects have been added yet.</td></tr>';
+          } else {
+            recentBody.innerHTML = recent.map(project => {
+              const statusClass = project.status === "Completed" ? "bg-green-50 text-green-700" :
+                project.status === "Ongoing" ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-700";
+              return `<tr>
+            <td class="px-5 py-4 font-semibold text-slate-800">${safeText(project.title || "Untitled project")}</td>
+            <td class="px-5 py-4 text-slate-500">${safeText(project.location || "—")}</td>
+            <td class="px-5 py-4"><span class="rounded-full px-2.5 py-1 text-xs font-semibold ${statusClass}">${safeText(project.status || "Upcoming")}</span></td>
+          </tr>`;
+            }).join("");
+          }
+        } else {
+          byId("overviewTotalProjects").textContent = "—";
+          byId("recentProjectsCount").textContent = "Unable to load recent projects";
+          recentBody.innerHTML = '<tr><td colspan="3" class="px-5 py-8 text-center text-red-500">Could not load projects. Check the Projects API.</td></tr>';
+        }
+
+        if (gallery) byId("overviewGalleryImages").textContent = gallery.filter(item => item.isActive !== false).length;
+        else byId("overviewGalleryImages").textContent = "—";
+
+        if (services) byId("overviewServices").textContent = services.filter(item => (item.status || "Active") === "Active").length;
+        else byId("overviewServices").textContent = "—";
+
+        if (messages) {
+          const unread = messages.filter(item => !item.isRead).length;
+          byId("overviewNewMessages").textContent = unread;
+        } else {
+          byId("overviewNewMessages").textContent = "—";
+        }
+
+        const hasFailure = [projectsResult, galleryResult, servicesResult, messagesResult].some(result => result.status === "rejected");
+        if (status) {
+          status.textContent = hasFailure ? "Some data unavailable" : "Live data";
+          status.className = hasFailure
+            ? "rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700"
+            : "rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadOverviewAndRecentProjects();
+      });
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const API = "http://127.0.0.1:5000/api/admin";
+      const $ = id => document.getElementById(id);
+      function showNotice(id, message, success = false) {
+        const box = $(id); box.textContent = message; box.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-green-50", "text-green-700");
+        box.classList.add(success ? "bg-green-50" : "bg-red-50", success ? "text-green-700" : "text-red-700");
+      }
+      async function loadAdminProfile() {
+        try {
+          const response = await fetch(`${API}/profile`, { credentials: "include" });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.message || "Could not load admin account.");
+          $("adminCurrentEmail").textContent = data.email || "Not available";
+        } catch (error) {
+          $("adminCurrentEmail").textContent = "Could not load";
+          showNotice("adminEmailNotice", error.message);
+        }
+      }
+      $("adminEmailForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = $("adminEmailSaveBtn"); button.disabled = true; button.textContent = "Updating...";
+        try {
+          const response = await fetch(`${API}/change-email`, { method: "PATCH", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ newEmail: $("adminNewEmail").value.trim(), currentPassword: $("adminEmailCurrentPassword").value }) });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.message || "Email could not be updated.");
+          showNotice("adminEmailNotice", data.message || "Email updated. Please log in again.", true);
+          setTimeout(() => window.location.href = "login.html", 1400);
+        } catch (error) { showNotice("adminEmailNotice", error.message); }
+        finally { button.disabled = false; button.innerHTML = '<i class="fas fa-save mr-2"></i>Update Email'; }
+      });
+      $("adminPasswordForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const currentPassword = $("adminPasswordCurrent").value;
+        const newPassword = $("adminPasswordNew").value;
+        const confirmPassword = $("adminPasswordConfirm").value;
+        if (newPassword.length < 8) return showNotice("adminPasswordNotice", "New password must be at least 8 characters.");
+        if (newPassword !== confirmPassword) return showNotice("adminPasswordNotice", "New password and confirmation do not match.");
+        const button = $("adminPasswordSaveBtn"); button.disabled = true; button.textContent = "Updating...";
+        try {
+          const response = await fetch(`${API}/change-password`, { method: "PATCH", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ currentPassword, newPassword }) });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.message || "Password could not be updated.");
+          showNotice("adminPasswordNotice", data.message || "Password updated. Please log in again.", true);
+          setTimeout(() => window.location.href = "login.html", 1400);
+        } catch (error) { showNotice("adminPasswordNotice", error.message); }
+        finally { button.disabled = false; button.innerHTML = '<i class="fas fa-key mr-2"></i>Update Password'; }
+      });
+      loadAdminProfile();
+    })();
+
+
+
+
+
+
+
+
+function togglePassword(inputId, button) {
+  const input = document.getElementById(inputId);
+  const icon = button.querySelector("i");
+
+  if (input.type === "password") {
+    input.type = "text";
+    icon.classList.replace("fa-eye", "fa-eye-slash");
+    button.setAttribute("aria-label", "Hide password");
+  } else {
+    input.type = "password";
+    icon.classList.replace("fa-eye-slash", "fa-eye");
+    button.setAttribute("aria-label", "Show password");
+  }
+}
+
+
+  </script>
+<script src="dashboard-pages.js"></script>
+
+</body>
+
+</html>

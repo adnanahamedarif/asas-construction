@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASAS Construction & Consultancy | Ultimate Dream Maker</title>
+
+    <!-- Primary SEO -->
+    <meta name="description"
+        content="ASAS Construction & Consultancy provides professional architectural design, structural engineering, construction consultancy, project management and engineering solutions in Bangladesh.">
+
+    <meta name="keywords"
+        content="ASAS Construction, Construction Company Bangladesh, Architectural Design Bangladesh, Structural Design, Construction Consultancy">
+
+    <meta name="author" content="ASAS Construction & Consultancy">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL: replace with your actual domain -->
+    <link rel="canonical" href="https://yourdomain.com/">
+
+    <!-- Open Graph SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ASAS Construction & Consultancy">
+    <meta property="og:description" content="The Ultimate Dream Maker. Building confidence, creating value.">
+    <meta property="og:image" content="https://yourdomain.com/assets/images/logo.jpeg">
+    <meta property="og:url" content="https://yourdomain.com/">
+    <meta property="og:site_name" content="ASAS Construction & Consultancy">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#F26522">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            font-family: "Inter", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg {
+            background-image:
+                linear-gradient(135deg,
+                    rgba(0, 0, 0, 0.75) 0%,
+                    rgba(0, 0, 0, 0.4) 100%),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.03);
+        }
+
+        .service-card:hover {
+            border-color: #f97316;
+            transform: translateY(-5px);
+            box-shadow:
+                0 20px 25px -5px rgba(0, 0, 0, 0.05),
+                0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+
+        .team-img {
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-img {
+            transform: scale(1.02);
+            filter: brightness(0.95);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #f97316;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .stat-item:hover .stat-number {
+            color: #f97316;
+        }
+
+        .bg-orange-custom {
+            background-color: #f97316;
+        }
+
+        .text-orange-custom {
+            color: #f97316;
+        }
+
+        .logo-hover:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+
+
+        /* Floating side chat buttons */
+        .side-chat {
+            position: fixed;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .side-chat a {
+            width: 52px;
+            height: 52px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 26px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .side-chat a:hover {
+            transform: scale(1.12);
+        }
+
+        .side-chat .chat-whatsapp {
+            background-color: #25d366;
+        }
+
+        .side-chat .chat-messenger {
+            background: linear-gradient(135deg, #00b2ff, #006aff);
+        }
+    </style>
+
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased">
+    <!-- ======= NAVBAR ======= -->
+    <!-- ======= NAVBAR ======= -->
+    <nav class="bg-black/90 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-5 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2 logo-hover transition">
+                <img src="assets/images/logo.jpeg" alt="ASAS Construction & Consultancy Logo" width="52" height="42"
+                    class="object-contain rounded-lg" />
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xl font-extrabold tracking-tight text-white">ASAS</span>
+                    <span class="text-[15px] font-semibold text-orange-500 tracking-wider ">CONSTRUCTION
+                        & CONSULTANCY</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-white">
+                <a href="index.html" class="nav-link">Home</a>
+
+                <!-- About Us dropdown -->
+                <div class="relative group">
+                    <a href="about.html" class="nav-link inline-flex items-center gap-1">
+                        About Us
+                        <i class="fas fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute left-0 top-full pt-4 hidden group-hover:block group-focus-within:block">
+                        <div class="w-56 bg-black/95 backdrop-blur-md border border-white/10 rounded-xl shadow-xl py-2">
+                            <a href="about.html"
+                                class="block px-4 py-2 hover:bg-white/10 hover:text-orange-500 transition">Our Story</a>
+                            <a href="about.html#directors"
+                                class="block px-4 py-2 hover:bg-white/10 hover:text-orange-500 transition">Board of
+                                Directors</a>
+                            <a href="about.html#architects"
+                                class="block px-4 py-2 hover:bg-white/10 hover:text-orange-500 transition">Architects</a>
+                            <a href="about.html#engineers"
+                                class="block px-4 py-2 hover:bg-white/10 hover:text-orange-500 transition">Engineers</a>
+                            <a href="about.html#legal"
+                                class="block px-4 py-2 hover:bg-white/10 hover:text-orange-500 transition">Legal
+                                Documents</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="gallery.html" class="nav-link">Photo Gallery</a>
+                <a href="learning.html" class="nav-link">Learning</a>
+                <a href="career.html" class="nav-link">Career</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </div>
+
+            <!-- CTA Button & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <a href="contact.html"
+                    class="hidden sm:inline-block bg-orange-custom text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:bg-orange-600 transition">Get
+                    a Quote</a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-black/90 backdrop-blur-md border-t border-white/10 py-4 px-5 flex flex-col space-y-1 text-sm font-semibold text-white shadow-lg">
+            <a href="index.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Home</a>
+
+            <!-- About Us with sub menu -->
+            <div>
+                <div class="flex items-center justify-between">
+                    <a href="about.html"
+                        class="flex-1 hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">About
+                        Us</a>
+                    <button type="button" id="mobile-about-btn" aria-expanded="false" aria-label="Toggle About Us menu"
+                        class="px-3 py-2 text-white/80 hover:text-orange-custom">
+                        <i id="mobile-about-icon" class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                </div>
+                <div id="mobile-about-menu"
+                    class="hidden ml-3 pl-3 border-l border-white/10 space-y-1 font-medium text-gray-300">
+                    <a href="about.html"
+                        class="block hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Our
+                        Story</a>
+                    <a href="about.html#directors"
+                        class="block hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Board of
+                        Directors</a>
+                    <a href="about.html#architects"
+                        class="block hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Architects</a>
+                    <a href="about.html#engineers"
+                        class="block hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Engineers</a>
+                    <a href="about.html#legal"
+                        class="block hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Legal
+                        Documents</a>
+                </div>
+            </div>
+
+            <a href="services.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Services</a>
+            <a href="projects.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Projects</a>
+            <a href="gallery.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Photo
+                Gallery</a>
+            <a href="learning.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Learning</a>
+            <a href="career.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Career</a>
+            <a href="contact.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Contact Us</a>
+            <a href="contact.html"
+                class="mt-3 bg-orange-custom text-white text-center px-4 py-2 rounded-full hover:bg-orange-600 transition">Get
+                a Quote</a>
+        </div>
+    </nav>
+
+    <!-- ======= HERO SECTION ======= -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="container mx-auto px-5 py-16 md:py-24">
+            <div class="max-w-3xl text-white">
+                <div
+                    class="mb-4 flex items-center gap-2 text-sm font-semibold bg-white/20 backdrop-blur-sm w-fit px-4 py-1 rounded-full">
+                    <span class="w-2 h-2 bg-orange-custom rounded-full"></span>
+                    <span id="homeHeroBadge">Established 2025</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4">
+                    <span id="homeHeroTitleLine1">We build</span> <span id="homeHeroTitleHighlight"
+                        class="text-orange-custom">confidence</span>,<br /><span id="homeHeroTitleLine2">create
+                        value.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl">
+                    <span id="homeHeroDescription">ASAS Construction & Consultancy brings vision, engineering, and
+                        execution together to shape spaces built for lasting value.</span>
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#services"
+                        class="bg-orange-custom hover:bg-orange-600 text-white px-8 py-3 rounded-full font-bold shadow-lg transition flex items-center gap-2">
+                        <span id="homeHeroPrimaryButton">Explore Services</span> <i
+                            class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#projects"
+                        class="bg-white/10 backdrop-blur-sm hover:bg-white/20 border border-white/30 text-white px-8 py-3 rounded-full font-bold transition">
+                        <span id="homeHeroSecondaryButton">View Projects</span>
+                    </a>
+                </div>
+
+                <!-- Editable Stats -->
+                <div id="homeStats" class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-16 pt-8 border-t border-white/20">
+                    
+          
+            </div>
+          
+        </div>
+        </div>
+        </div>
+        <!-- decorative circle -->
+        <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none hidden lg:block">
+            <svg width="400" height="400" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#f97316" stroke-width="4" />
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#ffffff" stroke-width="2" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- ======= ABOUT / MISSION ======= -->
+
+    <!-- ======= ABOUT SECTION ======= -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-5">
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                <!-- Left Content -->
+                <div>
+                    <span id="homeAboutEyebrow" class="text-orange-custom font-bold tracking-wider text-sm uppercase">
+                        About ASAS
+                    </span>
+
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4 leading-tight">
+                        <span id="homeAboutTitle">
+                            Built on vision, driven by integrity.
+                        </span>
+                    </h2>
+
+                    <p id="homeAboutParagraph1" class="text-gray-600 mb-4 leading-relaxed">
+                    </p>
+
+                    <p id="homeAboutParagraph2" class="text-gray-600 mb-6 leading-relaxed">
+                    </p>
+
+                    <!-- Dynamic Highlights -->
+                    <div id="homeAboutHighlights" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div class="relative">
+                    <img id="homeAboutImage" src="" alt="ASAS Construction and Consultancy"
+                        class="rounded-2xl shadow-2xl w-full h-[450px] object-cover" />
+
+                    <!-- Founded Year -->
+                    <div
+                        class="absolute -bottom-6 -left-6 bg-orange-custom text-white p-5 rounded-xl shadow-xl hidden md:block">
+
+                        <div id="homeFoundedYear" class="text-3xl font-extrabold">
+                            2025
+                        </div>
+
+                        <div class="text-sm font-medium">
+                            Founded
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ======= MISSION & VISION ======= -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-5">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Mission -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div
+                        class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-xl mb-4">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 id="homeMissionTitle" class="text-2xl font-bold mb-3">Mission</h3>
+                    <p id="homeMissionText" class="text-gray-600 leading-relaxed"></p>
+                </div>
+                <!-- Vision -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div
+                        class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-xl mb-4">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 id="homeVisionTitle" class="text-2xl font-bold mb-3">Vision</h3>
+                    <p id="homeVisionText" class="text-gray-600 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= SERVICES SECTION ======= -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-5">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span id="homeServicesEyebrow"
+                    class="text-orange-custom font-bold tracking-wider text-sm uppercase">What we do</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">
+                    <span id="homeServicesTitle">Integrated construction services</span>
+                </h2>
+                <p id="homeServicesDescription" class="text-gray-500">We bring design, engineering, construction, and
+                    project management together for coordinated solutions.</p>
+            </div>
+
+            <div id="homeServicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <div class="text-center mt-10">
+                <a href="#contact"
+                    class="inline-flex items-center gap-2 text-orange-custom font-bold hover:gap-3 transition-all">
+                    Discuss your project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= PHOTO GALLERY SECTION ======= -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-5">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span id="homeGalleryEyebrow" class="text-orange-custom font-bold tracking-wider text-sm uppercase">Our
+                    Gallery</span>
+
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">
+                    <span id="homeGalleryTitle">Moments from Our Work</span>
+                </h2>
+
+                <p id="homeGalleryDescription" class="text-gray-500">Explore our construction activities, project
+                    progress and work environment.</p>
+            </div>
+
+            <div id="homeGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        </div>
+    </section>
+
+    <!-- ======= PROJECTS SECTION ======= -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-5">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10">
+                <div>
+                    <span id="homeProjectsEyebrow"
+                        class="text-orange-custom font-bold tracking-wider text-sm uppercase">Portfolio</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-2">
+                        <span id="homeProjectsTitle">Our recent projects</span>
+                    </h2>
+                </div>
+                <a href="projects.html"
+                    class="mt-4 md:mt-0 text-sm font-semibold text-gray-600 border-b-2 border-orange-custom pb-1 hover:text-orange-custom transition">View
+                    all projects <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+            </div>
+
+            <div id="homeProjectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Floating Messenger & WhatsApp buttons -->
+    <div class="side-chat">
+        <a href="https://m.me/YOUR_FACEBOOK_PAGE_USERNAME" target="_blank" rel="noopener" class="chat-messenger"
+            aria-label="Chat on Messenger" title="Messenger">
+            <i class="fab fa-facebook-messenger"></i>
+        </a>
+        <a href="https://wa.me/8801708676509?text=Hello%20ASAS%2C%20I%20would%20like%20to%20discuss%20a%20project."
+            target="_blank" rel="noopener" class="chat-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+
+
+    <!-- ======= TEAM SECTION ======= -->
+    <section id="team" class="py-20 bg-white">
+        <div class="container mx-auto px-5">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span id="homeTeamEyebrow"
+                    class="text-orange-custom font-bold tracking-wider text-sm uppercase">Leadership</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">
+                    <span id="homeTeamTitle">Meet our team</span>
+                </h2>
+                <p id="homeTeamDescription" class="text-gray-500">Experts in architecture, structural engineering,
+                    construction, and project management.</p>
+            </div>
+
+            <div id="homeTeamMembers" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+            <div id="homeTeamExperts" class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm"></div>
+        </div>
+    </section>
+
+    <!-- ======= CTA / CONTACT ======= -->
+    <section id="contact"
+        class="py-20 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polygon fill="#ffffff" points="0,100 100,0 100,100" />
+            </svg>
+        </div>
+        <div class="container mx-auto px-5 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <span
+                        class="inline-block bg-orange-custom text-white text-xs font-bold px-4 py-1 rounded-full mb-4 tracking-wider uppercase"><span
+                            id="homeContactEyebrow">Get in touch</span></span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4">
+                        <span id="homeContactTitle">Ready to build your dream?</span>
+                    </h2>
+                    <p class="text-blue-100 mb-6 text-lg">
+                        We don't just build structures; we build confidence, create value,
+                        and shape possibilities for the future.
+                    </p>
+
+                    <div id="homeContactDetails" class="space-y-5"></div>
+                    <!-- Direct WhatsApp Button -->
+                    <a href="https://wa.me/8801708676509?text=Hello%20ASAS%2C%20I%20would%20like%20to%20discuss%20a%20project."
+                        target="_blank" rel="noopener"
+                        class="mt-8 inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition">
+                        <i class="fab fa-whatsapp text-xl"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-800">
+                        Get a free consultation
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-6">Fill the form and we'll connect with you on WhatsApp
+                        instantly.</p>
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input id="nameInput" type="text" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-custom focus:border-orange-custom outline-none transition"
+                                placeholder="Your name" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input id="emailInput" type="email" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-custom focus:border-orange-custom outline-none transition"
+                                placeholder="you@example.com" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="messageInput" rows="3" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-custom focus:border-orange-custom outline-none transition"
+                                placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition shadow-lg flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp text-lg"></i> Send via WhatsApp
+                        </button>
+                    </form>
+                    <div id="formFeedback" class="text-green-600 text-center mt-3 hidden text-sm font-medium">
+                        Opening WhatsApp... Thank you!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // WhatsApp number — replace with your actual number (country code, no +, no spaces)
+
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Get customer information
+            const name = document.getElementById("nameInput").value.trim();
+            const email = document.getElementById("emailInput").value.trim();
+            const message = document.getElementById("messageInput").value.trim();
+
+            // WhatsApp number (Country code + Number)
+            const phone = "8801708676509";
+
+            // Create WhatsApp message
+            const whatsappMessage =
+                `Hello ASAS Construction & Consultancy!\n\n` +
+                `I want to discuss a project.\n\n` +
+                `Name: ${name}\n` +
+                `Email: ${email}\n` +
+                `Project Details: ${message}`;
+
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${phone}?text=${encodedMessage}`;
+
+            // Open WhatsApp
+            window.open(whatsappURL, "_blank");
+
+            // Reset form
+            contactForm.reset();
+        });
+
+    </script>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-5">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <!-- Footer Logo SVG -->
+                    <a href="#" class="flex items-center space-x-2 logo-hover transition mb-3">
+                        <img src="assets/images/logo.png" alt="ASAS Construction & Consultancy Logo" width="42"
+                            height="34" class="object-contain brightness-0 invert" />
+                        <span class="text-xl font-extrabold text-white">ASAS<span
+                                class="text-orange-custom">.</span></span>
+                    </a>
+                    <p class="text-sm text-gray-400">
+                        <span id="homeFooterDescription">Ultimate Dream Maker. Building confidence, creating value,
+                            shaping possibilities since 2025.</span>
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <a href="#home" class="hover:text-orange-custom transition">Home</a>
+                        </li>
+                        <li>
+                            <a href="#services" class="hover:text-orange-custom transition">Services</a>
+                        </li>
+                        <li>
+                            <a href="#projects" class="hover:text-orange-custom transition">Projects</a>
+                        </li>
+                        <li>
+                            <a href="#team" class="hover:text-orange-custom transition">Team</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Architectural Design</li>
+                        <li>Structural Design</li>
+                        <li>Construction Consultancy</li>
+                        <li>Estimating & Costing</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Follow Us</h4>
+                    <div id="homeFooterSocial" class="flex space-x-4"></div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
+                <span id="homeFooterCopyright">© 2025 ASAS Construction &amp; Consultancy. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======= SCRIPTS ======= -->
+    <script>
+        const mobileAboutBtn = document.getElementById("mobile-about-btn");
+        const mobileAboutMenu = document.getElementById("mobile-about-menu");
+        const mobileAboutIcon = document.getElementById("mobile-about-icon");
+        mobileAboutBtn.addEventListener("click", () => {
+            const isOpen = !mobileAboutMenu.classList.toggle("hidden");
+            mobileAboutBtn.setAttribute("aria-expanded", isOpen);
+            mobileAboutIcon.classList.toggle("rotate-180", isOpen);
+        });
+    </script>
+
+
+    <script>
+        const HOME_CONTENT_API = "http://127.0.0.1:5000/api/home-content";
+        const HOME_SERVICES_API = "http://127.0.0.1:5000/api/services";
+        const HOME_PROJECTS_API = "http://127.0.0.1:5000/api/projects";
+        const homeText = (id, v) => { const e = document.getElementById(id); if (e && v != null) e.textContent = v; };
+        const homeEsc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        async function loadHomePageContent() {
+            try {
+                const r = await fetch(HOME_CONTENT_API); const data = await r.json(); const c = data.content; if (!r.ok || !c) return;
+                const h = c.hero || {}; homeText("homeHeroBadge", h.badge); homeText("homeHeroTitleLine1", h.titleLine1); homeText("homeHeroTitleHighlight", h.titleHighlight); homeText("homeHeroTitleLine2", h.titleLine2); homeText("homeHeroDescription", h.description); homeText("homeHeroPrimaryButton", h.primaryButton); homeText("homeHeroSecondaryButton", h.secondaryButton);
+                const hero = document.getElementById("home"); if (hero && h.backgroundImage) hero.style.backgroundImage = `linear-gradient(135deg,rgba(0,0,0,.75),rgba(0,0,0,.4)),url("${h.backgroundImage.replace(/["\\]/g, "")}")`;
+                document.getElementById("homeStats").innerHTML = (c.stats || []).map(x => `<div class="stat-item"><div class="text-3xl font-extrabold stat-number">${homeEsc(x.number)}</div><div class="text-sm text-gray-300">${homeEsc(x.label)}</div></div>`).join("");
+                const a = c.about || {}; homeText("homeAboutEyebrow", a.eyebrow); homeText("homeAboutTitle", a.title); homeText("homeAboutParagraph1", a.paragraphs?.[0]); homeText("homeAboutParagraph2", a.paragraphs?.[1]); homeText("homeFoundedYear", a.foundedYear); if (a.image) document.getElementById("homeAboutImage").src = a.image;
+                document.getElementById("homeAboutHighlights").innerHTML = (a.highlights || []).map(x => `<div class="flex items-start gap-3"><div class="bg-orange-100 text-orange-custom p-2 rounded-full"><i class="fas fa-check-circle"></i></div><span class="font-semibold text-sm">${homeEsc(x)}</span></div>`).join("");
+                homeText("homeMissionTitle", c.mission?.title); homeText("homeMissionText", c.mission?.text); homeText("homeVisionTitle", c.vision?.title); homeText("homeVisionText", c.vision?.text);
+                homeText("homeServicesEyebrow", c.servicesIntro?.eyebrow); homeText("homeServicesTitle", c.servicesIntro?.title);
+                homeText("homeGalleryEyebrow", c.gallery?.eyebrow); homeText("homeGalleryTitle", c.gallery?.title); homeText("homeGalleryDescription", c.gallery?.description);
+                document.getElementById("homeGalleryGrid").innerHTML = (c.gallery?.images || []).map(x => `<div class="overflow-hidden rounded-xl shadow-md"><img src="${homeEsc(x.url)}" alt="${homeEsc(x.alt)}" loading="lazy" class="w-full h-64 object-cover hover:scale-105 transition duration-500"></div>`).join("");
+                homeText("homeProjectsEyebrow", c.projectsIntro?.eyebrow); homeText("homeProjectsTitle", c.projectsIntro?.title); homeText("homeProjectsButton", c.projectsIntro?.button);
+                homeText("homeTeamEyebrow", c.team?.eyebrow); homeText("homeTeamTitle", c.team?.title); homeText("homeTeamDescription", c.team?.description);
+                document.getElementById("homeTeamMembers").innerHTML = (c.team?.members || []).map(x => `<div class="team-card text-center bg-gray-50 rounded-xl p-5 border border-gray-100"><img src="${homeEsc(x.image)}" alt="${homeEsc(x.name)}" class="team-img w-24 h-24 rounded-full mx-auto object-cover border-4 border-white shadow-md mb-3"><h4 class="font-bold text-md">${homeEsc(x.name)}</h4><p class="text-xs text-orange-custom font-semibold">${homeEsc(x.role)}</p></div>`).join("");
+                document.getElementById("homeTeamExperts").innerHTML = (c.team?.experts || []).map(x => `<div class="bg-gray-100 p-3 rounded-lg"><span class="font-bold text-orange-custom">${homeEsc(x.name)}</span><br>${homeEsc(x.role)}</div>`).join("");
+                const ct = c.contact || {}; homeText("homeContactTitle", ct.title); homeText("homeContactDescription", ct.description); homeText("homeContactFormTitle", ct.formTitle); homeText("homeContactFormDescription", ct.formDescription);
+                const offices = (ct.offices || []).map(x => `<div class="flex items-start gap-3"><i class="fas fa-map-marker-alt w-5 mt-1"></i><div><h4 class="font-bold">${homeEsc(x.name)}</h4><p class="text-orange-100 text-sm">${homeEsc(x.address)}</p></div></div>`).join("");
+                const phones = (ct.phones || []).map(x => `<div class="flex items-center gap-3"><i class="fas fa-phone-alt w-5"></i><a href="tel:${String(x).replace(/[^0-9]/g, "")}">${homeEsc(x)}</a></div>`).join("");
+                document.getElementById("homeContactDetails").innerHTML = offices + phones + (ct.email ? `<div class="flex items-center gap-3"><i class="fas fa-envelope w-5"></i><a href="mailto:${homeEsc(ct.email)}">${homeEsc(ct.email)}</a></div>` : "");
+                const wa = String(ct.whatsapp || "8801708676509").replace(/[^0-9]/g, ""); document.querySelectorAll('a[href*="wa.me"]').forEach(x => x.href = `https://wa.me/${wa}`);
+                homeText("homeFooterDescription", c.footer?.description); homeText("homeFooterCopyright", c.footer?.copyright);
+                const icons = { facebook: "fab fa-facebook-f", linkedin: "fab fa-linkedin-in", whatsapp: "fab fa-whatsapp", youtube: "fab fa-youtube", instagram: "fab fa-instagram" };
+                document.getElementById("homeFooterSocial").innerHTML = (c.footer?.social || []).map(x => `<a href="${homeEsc(x.url)}" class="text-gray-400 hover:text-orange-custom text-xl"><i class="${icons[x.platform] || "fas fa-link"}"></i></a>`).join("");
+                if (c.floatingChat?.messengerUrl) document.querySelector(".chat-messenger").href = c.floatingChat.messengerUrl;
+            } catch (e) { console.error("Homepage content:", e); }
+        }
+
+
+
+        async function loadHomeTeam() {
+            try {
+                const r = await fetch("http://127.0.0.1:5000/api/about-content");
+                const d = await r.json();
+                if (!r.ok) throw new Error(d.message || "Could not load team members");
+                const t = d && d.content && d.content.team ? d.content.team : {};
+                const categories = [
+                    { key: "boardOfDirectors", label: "Board of Directors" },
+                    { key: "architects", label: "Architect" },
+                    { key: "engineers", label: "Engineer" },
+                    { key: "otherExperts", label: "Expert" }
+                ];
+                const people = [];
+                categories.forEach(group => {
+                    (group.key === "boardOfDirectors" ? (t.boardOfDirectors || []) :
+                        group.key === "architects" ? (t.architects || []) :
+                            group.key === "engineers" ? (t.engineers || []) : (t.otherExperts || []))
+                        .filter(person => person && person.name)
+                        .forEach(person => people.push({ ...person, category: group.label }));
+                });
+                const initials = name => {
+                    const parts = String(name || "").replace(/^(md\.?|engr\.?|ar\.?)\s+/i, "").trim().split(/\s+/).filter(Boolean);
+                    return ((parts[0] || "?")[0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+                };
+                const grid = document.getElementById("homeTeamMembers");
+                const experts = document.getElementById("homeTeamExperts");
+                if (!grid) return;
+                if (!people.length) {
+                    grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500">Team profiles will appear here soon.</div>';
+                    if (experts) experts.innerHTML = "";
+                    return;
+                }
+                grid.className = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6";
+                grid.innerHTML = people.map(person => {
+                    const photo = person.image
+                        ? `<img src="${homeEsc(person.image)}" alt="${homeEsc(person.name)}" loading="lazy" class="team-img absolute inset-0 h-full w-full object-cover" onerror="this.style.display='none'">`
+                        : "";
+                    return `<article class="team-card text-center bg-gray-50 rounded-xl p-5 border border-gray-100 hover:shadow-md transition">
+    <div class="relative w-24 h-24 rounded-full mx-auto mb-3 bg-orange-100 text-orange-custom flex items-center justify-center text-2xl font-extrabold border-4 border-white shadow-md overflow-hidden">
+     ${homeEsc(initials(person.name))}${photo}
+    </div>
+    <h4 class="font-bold text-sm sm:text-base">${homeEsc(person.name)}</h4>
+    <p class="text-xs text-orange-custom font-semibold mt-1">${homeEsc(person.role || "")}</p>
+    <p class="text-[11px] text-gray-500 mt-1">${homeEsc(person.category)}</p>
+   </article>`;
+                }).join("");
+                if (experts) experts.innerHTML = "";
+            } catch (e) { console.error("Home team:", e); }
+        }
+        async function loadHomeServices() {
+            try {
+                const r = await fetch(HOME_SERVICES_API); const rows = await r.json(); if (!r.ok) return;
+                const icon = t => { t = String(t || "").toLowerCase(); if (t.includes("safety") || t.includes("security")) return "fa-shield-halved"; if (t.includes("architect") || t.includes("design")) return "fa-drafting-compass"; if (t.includes("structural") || t.includes("construction")) return "fa-building"; if (t.includes("cost") || t.includes("estimating")) return "fa-calculator"; if (t.includes("training")) return "fa-graduation-cap"; return "fa-screwdriver-wrench"; };
+                document.getElementById("homeServicesGrid").innerHTML = rows.filter(x => x.status === "Active").slice(0, 6).map(x => `<div class="service-card bg-gray-50 p-6 rounded-xl border border-gray-200 transition duration-300"><div class="text-orange-custom text-3xl mb-4"><i class="fas ${icon(x.title)}"></i></div><h3 class="text-xl font-bold mb-2">${homeEsc(x.title)}</h3><p class="text-gray-600 text-sm leading-relaxed">${homeEsc(x.description)}</p></div>`).join("");
+            } catch (e) { console.error(e); }
+        }
+        async function loadHomeProjects() {
+            try {
+                const r = await fetch(HOME_PROJECTS_API); const rows = await r.json(); if (!r.ok) return;
+                document.getElementById("homeProjectsGrid").innerHTML = rows.slice(0, 3).map(x => { const im = (x.images && x.images[0]) || x.image || ""; const src = im.startsWith("http") ? im : `http://127.0.0.1:5000${im}`; return `<div class="project-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition"><div class="overflow-hidden"><img src="${homeEsc(src)}" alt="${homeEsc(x.title)}" class="project-img w-full h-56 object-cover transition duration-500"></div><div class="p-4"><h4 class="font-bold text-lg">${homeEsc(x.title)}</h4><p class="text-sm text-gray-500 mt-1"><i class="fas fa-map-marker-alt text-orange-custom mr-1"></i>${homeEsc(x.location)}</p></div></div>`; }).join("");
+            } catch (e) { console.error(e); }
+        }
+        loadHomePageContent(); loadHomeTeam(); loadHomeServices(); loadHomeProjects();
+    </script>
+
+
+
+<script src="home-animations.js"></script>
+
+</body>
+
+</html>

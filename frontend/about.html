@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | ASAS Construction & Consultancy</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    .hero-bg {
+      background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 100%), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .nav-link { position: relative; }
+    .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #f97316; transition: width 0.3s; }
+    .nav-link:hover:after { width: 100%; }
+    .bg-orange-custom { background-color: #f97316; }
+    .text-orange-custom { color: #f97316; }
+    .logo-hover:hover { transform: scale(1.02); transition: transform 0.3s ease; }
+    .value-card:hover { border-color: #f97316; transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02); }
+    .approach-step:hover .step-icon { background-color: #f97316; color: white; transform: rotate(5deg); }
+    .step-icon { transition: all 0.3s ease; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+  <!-- ======= NAVBAR (White Transparent, from previous step) ======= -->
+<nav class="bg-black/90 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-5 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2 logo-hover transition">
+                <img src="assets/images/logo.jpeg" alt="ASAS Construction & Consultancy Logo" width="52" height="42"
+                    class="object-contain rounded-lg" />
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xl font-extrabold tracking-tight text-white">ASAS</span>
+                    <span class="text-[15px] font-semibold text-orange-500 tracking-wider ">CONSTRUCTION
+                        & CONSULTANCY</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-white">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="relative group">
+  <a href="about.html" class="nav-link inline-flex items-center gap-2">
+    About Us <i class="fas fa-chevron-down text-[10px]"></i>
+  </a>
+  <div class="absolute left-0 top-full hidden group-hover:block group-focus-within:block pt-4 w-60">
+    <div class="rounded-xl bg-white text-gray-800 shadow-xl border border-gray-100 py-2 overflow-hidden">
+      <a href="about.html" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Company Overview</a>
+      <a href="about.html#board-of-directors" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Board of Directors</a>
+      <a href="about.html#architects" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Architects</a>
+      <a href="about.html#engineers" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Engineers</a>
+      <a href="about.html#legal-documents" class="block px-4 py-2.5 hover:bg-orange-50 hover:text-orange-600">Legal Documents</a>
+    </div>
+  </div>
+</div>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="gallery.html" class="nav-link">Photo Gallery</a>
+                <a href="learning.html" class="nav-link">Learning</a>
+                <a href="career.html" class="nav-link">Career</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </div>
+
+            <!-- CTA Button & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <a href="contact.html"
+                    class="hidden sm:inline-block bg-orange-custom text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:bg-orange-600 transition">Get
+                    a Quote</a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-black/90 backdrop-blur-md border-t border-white/10 py-4 px-5 flex flex-col space-y-1 text-sm font-semibold text-white shadow-lg">
+            <a href="index.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Home</a>
+            <div class="rounded-lg">
+  <div class="flex items-center">
+    <a href="about.html" class="flex-1 hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">About Us</a>
+    <button type="button" id="mobile-about-toggle" aria-expanded="false" aria-controls="mobile-about-submenu"
+      class="px-3 py-2 text-white hover:text-orange-custom" aria-label="Toggle About Us submenu">
+      <i class="fas fa-chevron-down text-xs"></i>
+    </button>
+  </div>
+  <div id="mobile-about-submenu" class="hidden ml-4 border-l border-white/20 pl-3 pb-2 flex flex-col">
+    <a href="about.html#board-of-directors" class="py-2 text-gray-300 hover:text-orange-400">Board of Directors</a>
+    <a href="about.html#architects" class="py-2 text-gray-300 hover:text-orange-400">Architects</a>
+    <a href="about.html#engineers" class="py-2 text-gray-300 hover:text-orange-400">Engineers</a>
+    <a href="about.html#legal-documents" class="py-2 text-gray-300 hover:text-orange-400">Legal Documents</a>
+  </div>
+</div>
+            <a href="services.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Services</a>
+            <a href="projects.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Projects</a>
+            <a href="gallery.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Photo
+                Gallery</a>
+            <a href="learning.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Learning</a>
+            <a href="career.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Career</a>
+            <a href="contact.html"
+                class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Contact Us</a>
+            <a href="contact.html"
+                class="mt-3 bg-orange-custom text-white text-center px-4 py-2 rounded-full hover:bg-orange-600 transition">Get
+                a Quote</a>
+        </div>
+    </nav>
+
+  <!-- ======= HERO SECTION ======= -->
+  <section class="hero-bg min-h-[60vh] flex items-center relative pt-24 pb-16">
+    <div class="container mx-auto px-5 text-center md:text-left">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-orange-custom text-white text-xs font-bold px-4 py-1 rounded-full mb-4 tracking-wider uppercase">About ASAS</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
+          We build <span class="text-orange-custom">confidence</span>,<br> create value.
+        </h1>
+        <p class="text-lg md:text-xl text-gray-200 max-w-2xl">
+          ASAS Construction & Consultancy brings vision, engineering, and execution together to shape spaces built for lasting value.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT SECTION ======= -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-5">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-orange-custom font-bold tracking-wider text-sm uppercase">Our Story</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-6 leading-tight">Founded in 2025,<br> built on a shared vision.</h2>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Founded in 2025 by five founding members, <strong>Asas Construction & Consultancy</strong> began its journey in Bangladesh's construction sector with a commitment to quality, integrity, and professional excellence. Built on a shared vision, we aim to deliver reliable construction, engineering consultancy, and project management solutions that create lasting value and contribute to the development of sustainable infrastructure.
+          </p>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            At <strong>Asas Construction & Consultancy</strong>, we bring vision, engineering, and execution together to shape spaces built for lasting value. Through integrated construction, architectural and structural consultancy, project management, and interior design, we transform ideas into practical, well-coordinated solutions.
+          </p>
+          <p class="text-gray-600 leading-relaxed">
+            Guided by quality, integrity, and thoughtful planning, we are committed to creating structures that serve today's needs and stand strong for tomorrow.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="services.html" class="bg-orange-custom hover:bg-orange-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition flex items-center gap-2">
+              Our Services <i class="fas fa-arrow-right text-sm"></i>
+            </a>
+            <a href="projects.html" class="border-2 border-gray-200 hover:border-orange-custom text-gray-700 px-6 py-3 rounded-full font-bold transition">
+              View Projects
+            </a>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2071&auto=format&fit=crop" alt="ASAS Construction Team" class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+          <div class="absolute -bottom-6 -left-6 bg-orange-custom text-white p-5 rounded-xl shadow-xl hidden md:block">
+            <div class="text-3xl font-extrabold">2025</div>
+            <div class="text-sm font-medium">Established</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= BUSINESS APPROACH ======= -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-orange-custom font-bold tracking-wider text-sm uppercase">How we work</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">Our Business Approach</h2>
+        <p class="text-gray-500">A structured, transparent process from first conversation to final handover.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="approach-step bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition duration-300">
+          <div class="step-icon w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-2xl mb-4">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">01. Understand</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We assess project goals, site conditions, and client requirements to establish a clear direction for successful project delivery.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="approach-step bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition duration-300">
+          <div class="step-icon w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-2xl mb-4">
+            <i class="fas fa-drafting-compass"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">02. Plan</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We define project scope, coordinate technical requirements, and assess key constraints to establish an efficient, feasible, and well-structured execution strategy.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="approach-step bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition duration-300">
+          <div class="step-icon w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-2xl mb-4">
+            <i class="fas fa-users-cog"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">03. Coordinate</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We align design, resources, schedules, and communication to ensure seamless project coordination and efficient execution.</p>
+        </div>
+        <!-- Step 4 -->
+        <div class="approach-step bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition duration-300">
+          <div class="step-icon w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-2xl mb-4">
+            <i class="fas fa-check-double"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">04. Deliver</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We ensure quality, safety, and compliance with project requirements through effective execution, thorough documentation, and professional standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= MISSION & VISION ======= -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-5">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Mission -->
+        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-md transition">
+          <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-2xl mb-4">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Our Mission</h3>
+          <p class="text-gray-600 leading-relaxed">To deliver world-class infrastructure through quality, safety, sustainability, and cost-effective solutions. We are committed to innovation, timely delivery, environmental responsibility, and the highest standards of integrity, transparency, and professionalism to build a better future for society and the nation.</p>
+        </div>
+        <!-- Vision -->
+        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-md transition">
+          <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-2xl mb-4">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Our Vision</h3>
+          <p class="text-gray-600 leading-relaxed">To be a leading national and international construction company, recognized for innovative, sustainable, and world-class infrastructure that inspires trust and shapes a better future.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= VALUES ======= -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-orange-custom font-bold tracking-wider text-sm uppercase">What drives us</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">Our Core Values</h2>
+        <p class="text-gray-500">The principles that guide every decision, drawing, and delivery we make.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Value 1 -->
+        <div class="value-card bg-white p-6 rounded-xl border border-gray-200 transition duration-300 text-center">
+          <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center text-orange-custom text-xl mx-auto mb-4">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Integrity</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We build lasting relationships through honesty, accountability, and ethical business practices.</p>
+        </div>
+        <!-- Value 2 -->
+        <div class="value-card bg-white p-6 rounded-xl border border-gray-200 transition duration-300 text-center">
+          <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center text-orange-custom text-xl mx-auto mb-4">
+            <i class="fas fa-medal"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Quality</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We ensure quality through precise engineering, reliable materials, strict quality control, and professional standards.</p>
+        </div>
+        <!-- Value 3 -->
+        <div class="value-card bg-white p-6 rounded-xl border border-gray-200 transition duration-300 text-center">
+          <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center text-orange-custom text-xl mx-auto mb-4">
+            <i class="fas fa-user-check"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Client Commitment</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We prioritize client needs through reliable service, clear communication, and tailored solutions.</p>
+        </div>
+        <!-- Value 4 -->
+        <div class="value-card bg-white p-6 rounded-xl border border-gray-200 transition duration-300 text-center">
+          <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center text-orange-custom text-xl mx-auto mb-4">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Innovation & Sustainability</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We embrace modern technologies and sustainable practices to create future-ready infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WHY CHOOSE US ======= -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-5">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="relative order-2 md:order-1">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop" alt="Construction Planning" class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+          <div class="absolute -top-6 -right-6 bg-orange-custom text-white p-4 rounded-xl shadow-xl hidden md:block">
+            <div class="text-2xl font-extrabold">100%</div>
+            <div class="text-xs font-medium">Commitment</div>
+          </div>
+        </div>
+        <div class="order-1 md:order-2">
+          <span class="text-orange-custom font-bold tracking-wider text-sm uppercase">Why Choose Us</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-6 leading-tight">What sets ASAS apart.</h2>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 text-orange-custom p-2 rounded-full mt-1"><i class="fas fa-check"></i></div>
+              <p class="text-gray-600">We prioritize quality workmanship, reliable materials, and attention to detail in every project.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 text-orange-custom p-2 rounded-full mt-1"><i class="fas fa-check"></i></div>
+              <p class="text-gray-600">We bring design, engineering, construction, and project management together for coordinated solutions.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 text-orange-custom p-2 rounded-full mt-1"><i class="fas fa-check"></i></div>
+              <p class="text-gray-600">We prioritize careful planning, reliable cost estimation, and efficient use of resources to deliver projects effectively.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 text-orange-custom p-2 rounded-full mt-1"><i class="fas fa-check"></i></div>
+              <p class="text-gray-600">We deliver tailored solutions that align with each client's needs, expectations, and project goals.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 text-orange-custom p-2 rounded-full mt-1"><i class="fas fa-check"></i></div>
+              <p class="text-gray-600">We prioritize workplace safety, efficient planning, and well-coordinated project execution to ensure quality results and timely delivery.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 text-orange-custom p-2 rounded-full mt-1"><i class="fas fa-check"></i></div>
+              <p class="text-gray-600">We believe in transparent communication, responsible professional practices, and building lasting relationships with our clients.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 text-orange-custom p-2 rounded-full mt-1"><i class="fas fa-check"></i></div>
+              <p class="text-gray-600">We provide industry-focused training and practical learning opportunities for students through structured industrial attachment programs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= OUR TEAM ======= -->
+  <section id="board-of-directors" class="py-20 bg-white">
+    <div class="container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-orange-custom font-bold tracking-wider text-sm uppercase">Our People</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">Meet Our Team</h2>
+        <p class="text-gray-500">The people and professionals behind ASAS Construction &amp; Consultancy.</p>
+      </div>
+
+      <div class="space-y-14">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-custom flex items-center justify-center text-xl"><i class="fas fa-users"></i></span>
+            <div>
+              <h3 class="text-2xl font-bold">Board of Directors</h3>
+              <p class="text-sm text-gray-500">Leadership and organizational direction</p>
+            </div>
+          </div>
+          <div id="teamBoard">
+            <div class="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center">
+              <i class="fas fa-user-tie text-3xl text-orange-400 mb-3"></i>
+              <p class="font-semibold text-gray-700">Director profiles will be published here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="architects" class="scroll-mt-28">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-custom flex items-center justify-center text-xl"><i class="fas fa-drafting-compass"></i></span>
+            <div>
+              <h3 class="text-2xl font-bold">Architects</h3>
+              <p class="text-sm text-gray-500">Architectural planning and design professionals</p>
+            </div>
+          </div>
+          <div id="teamArchitects">
+            <div class="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center">
+              <i class="fas fa-drafting-compass text-3xl text-orange-400 mb-3"></i>
+              <p class="font-semibold text-gray-700">Architect profiles will be published here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="engineers" class="scroll-mt-28">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-custom flex items-center justify-center text-xl"><i class="fas fa-hard-hat"></i></span>
+            <div>
+              <h3 class="text-2xl font-bold">Engineers</h3>
+              <p class="text-sm text-gray-500">Engineering and technical professionals</p>
+            </div>
+          </div>
+          <div id="teamEngineers">
+            <div class="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center">
+              <i class="fas fa-hard-hat text-3xl text-orange-400 mb-3"></i>
+              <p class="font-semibold text-gray-700">Engineer profiles will be published here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shown only when "Other Experts" has people -->
+        <div id="experts" class="hidden scroll-mt-28">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-custom flex items-center justify-center text-xl"><i class="fas fa-user-gear"></i></span>
+            <div>
+              <h3 class="text-2xl font-bold">Other Experts</h3>
+              <p class="text-sm text-gray-500">Safety, survey and other specialists</p>
+            </div>
+          </div>
+          <div id="teamOthers"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= LEGAL DOCUMENTS ======= -->
+  <section id="legal-documents" class="py-20 bg-gray-50 scroll-mt-28">
+    <div class="container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-orange-custom font-bold tracking-wider text-sm uppercase">Transparency</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">Legal Documents</h2>
+        <p class="text-gray-500">Company registration and other official documents can be shared here for transparency and verification.</p>
+      </div>
+      <div id="legalDocsBox">
+        <div class="max-w-3xl mx-auto rounded-2xl bg-white border border-gray-200 shadow-sm p-8 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-orange-100 text-orange-custom flex items-center justify-center text-2xl mb-4">
+            <i class="fas fa-file-shield"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Official documents</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Verified legal documents will be made available in this section.</p>
+          <p class="text-xs text-gray-400 mt-4">No legal document has been published in this section yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ======= CTA / CONTACT ======= -->
+  <section class="py-20 bg-orange-custom relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon fill="#ffffff" points="0,100 100,0 100,100"/>
+      </svg>
+    </div>
+    <div class="container mx-auto px-5 relative z-10 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Let's build something together.</h2>
+      <p class="text-orange-100 mb-8 max-w-2xl mx-auto text-lg">We don't just build structures; we build confidence, create value, and shape possibilities for the future.</p>
+      <a href="contact.html" class="inline-block bg-white text-orange-custom px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition">
+        Contact Us Today
+      </a>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="container mx-auto px-5">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <a href="index.html" class="flex items-center space-x-2 logo-hover transition mb-3">
+            <img src="assets/images/logo.jpeg" alt="ASAS Logo" width="42" height="34" class="object-contain rounded-lg brightness-0 invert">
+            <span class="text-xl font-extrabold text-white">ASAS<span class="text-orange-custom">.</span></span>
+          </a>
+          <p class="text-sm text-gray-400">Ultimate Dream Maker. Building confidence, creating value, shaping possibilities since 2025.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-orange-custom transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-orange-custom transition">About Us</a></li>
+            <li><a href="services.html" class="hover:text-orange-custom transition">Services</a></li>
+            <li><a href="projects.html" class="hover:text-orange-custom transition">Projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li>Architectural Design</li>
+            <li>Structural Design</li>
+            <li>Construction Consultancy</li>
+            <li>Estimating & Costing</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-4">Follow Us</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="text-gray-400 hover:text-orange-custom text-xl"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
+        © 2025 ASAS Construction & Consultancy. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======= SCRIPTS ======= -->
+  <script>
+  (function () {
+    var API = "http://127.0.0.1:5000/api/about-content";
+    var $ = function (id) { return document.getElementById(id); };
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function initials(n) {
+      var p = String(n || "").replace(/^(md\.?|engr\.?|ar\.?)\s+/i, "").trim().split(/\s+/).filter(Boolean);
+      return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase();
+    }
+    var HAS_SCHEME = /^[a-z][a-z0-9+.\-]*:/i;
+    function safeImg(u) {
+      u = String(u || "").trim(); if (!u) return "";
+      if (HAS_SCHEME.test(u)) return (/^https?:\/\//i.test(u) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u)) ? u : "";
+      return u;
+    }
+    function safeHref(u) {
+      u = String(u || "").trim(); if (!u) return "";
+      if (HAS_SCHEME.test(u)) return /^https?:\/\//i.test(u) ? u : "";
+      return u;
+    }
+    function person(p) {
+      var img = safeImg(p.image);
+      return '<div class="w-44 sm:w-52 text-center bg-gray-50 rounded-xl p-5 border border-gray-100 hover:shadow-md hover:-translate-y-1 transition">' +
+        '<div class="relative w-24 h-24 rounded-full mx-auto mb-3 bg-orange-100 text-orange-custom flex items-center justify-center text-2xl font-extrabold border-4 border-white shadow-md overflow-hidden">' +
+        esc(initials(p.name)) +
+        (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display=\'none\'">' : "") +
+        '</div><h4 class="font-bold">' + esc(p.name) + '</h4>' +
+        '<p class="text-xs text-orange-custom font-semibold">' + esc(p.role) + '</p></div>';
+    }
+    function fillGroup(id, list) {
+      var box = $(id), people = (list || []).filter(function (p) { return p && p.name; });
+      if (!box) return false;
+      if (!people.length) {
+        box.innerHTML = '<div class="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-7 text-center text-sm text-gray-500">Profiles will be published here when added by the administrator.</div>';
+        return false;
+      }
+      box.innerHTML = '<div class="flex flex-wrap justify-center gap-6">' + people.map(person).join("") + '</div>';
+      return true;
+    }
+    function docCard(d) {
+      var href = safeHref(d.url);
+      return '<div class="w-full sm:w-64 bg-white p-6 rounded-xl border border-gray-200 text-center hover:border-orange-500 hover:-translate-y-1 hover:shadow-lg transition duration-300">' +
+        '<div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-custom text-2xl mx-auto mb-4"><i class="fas fa-file-contract"></i></div>' +
+        '<h3 class="text-lg font-bold mb-1">' + esc(d.title) + '</h3>' +
+        (d.detail ? '<p class="text-gray-500 text-xs mb-4">' + esc(d.detail) + '</p>' : '<div class="mb-4"></div>') +
+        (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold text-orange-custom hover:gap-3 transition-all">View Document <i class="fas fa-arrow-up-right-from-square text-xs"></i></a>' : "") +
+        '</div>';
+    }
+    fetch(API)
+      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        var c = res.ok && res.data && res.data.content; if (!c) return;
+        var t = c.team || {};
+        fillGroup("teamBoard", t.boardOfDirectors);
+        fillGroup("teamArchitects", t.architects);
+        fillGroup("teamEngineers", t.engineers);
+        if (fillGroup("teamOthers", t.otherExperts)) $("experts").classList.remove("hidden");
+        var docs = (c.legalDocuments || []).filter(function (d) { return d && d.title; });
+        if (docs.length) {
+          $("legalDocsBox").innerHTML = '<div class="flex flex-wrap justify-center gap-6">' + docs.map(docCard).join("") + '</div>';
+        }
+        if (location.hash) { var el = $(decodeURIComponent(location.hash.slice(1))); if (el && el.scrollIntoView) el.scrollIntoView(); }
+      })
+      .catch(function (e) { console.error("About content:", e); });
+  })();
+  </script>
+  <script src="page-animations.js"></script>
+</body>
+</html>

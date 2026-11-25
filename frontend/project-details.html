@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View project details, images and information from ASAS Construction & Consultancy.">
+  <title>Project Details | ASAS Construction & Consultancy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: Inter, sans-serif; }
+    html { scroll-behavior: smooth; }
+    .bg-orange-custom { background-color: #f97316; }
+    .text-orange-custom { color: #f97316; }
+    .thumb.active { outline: 3px solid #f97316; outline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+  <nav class="fixed z-50 w-full bg-black/90 shadow-lg backdrop-blur-md">
+    <div class="container mx-auto flex items-center justify-between px-5 py-3">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/images/logo.jpeg" alt="ASAS Logo" width="52" height="42" class="rounded-lg object-contain">
+        <span class="text-xl font-extrabold text-white">ASAS <span class="text-orange-500">CONSTRUCTION</span></span>
+      </a>
+      <div class="hidden items-center gap-6 text-sm font-semibold text-white md:flex">
+        <a href="index.html" class="hover:text-orange-400">Home</a>
+        <a href="about.html" class="hover:text-orange-400">About Us</a>
+        <a href="services.html" class="hover:text-orange-400">Services</a>
+        <a href="projects.html" class="text-orange-400">Projects</a>
+        <a href="gallery.html" class="hover:text-orange-400">Photo Gallery</a>
+        <a href="contact.html" class="hover:text-orange-400">Contact</a>
+      </div>
+      <a href="contact.html" class="rounded-full bg-orange-custom px-5 py-2 text-sm font-bold text-white hover:bg-orange-600">Get a Quote</a>
+    </div>
+  </nav>
+
+  <main class="min-h-screen pb-16 pt-28">
+    <div class="container mx-auto px-5">
+      <div class="mb-6 flex flex-wrap items-center gap-2 text-sm text-gray-500">
+        <a href="index.html" class="hover:text-orange-600">Home</a><i class="fas fa-chevron-right text-xs"></i>
+        <a href="projects.html" class="hover:text-orange-600">Projects</a><i class="fas fa-chevron-right text-xs"></i>
+        <span class="font-semibold text-gray-800">Project Details</span>
+      </div>
+
+      <div id="loading" class="rounded-2xl bg-white py-20 text-center shadow-sm">
+        <i class="fas fa-spinner fa-spin mb-3 text-3xl text-orange-custom"></i>
+        <p class="text-gray-500">Loading project details...</p>
+      </div>
+
+      <div id="error" class="hidden rounded-2xl bg-white px-6 py-20 text-center shadow-sm">
+        <i class="fas fa-triangle-exclamation mb-4 text-4xl text-red-500"></i>
+        <h1 class="text-2xl font-bold">Project not found</h1>
+        <p id="errorMessage" class="mt-2 text-gray-500">We could not load this project.</p>
+        <a href="projects.html" class="mt-6 inline-flex rounded-full bg-orange-custom px-6 py-3 font-bold text-white hover:bg-orange-600">Back to Projects</a>
+      </div>
+
+      <div id="details" class="hidden">
+        <section class="mb-8 grid gap-8 lg:grid-cols-2">
+          <div>
+            <div class="relative overflow-hidden rounded-2xl bg-gray-200 shadow-sm">
+              <img id="mainImage" src="" alt="" class="h-[280px] w-full object-cover sm:h-[420px]">
+              <span id="statusBadge" class="absolute right-4 top-4 rounded-full px-4 py-2 text-xs font-bold"></span>
+            </div>
+            <div id="imageThumbnails" class="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5"></div>
+          </div>
+
+          <div class="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+            <span id="category" class="inline-block rounded-full bg-orange-100 px-4 py-1.5 text-xs font-bold text-orange-700"></span>
+            <h1 id="projectTitle" class="mt-4 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl"></h1>
+            <div class="mt-5 flex items-center gap-3 text-gray-500">
+              <i class="fas fa-location-dot text-orange-500"></i>
+              <span id="location"></span>
+            </div>
+            <div class="my-6 border-t border-gray-100"></div>
+            <h2 class="text-lg font-bold text-slate-900">Project Overview</h2>
+            <p id="description" class="mt-3 whitespace-pre-line text-sm leading-7 text-gray-600"></p>
+            <div class="mt-8">
+              <a href="contact.html" class="inline-flex items-center gap-2 rounded-full bg-orange-custom px-6 py-3 font-bold text-white transition hover:bg-orange-600">
+                Discuss Your Project <i class="fas fa-arrow-right text-sm"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+          <h2 class="text-xl font-extrabold text-slate-900">Project Information</h2>
+          <div class="mt-5 grid gap-5 sm:grid-cols-3">
+            <div><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Project Name</p><p id="infoTitle" class="mt-1 font-semibold text-gray-800"></p></div>
+            <div><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Category</p><p id="infoCategory" class="mt-1 font-semibold text-gray-800"></p></div>
+            <div><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Status</p><p id="infoStatus" class="mt-1 font-semibold text-gray-800"></p></div>
+          </div>
+        </section>
+
+        <div class="mt-8">
+          <a href="projects.html" class="inline-flex items-center gap-2 font-bold text-orange-600 hover:text-orange-700">
+            <i class="fas fa-arrow-left"></i> Back to All Projects
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-900 py-8 text-center text-sm text-gray-400">
+    © <span id="year"></span> ASAS Construction & Consultancy. All rights reserved.
+  </footer>
+
+  <script>
+    const API_BASE_URL = 'http://127.0.0.1:5000';
+    const API_URL = `${API_BASE_URL}/api/projects`;
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get('id');
+
+    const loading = document.getElementById('loading');
+    const errorBox = document.getElementById('error');
+    const details = document.getElementById('details');
+    const mainImage = document.getElementById('mainImage');
+    const thumbnails = document.getElementById('imageThumbnails');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function getImageUrl(imagePath) {
+      if (!imagePath) return '';
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) return imagePath;
+      return `${API_BASE_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+    }
+
+    function showError(message) {
+      loading.classList.add('hidden');
+      details.classList.add('hidden');
+      errorBox.classList.remove('hidden');
+      document.getElementById('errorMessage').textContent = message;
+    }
+
+    function selectImage(imageUrl, altText, selectedButton) {
+      mainImage.src = imageUrl;
+      mainImage.alt = altText;
+      thumbnails.querySelectorAll('.thumb').forEach(button => button.classList.remove('active'));
+      selectedButton.classList.add('active');
+    }
+
+    async function loadProject() {
+      if (!projectId) {
+        showError('A project ID was not provided in the page URL.');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/${encodeURIComponent(projectId)}`);
+        const project = await response.json();
+        if (!response.ok) throw new Error(project.message || 'Unable to find this project.');
+
+        const title = project.title || 'Untitled Project';
+        const status = project.status || 'Ongoing';
+        const imagePaths = Array.isArray(project.images) ? [...project.images] : [];
+        if (project.image && !imagePaths.includes(project.image)) imagePaths.unshift(project.image);
+        const imageUrls = imagePaths.map(getImageUrl).filter(Boolean);
+
+        document.title = `${title} | ASAS Construction & Consultancy`;
+        document.getElementById('projectTitle').textContent = title;
+        document.getElementById('category').textContent = project.category || 'Project';
+        document.getElementById('location').textContent = project.location || 'Location not provided';
+        document.getElementById('description').textContent = project.description || 'Project description is not available.';
+        document.getElementById('statusBadge').textContent = status;
+        document.getElementById('statusBadge').className = 'absolute right-4 top-4 rounded-full px-4 py-2 text-xs font-bold ' +
+          (status === 'Completed' ? 'bg-green-500 text-white' : status === 'Upcoming' ? 'bg-blue-500 text-white' : 'bg-yellow-300 text-yellow-900');
+        document.getElementById('infoTitle').textContent = title;
+        document.getElementById('infoCategory').textContent = project.category || 'Not specified';
+        document.getElementById('infoStatus').textContent = status;
+
+        if (imageUrls.length) {
+          mainImage.src = imageUrls[0];
+          mainImage.alt = title;
+          mainImage.onerror = () => {
+            mainImage.alt = 'Project image could not be loaded';
+            mainImage.classList.add('hidden');
+          };
+
+          imageUrls.forEach((url, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = `thumb overflow-hidden rounded-lg border border-gray-200 ${index === 0 ? 'active' : ''}`;
+            button.setAttribute('aria-label', `View project image ${index + 1}`);
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = `${title} image ${index + 1}`;
+            img.className = 'h-16 w-full object-cover sm:h-20';
+            img.onerror = () => button.classList.add('hidden');
+            button.appendChild(img);
+            button.addEventListener('click', () => selectImage(url, img.alt, button));
+            thumbnails.appendChild(button);
+          });
+        } else {
+          mainImage.classList.add('hidden');
+          const noImage = document.createElement('div');
+          noImage.className = 'flex h-[280px] items-center justify-center text-gray-400 sm:h-[420px]';
+          noImage.innerHTML = '<div class="text-center"><i class="fas fa-building mb-3 text-5xl"></i><p>No project images available</p></div>';
+          mainImage.parentElement.appendChild(noImage);
+        }
+
+        loading.classList.add('hidden');
+        details.classList.remove('hidden');
+      } catch (error) {
+        console.error('Project details error:', error);
+        showError(error.message || 'Unable to load project details. Please try again.');
+      }
+    }
+
+    loadProject();
+  </script>
+  <script src="page-animations.js"></script>
+</body>
+</html>
