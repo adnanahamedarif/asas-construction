@@ -312,7 +312,10 @@
 
     <script>
       // Keep this URL consistent with the backend server and the website's local host.
-      const API_URL = "http://127.0.0.1:5000";
+      const API_URL = (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+      ? "http://127.0.0.1:5000"
+      : "https://asas-construction-backend.vercel.app";
       document.getElementById("year").textContent = new Date().getFullYear();
 
       const loginForm = document.getElementById("loginForm");
@@ -382,7 +385,7 @@
         } catch (error) {
           errorMessage.textContent =
             error.message === "Failed to fetch"
-              ? "Cannot connect to the server. Make sure the backend is running and the website is opened using the same host (localhost or 127.0.0.1)."
+              ? "Cannot connect to the backend. Check that the local server is running, or that the production API is available."
               : error.message;
           errorMessage.classList.remove("hidden");
         } finally {

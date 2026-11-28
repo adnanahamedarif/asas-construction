@@ -1160,9 +1160,14 @@
 
 
     <script>
-        const HOME_CONTENT_API = "http://127.0.0.1:5000/api/home-content";
-        const HOME_SERVICES_API = "http://127.0.0.1:5000/api/services";
-        const HOME_PROJECTS_API = "http://127.0.0.1:5000/api/projects";
+        const API_URL = (window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1")
+            ? "http://127.0.0.1:5000"
+            : "https://asas-construction-backend.vercel.app";
+        const HOME_CONTENT_API = `${API_URL}/api/home-content`;
+        const HOME_SERVICES_API = `${API_URL}/api/services`;
+        const HOME_PROJECTS_API = `${API_URL}/api/projects`;
+        const homeAsset = value => value && value.startsWith("/") ? `${API_URL}${value}` : value;
         const homeText = (id, v) => { const e = document.getElementById(id); if (e && v != null) e.textContent = v; };
         const homeEsc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
         async function loadHomePageContent() {
@@ -1171,7 +1176,7 @@
                 const h = c.hero || {}; homeText("homeHeroBadge", h.badge); homeText("homeHeroTitleLine1", h.titleLine1); homeText("homeHeroTitleHighlight", h.titleHighlight); homeText("homeHeroTitleLine2", h.titleLine2); homeText("homeHeroDescription", h.description); homeText("homeHeroPrimaryButton", h.primaryButton); homeText("homeHeroSecondaryButton", h.secondaryButton);
                 const hero = document.getElementById("home"); if (hero && h.backgroundImage) hero.style.backgroundImage = `linear-gradient(135deg,rgba(0,0,0,.75),rgba(0,0,0,.4)),url("${h.backgroundImage.replace(/["\\]/g, "")}")`;
                 document.getElementById("homeStats").innerHTML = (c.stats || []).map(x => `<div class="stat-item"><div class="text-3xl font-extrabold stat-number">${homeEsc(x.number)}</div><div class="text-sm text-gray-300">${homeEsc(x.label)}</div></div>`).join("");
-                const a = c.about || {}; homeText("homeAboutEyebrow", a.eyebrow); homeText("homeAboutTitle", a.title); homeText("homeAboutParagraph1", a.paragraphs?.[0]); homeText("homeAboutParagraph2", a.paragraphs?.[1]); homeText("homeFoundedYear", a.foundedYear); if (a.image) document.getElementById("homeAboutImage").src = a.image;
+                const a = c.about || {}; homeText("homeAboutEyebrow", a.eyebrow); homeText("homeAboutTitle", a.title); homeText("homeAboutParagraph1", a.paragraphs?.[0]); homeText("homeAboutParagraph2", a.paragraphs?.[1]); homeText("homeFoundedYear", a.foundedYear); if (a.image) document.getElementById("homeAboutImage").src = homeAsset(a.image);
                 document.getElementById("homeAboutHighlights").innerHTML = (a.highlights || []).map(x => `<div class="flex items-start gap-3"><div class="bg-orange-100 text-orange-custom p-2 rounded-full"><i class="fas fa-check-circle"></i></div><span class="font-semibold text-sm">${homeEsc(x)}</span></div>`).join("");
                 homeText("homeMissionTitle", c.mission?.title); homeText("homeMissionText", c.mission?.text); homeText("homeVisionTitle", c.vision?.title); homeText("homeVisionText", c.vision?.text);
                 homeText("homeServicesEyebrow", c.servicesIntro?.eyebrow); homeText("homeServicesTitle", c.servicesIntro?.title);
@@ -1180,7 +1185,7 @@ document.getElementById("homeGalleryGrid").innerHTML =
     (c.gallery?.images || []).map(x => `
     <div class="group relative overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500">
 
-        <img src="${homeEsc(x.url)}"
+        <img src="${homeEsc(homeAsset(x.url))}"
              alt="${homeEsc(x.alt)}"
              loading="lazy"
              class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-700">
@@ -1195,7 +1200,7 @@ document.getElementById("homeGalleryGrid").innerHTML =
     </div>
 `).join("");                homeText("homeProjectsEyebrow", c.projectsIntro?.eyebrow); homeText("homeProjectsTitle", c.projectsIntro?.title); homeText("homeProjectsButton", c.projectsIntro?.button);
                 homeText("homeTeamEyebrow", c.team?.eyebrow); homeText("homeTeamTitle", c.team?.title); homeText("homeTeamDescription", c.team?.description);
-                document.getElementById("homeTeamMembers").innerHTML = (c.team?.members || []).map(x => `<div class="team-card text-center bg-gray-50 rounded-xl p-5 border border-gray-100"><img src="${homeEsc(x.image)}" alt="${homeEsc(x.name)}" class="team-img w-24 h-24 rounded-full mx-auto object-cover border-4 border-white shadow-md mb-3"><h4 class="font-bold text-md">${homeEsc(x.name)}</h4><p class="text-xs text-orange-custom font-semibold">${homeEsc(x.role)}</p></div>`).join("");
+                document.getElementById("homeTeamMembers").innerHTML = (c.team?.members || []).map(x => `<div class="team-card text-center bg-gray-50 rounded-xl p-5 border border-gray-100"><img src="${homeEsc(homeAsset(x.image))}" alt="${homeEsc(x.name)}" class="team-img w-24 h-24 rounded-full mx-auto object-cover border-4 border-white shadow-md mb-3"><h4 class="font-bold text-md">${homeEsc(x.name)}</h4><p class="text-xs text-orange-custom font-semibold">${homeEsc(x.role)}</p></div>`).join("");
                 document.getElementById("homeTeamExperts").innerHTML = (c.team?.experts || []).map(x => `<div class="bg-gray-100 p-3 rounded-lg"><span class="font-bold text-orange-custom">${homeEsc(x.name)}</span><br>${homeEsc(x.role)}</div>`).join("");
                 const ct = c.contact || {}; homeText("homeContactTitle", ct.title); homeText("homeContactDescription", ct.description); homeText("homeContactFormTitle", ct.formTitle); homeText("homeContactFormDescription", ct.formDescription);
                 const offices = (ct.offices || []).map(x => `<div class="flex items-start gap-3"><i class="fas fa-map-marker-alt w-5 mt-1"></i><div><h4 class="font-bold">${homeEsc(x.name)}</h4><p class="text-orange-100 text-sm">${homeEsc(x.address)}</p></div></div>`).join("");
@@ -1204,7 +1209,7 @@ document.getElementById("homeGalleryGrid").innerHTML =
                 const wa = String(ct.whatsapp || "8801708676509").replace(/[^0-9]/g, ""); document.querySelectorAll('a[href*="wa.me"]').forEach(x => x.href = `https://wa.me/${wa}`);
                 homeText("homeFooterDescription", c.footer?.description); homeText("homeFooterCopyright", c.footer?.copyright);
                 const icons = { facebook: "fab fa-facebook-f", linkedin: "fab fa-linkedin-in", whatsapp: "fab fa-whatsapp", youtube: "fab fa-youtube", instagram: "fab fa-instagram" };
-                document.getElementById("homeFooterSocial").innerHTML = (c.footer?.social || []).map(x => `<a href="${homeEsc(x.url)}" class="text-gray-400 hover:text-orange-custom text-xl"><i class="${icons[x.platform] || "fas fa-link"}"></i></a>`).join("");
+                document.getElementById("homeFooterSocial").innerHTML = (c.footer?.social || []).map(x => `<a href="${homeEsc(homeAsset(x.url))}" class="text-gray-400 hover:text-orange-custom text-xl"><i class="${icons[x.platform] || "fas fa-link"}"></i></a>`).join("");
                 if (c.floatingChat?.messengerUrl) document.querySelector(".chat-messenger").href = c.floatingChat.messengerUrl;
             } catch (e) { console.error("Homepage content:", e); }
         }
@@ -1213,7 +1218,7 @@ document.getElementById("homeGalleryGrid").innerHTML =
 
         async function loadHomeTeam() {
             try {
-                const r = await fetch("http://127.0.0.1:5000/api/about-content");
+                const r = await fetch(`${API_URL}/api/about-content`);
                 const d = await r.json();
                 if (!r.ok) throw new Error(d.message || "Could not load team members");
                 const t = d && d.content && d.content.team ? d.content.team : {};
@@ -1332,7 +1337,7 @@ document.getElementById("homeServicesGrid").innerHTML =
 document.getElementById("homeProjectsGrid").innerHTML =
     rows.slice(0, 3).map(x => {
         const im = (x.images && x.images[0]) || x.image || "";
-        const src = im.startsWith("http") ? im : `http://127.0.0.1:5000${im}`;
+        const src = im.startsWith("http") ? im : `${API_URL}${im}`;
 
         return `
         <article class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">

@@ -1556,7 +1556,10 @@
 
   <script>
 
-    const API_URL = "http://127.0.0.1:5000";
+    const API_URL = (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+      ? "http://127.0.0.1:5000"
+      : API_URL;
     async function checkAdminLogin() {
       try {
         const response = await fetch(`${API_URL}/api/admin/verify`, {
@@ -1586,7 +1589,7 @@
     async function adminLogout() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:5000/api/admin/logout",
+          "https://asas-construction-backend.vercel.app/api/admin/logout",
           {
             method: "POST",
             credentials: "include"
@@ -1607,7 +1610,7 @@
   </script>
 
   <script>
-    const PROJECTS_API = "http://127.0.0.1:5000/api/projects";
+    const PROJECTS_API = `${API_URL}/api/projects`;
 
     const projectFormPanel = document.getElementById("projectFormPanel");
     const projectForm = document.getElementById("projectForm");
@@ -2679,8 +2682,8 @@
 
   <script>
     (() => {
-      const GALLERY_ADMIN_API = "http://127.0.0.1:5000/api/gallery";
-      const GALLERY_ADMIN_HOST = "http://127.0.0.1:5000";
+      const GALLERY_ADMIN_API = `${API_URL}/api/gallery`;
+      const GALLERY_ADMIN_HOST = API_URL;
       const byId = id => document.getElementById(id);
       const form = byId("galleryForm");
       if (!form) return;
@@ -2811,7 +2814,7 @@
           await loadGalleryAdmin();
         } catch (error) {
           const message = error instanceof TypeError
-            ? "Cannot reach the backend. Make sure the server is running on http://127.0.0.1:5000 and check CORS settings."
+            ? "Cannot reach the backend. Make sure the server is running on https://asas-construction-backend.vercel.app and check CORS settings."
             : error.message;
           showNotice(message, true);
         } finally {
@@ -2854,7 +2857,7 @@
 
   <script>
     (() => {
-      const API = "http://127.0.0.1:5000/api/messages";
+      const API = `${API_URL}/api/messages`;
       const $ = id => document.getElementById(id);
       const list = $("messagesList");
       if (!list) return;
@@ -3002,7 +3005,7 @@
 
   <script>
     (() => {
-      const API = "http://127.0.0.1:5000/api/company-settings";
+      const API = `${API_URL}/api/company-settings`;
       const $ = id => document.getElementById(id);
       const form = $("companySettingsForm");
       if (!form) return;
@@ -3086,7 +3089,7 @@
 
   <script>
     (() => {
-      const API = "http://127.0.0.1:5000";
+      const API = API_URL;
       const byId = id => document.getElementById(id);
 
       // Make the requested dashboard modules collapsible without removing or renaming
@@ -3224,7 +3227,7 @@
 
   <script>
     (() => {
-      const API = "http://127.0.0.1:5000/api/admin";
+      const API = `${API_URL}/api/admin`;
       const $ = id => document.getElementById(id);
       function showNotice(id, message, success = false) {
         const box = $(id); box.textContent = message; box.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-green-50", "text-green-700");

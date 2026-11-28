@@ -513,8 +513,11 @@
     });
 
 
-    const GALLERY_API = "http://127.0.0.1:5000/api/gallery";
-    const GALLERY_UPLOADS = "http://127.0.0.1:5000";
+    const API_BASE_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+      ? "http://127.0.0.1:5000"
+      : "https://asas-construction-backend.vercel.app";
+    const GALLERY_API = `${API_BASE_URL}/api/gallery`;
+    const GALLERY_UPLOADS = API_BASE_URL;
     const filterBtns = document.querySelectorAll(".filter-btn");
     const galleryGrid = document.getElementById("galleryGrid");
     const emptyState = document.getElementById("emptyState");

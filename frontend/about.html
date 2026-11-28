@@ -698,7 +698,10 @@
 
   <script>
   (function () {
-    var API = "http://127.0.0.1:5000/api/about-content";
+    const API_BASE_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+      ? "http://127.0.0.1:5000"
+      : "https://asas-construction-backend.vercel.app";
+    var API = `${API_BASE_URL}/api/about-content`;
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

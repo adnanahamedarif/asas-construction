@@ -484,7 +484,10 @@
     });
 
     // Services are loaded from the backend so the Admin Panel controls this page.
-    const SERVICES_API = "http://127.0.0.1:5000/api/services";
+    const API_BASE_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+      ? "http://127.0.0.1:5000"
+      : "https://asas-construction-backend.vercel.app";
+    const SERVICES_API = `${API_BASE_URL}/api/services`;
     const servicesGrid = document.getElementById("servicesGrid");
     const servicesMessage = document.getElementById("servicesMessage");
     const serviceFilter = document.getElementById("serviceFilter");

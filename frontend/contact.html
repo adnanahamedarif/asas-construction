@@ -718,7 +718,10 @@
 
 
     // Load public company details managed from Dashboard > Company Settings.
-    const COMPANY_SETTINGS_API = "http://127.0.0.1:5000/api/company-settings";
+    const API_BASE_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+      ? "http://127.0.0.1:5000"
+      : "https://asas-construction-backend.vercel.app";
+    const COMPANY_SETTINGS_API = `${API_BASE_URL}/api/company-settings`;
 
     async function loadCompanySettings() {
       try {
@@ -782,7 +785,7 @@
     loadCompanySettings();
 
     // Contact messages are saved in MongoDB through the backend API.
-    const CONTACT_API = "http://127.0.0.1:5000/api/messages";
+    const CONTACT_API = `${API_BASE_URL}/api/messages`;
     const contactForm = document.getElementById("contactForm");
     const formFeedback = document.getElementById("formFeedback");
 

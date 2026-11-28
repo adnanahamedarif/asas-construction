@@ -85,3 +85,6 @@ mongoose.connect(process.env.MONGODB_URI)
   .catch((error) => {
     console.error("MongoDB Connection Failed:", error.message);
   });
+
+
+  module.exports = app;
