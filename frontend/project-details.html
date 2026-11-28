@@ -9,91 +9,196 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --asas-orange: #F26522;
+      --asas-dark: #171719;
+      --asas-blue: #17669A;
+    }
     * { font-family: Inter, sans-serif; }
-    html { scroll-behavior: smooth; }
-    .bg-orange-custom { background-color: #f97316; }
-    .text-orange-custom { color: #f97316; }
-    .thumb.active { outline: 3px solid #f97316; outline-offset: 2px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { overflow-x: hidden; }
+    .bg-orange-custom { background-color: var(--asas-orange); }
+    .text-orange-custom { color: var(--asas-orange); }
+    .border-orange-custom { border-color: var(--asas-orange); }
+    .thumb.active { outline: 3px solid var(--asas-orange); outline-offset: 2px; }
+    .nav-link { position: relative; }
+    .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -7px; left: 0; background: var(--asas-orange); transition: width .3s ease; }
+    .nav-link:hover:after, .nav-link:focus-visible:after { width: 100%; }
+    .details-hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(242,101,34,.18), transparent 28%),
+        linear-gradient(115deg, #0f172a 0%, #172554 55%, #171719 100%);
+    }
+    .detail-card { box-shadow: 0 12px 35px rgba(15,23,42,.055); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
-  <nav class="fixed z-50 w-full bg-black/90 shadow-lg backdrop-blur-md">
-    <div class="container mx-auto flex items-center justify-between px-5 py-3">
-      <a href="index.html" class="flex items-center gap-2">
-        <img src="assets/images/logo.jpeg" alt="ASAS Logo" width="52" height="42" class="rounded-lg object-contain">
-        <span class="text-xl font-extrabold text-white">ASAS <span class="text-orange-500">CONSTRUCTION</span></span>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="bg-black/90 backdrop-blur-md shadow-lg fixed w-full z-50">
+    <div class="container mx-auto px-5 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center space-x-2 logo-hover transition">
+        <img src="assets/images/logo.jpeg" alt="ASAS Logo" width="52" height="42" class="object-contain rounded-lg" />
+        <div class="flex flex-col leading-tight">
+          <span class="text-xl font-extrabold tracking-tight text-white">ASAS</span>
+          <span class="text-[15px] font-semibold text-orange-500 tracking-wider">CONSTRUCTION & CONSULTANCY</span>
+        </div>
       </a>
-      <div class="hidden items-center gap-6 text-sm font-semibold text-white md:flex">
-        <a href="index.html" class="hover:text-orange-400">Home</a>
-        <a href="about.html" class="hover:text-orange-400">About Us</a>
-        <a href="services.html" class="hover:text-orange-400">Services</a>
-        <a href="projects.html" class="text-orange-400">Projects</a>
-        <a href="gallery.html" class="hover:text-orange-400">Photo Gallery</a>
-        <a href="contact.html" class="hover:text-orange-400">Contact</a>
+      <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-white">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="projects.html" class="nav-link text-orange-custom">Projects</a>
+        <a href="gallery.html" class="nav-link">Photo Gallery</a>
+        <a href="learning.html" class="nav-link">Learning</a>
+        <a href="career.html" class="nav-link">Career</a>
+        <a href="#contact" class="nav-link">Contact Us</a>
       </div>
-      <a href="contact.html" class="rounded-full bg-orange-custom px-5 py-2 text-sm font-bold text-white hover:bg-orange-600">Get a Quote</a>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-block bg-orange-custom text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg hover:bg-orange-600 transition">Get a Quote</a>
+        <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl focus:outline-none">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-black/90 backdrop-blur-md border-t border-white/10 py-4 px-5 flex flex-col space-y-1 text-sm font-semibold text-white shadow-lg">
+      <a href="index.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Home</a>
+      <a href="about.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">About Us</a>
+      <a href="services.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Services</a>
+      <a href="projects.html" class="text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Projects</a>
+      <a href="gallery.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Photo Gallery</a>
+      <a href="learning.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Learning</a>
+      <a href="career.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Career</a>
+      <a href="contact.html" class="hover:text-orange-custom hover:bg-white/5 py-2 px-2 rounded transition">Contact Us</a>
+      <a href="contact.html" class="mt-3 bg-orange-custom text-white text-center px-4 py-2 rounded-full hover:bg-orange-600 transition">Get a Quote</a>
     </div>
   </nav>
 
-  <main class="min-h-screen pb-16 pt-28">
+  <!-- ======= PAGE HERO ======= -->
+  <section class="details-hero relative overflow-hidden pb-16 pt-36 sm:pb-20">
+    <div class="pointer-events-none absolute inset-0 opacity-[0.05]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 42px 42px;"></div>
+    <div class="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-white/10"></div>
+    <div class="pointer-events-none absolute -right-8 -top-12 h-48 w-48 rounded-full border border-orange-400/20"></div>
+    <div class="container relative z-10 mx-auto px-5">
+      <div class="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+        <a href="index.html" class="transition hover:text-orange-400">Home</a>
+        <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+        <a href="projects.html" class="transition hover:text-orange-400">Projects</a>
+        <i class="fas fa-chevron-right text-[10px] text-slate-500"></i>
+        <span class="font-semibold text-white">Project Details</span>
+      </div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-orange-400/20 bg-orange-500/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.18em] text-orange-300">
+        <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+        Project Showcase
+      </span>
+      <h1 class="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">Project <span class="text-orange-500">Details</span></h1>
+      <p class="mt-4 max-w-2xl text-sm leading-7 text-blue-100/80 sm:text-base">Explore the vision, planning, and work behind this ASAS project.</p>
+    </div>
+  </section>
+
+  <main class="min-h-screen pb-20">
     <div class="container mx-auto px-5">
-      <div class="mb-6 flex flex-wrap items-center gap-2 text-sm text-gray-500">
-        <a href="index.html" class="hover:text-orange-600">Home</a><i class="fas fa-chevron-right text-xs"></i>
-        <a href="projects.html" class="hover:text-orange-600">Projects</a><i class="fas fa-chevron-right text-xs"></i>
-        <span class="font-semibold text-gray-800">Project Details</span>
+
+      <!-- Loading -->
+      <div id="loading" class="detail-card -mt-6 relative z-10 rounded-3xl border border-gray-100 bg-white px-6 py-20 text-center">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50">
+          <i class="fas fa-spinner fa-spin text-2xl text-orange-custom"></i>
+        </div>
+        <p class="font-semibold text-gray-600">Loading project details...</p>
+        <p class="mt-1 text-sm text-gray-400">Please wait while we prepare the project information.</p>
       </div>
 
-      <div id="loading" class="rounded-2xl bg-white py-20 text-center shadow-sm">
-        <i class="fas fa-spinner fa-spin mb-3 text-3xl text-orange-custom"></i>
-        <p class="text-gray-500">Loading project details...</p>
-      </div>
-
-      <div id="error" class="hidden rounded-2xl bg-white px-6 py-20 text-center shadow-sm">
-        <i class="fas fa-triangle-exclamation mb-4 text-4xl text-red-500"></i>
-        <h1 class="text-2xl font-bold">Project not found</h1>
+      <!-- Error -->
+      <div id="error" class="detail-card -mt-6 relative z-10 hidden rounded-3xl border border-gray-100 bg-white px-6 py-20 text-center">
+        <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-red-50">
+          <i class="fas fa-triangle-exclamation text-3xl text-red-500"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Project Not Found</h2>
         <p id="errorMessage" class="mt-2 text-gray-500">We could not load this project.</p>
-        <a href="projects.html" class="mt-6 inline-flex rounded-full bg-orange-custom px-6 py-3 font-bold text-white hover:bg-orange-600">Back to Projects</a>
+        <a href="projects.html" class="mt-7 inline-flex items-center gap-2 rounded-xl bg-orange-custom px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-orange-600">
+          <i class="fas fa-arrow-left"></i> Back to Projects
+        </a>
       </div>
 
-      <div id="details" class="hidden">
-        <section class="mb-8 grid gap-8 lg:grid-cols-2">
-          <div>
-            <div class="relative overflow-hidden rounded-2xl bg-gray-200 shadow-sm">
-              <img id="mainImage" src="" alt="" class="h-[280px] w-full object-cover sm:h-[420px]">
-              <span id="statusBadge" class="absolute right-4 top-4 rounded-full px-4 py-2 text-xs font-bold"></span>
+      <!-- Project Details -->
+      <div id="details" class="hidden pt-8">
+        <section class="mb-8 grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr]">
+
+          <!-- Project Gallery -->
+          <div class="min-w-0">
+            <div class="detail-card relative overflow-hidden rounded-3xl border border-gray-100 bg-white p-2">
+              <div class="relative overflow-hidden rounded-2xl bg-slate-100">
+                <img id="mainImage" src="" alt="" class="h-[280px] w-full object-cover sm:h-[440px] lg:h-[500px]">
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 to-transparent"></div>
+                <span id="statusBadge" class="absolute right-4 top-4 rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wider shadow-lg"></span>
+              </div>
             </div>
-            <div id="imageThumbnails" class="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5"></div>
+            <div id="imageThumbnails" class="mt-5 grid grid-cols-4 gap-3 sm:grid-cols-5"></div>
           </div>
 
-          <div class="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-            <span id="category" class="inline-block rounded-full bg-orange-100 px-4 py-1.5 text-xs font-bold text-orange-700"></span>
-            <h1 id="projectTitle" class="mt-4 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl"></h1>
-            <div class="mt-5 flex items-center gap-3 text-gray-500">
-              <i class="fas fa-location-dot text-orange-500"></i>
-              <span id="location"></span>
+          <!-- Project Overview -->
+          <div class="detail-card rounded-3xl border border-gray-100 bg-white p-6 sm:p-8 lg:sticky lg:top-28">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span id="category" class="inline-flex rounded-full bg-orange-50 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-orange-700"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-gray-400"><i class="fas fa-building mr-1.5 text-orange-500"></i> ASAS Portfolio</span>
             </div>
-            <div class="my-6 border-t border-gray-100"></div>
-            <h2 class="text-lg font-bold text-slate-900">Project Overview</h2>
-            <p id="description" class="mt-3 whitespace-pre-line text-sm leading-7 text-gray-600"></p>
+
+            <h2 id="projectTitle" class="mt-5 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl"></h2>
+
+            <div class="mt-5 flex items-start gap-3 rounded-xl bg-gray-50 p-4 text-sm text-gray-600">
+              <i class="fas fa-location-dot mt-0.5 text-lg text-orange-500"></i>
+              <span id="location" class="leading-relaxed"></span>
+            </div>
+
+            <div class="my-7 border-t border-gray-100"></div>
+
+            <div class="mb-3 flex items-center gap-2">
+              <span class="h-6 w-1 rounded-full bg-orange-custom"></span>
+              <h3 class="text-lg font-extrabold text-slate-900">Project Overview</h3>
+            </div>
+            <p id="description" class="whitespace-pre-line text-sm leading-7 text-gray-600"></p>
+
             <div class="mt-8">
-              <a href="contact.html" class="inline-flex items-center gap-2 rounded-full bg-orange-custom px-6 py-3 font-bold text-white transition hover:bg-orange-600">
+              <a href="contact.html" class="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-orange-custom px-6 py-4 font-bold text-white shadow-lg shadow-orange-900/15 transition hover:-translate-y-1 hover:bg-orange-600">
                 Discuss Your Project <i class="fas fa-arrow-right text-sm"></i>
               </a>
             </div>
           </div>
         </section>
 
-        <section class="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-          <h2 class="text-xl font-extrabold text-slate-900">Project Information</h2>
-          <div class="mt-5 grid gap-5 sm:grid-cols-3">
-            <div><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Project Name</p><p id="infoTitle" class="mt-1 font-semibold text-gray-800"></p></div>
-            <div><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Category</p><p id="infoCategory" class="mt-1 font-semibold text-gray-800"></p></div>
-            <div><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Status</p><p id="infoStatus" class="mt-1 font-semibold text-gray-800"></p></div>
+        <!-- Project Information -->
+        <section class="detail-card rounded-3xl border border-gray-100 bg-white p-6 sm:p-8">
+          <div class="mb-7 flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-custom">
+              <i class="fas fa-circle-info text-lg"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">Project Information</h2>
+              <p class="mt-1 text-xs text-gray-400">Key details about this project</p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl bg-gray-50 p-5">
+              <div class="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400"><i class="fas fa-diagram-project mr-1.5 text-orange-500"></i> Project Name</div>
+              <p id="infoTitle" class="font-bold leading-relaxed text-gray-800"></p>
+            </div>
+            <div class="rounded-2xl bg-gray-50 p-5">
+              <div class="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400"><i class="fas fa-layer-group mr-1.5 text-orange-500"></i> Category</div>
+              <p id="infoCategory" class="font-bold leading-relaxed text-gray-800"></p>
+            </div>
+            <div class="rounded-2xl bg-gray-50 p-5">
+              <div class="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400"><i class="fas fa-chart-line mr-1.5 text-orange-500"></i> Status</div>
+              <p id="infoStatus" class="font-bold leading-relaxed text-gray-800"></p>
+            </div>
           </div>
         </section>
 
         <div class="mt-8">
-          <a href="projects.html" class="inline-flex items-center gap-2 font-bold text-orange-600 hover:text-orange-700">
+          <a href="projects.html" class="inline-flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-bold text-gray-600 shadow-sm transition hover:border-orange-300 hover:text-orange-600">
             <i class="fas fa-arrow-left"></i> Back to All Projects
           </a>
         </div>
@@ -101,9 +206,199 @@
     </div>
   </main>
 
-  <footer class="bg-gray-900 py-8 text-center text-sm text-gray-400">
-    © <span id="year"></span> ASAS Construction & Consultancy. All rights reserved.
-  </footer>
+  <!-- ======= CTA ======= -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 py-20 md:py-24">
+    <div class="pointer-events-none absolute -right-20 -top-32 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 42px 42px;"></div>
+    <div class="container relative z-10 mx-auto px-5 text-center">
+      <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-400/20 bg-orange-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-300">
+        <span class="h-2 w-2 rounded-full bg-orange-500"></span> Build With ASAS
+      </span>
+      <h2 class="mb-5 text-3xl font-extrabold leading-tight text-white md:text-5xl">Have a Project in <span class="text-orange-500">Mind?</span></h2>
+      <p class="mx-auto mb-9 max-w-2xl text-base leading-relaxed text-blue-100/80 md:text-lg">Let's turn your vision into a lasting structure. Reach out and our team will guide you from concept to completion.</p>
+      <a href="contact.html" class="inline-flex items-center gap-3 rounded-xl bg-orange-custom px-8 py-4 font-bold text-white shadow-xl shadow-orange-950/30 transition hover:-translate-y-1 hover:bg-orange-600">
+        Start Your Project <i class="fas fa-arrow-right text-sm"></i>
+      </a>
+    </div>
+  </section>
+
+
+<!-- ======= PREMIUM ASAS FOOTER ======= -->
+<footer class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-gray-300">
+
+    <!-- Background Decorations -->
+    <div class="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+    <div class="relative container mx-auto px-5">
+
+        <!-- Main Footer -->
+        <div class="grid gap-12 border-b border-white/10 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+
+            <!-- Company Information -->
+            <div>
+                <a href="index.html" class="mb-6 inline-flex items-center gap-3 logo-hover transition">
+                    <img src="assets/images/logo.png"
+                         alt="ASAS Construction & Consultancy Logo"
+                         width="48"
+                         height="40"
+                         class="object-contain brightness-0 invert">
+
+                    <div>
+                        <h3 class="text-2xl font-extrabold tracking-wide text-white">
+                            ASAS<span class="text-[#F26522]">.</span>
+                        </h3>
+                        <p class="text-[10px] font-bold tracking-[0.16em] text-orange-400">
+                            CONSTRUCTION & CONSULTANCY
+                        </p>
+                    </div>
+                </a>
+
+                <p id="homeFooterDescription"
+                   class="max-w-xs text-sm leading-7 text-blue-100/65">
+                    Ultimate Dream Maker. Building confidence, creating value,
+                    shaping possibilities since 2025.
+                </p>
+
+                <div class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-orange-400">
+                    <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+                    The Ultimate Dream Maker
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="mb-6 text-base font-bold text-white">
+                    Quick Links
+                </h4>
+
+                <ul class="space-y-4 text-sm">
+                    <li>
+                        <a href="#home" class="group flex items-center gap-3 transition hover:text-[#F26522]">
+                            <i class="fas fa-chevron-right text-[9px] text-orange-500 transition group-hover:translate-x-1"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#services" class="group flex items-center gap-3 transition hover:text-[#F26522]">
+                            <i class="fas fa-chevron-right text-[9px] text-orange-500 transition group-hover:translate-x-1"></i>
+                            Services
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#projects" class="group flex items-center gap-3 transition hover:text-[#F26522]">
+                            <i class="fas fa-chevron-right text-[9px] text-orange-500 transition group-hover:translate-x-1"></i>
+                            Projects
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#team" class="group flex items-center gap-3 transition hover:text-[#F26522]">
+                            <i class="fas fa-chevron-right text-[9px] text-orange-500 transition group-hover:translate-x-1"></i>
+                            Our Team
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h4 class="mb-6 text-base font-bold text-white">
+                    Our Services
+                </h4>
+
+                <ul class="space-y-4 text-sm text-blue-100/65">
+                    <li class="flex items-start gap-3 transition hover:text-white">
+                        <i class="fas fa-drafting-compass mt-1 text-orange-500"></i>
+                        Architectural Design
+                    </li>
+                    <li class="flex items-start gap-3 transition hover:text-white">
+                        <i class="fas fa-building mt-1 text-orange-500"></i>
+                        Structural Design
+                    </li>
+                    <li class="flex items-start gap-3 transition hover:text-white">
+                        <i class="fas fa-hard-hat mt-1 text-orange-500"></i>
+                        Construction Consultancy
+                    </li>
+                    <li class="flex items-start gap-3 transition hover:text-white">
+                        <i class="fas fa-calculator mt-1 text-orange-500"></i>
+                        Estimating & Costing
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div>
+                <h4 class="mb-6 text-base font-bold text-white">
+                    Connect With Us
+                </h4>
+
+                <p class="mb-5 text-sm leading-6 text-blue-100/65">
+                    Follow ASAS Construction & Consultancy for our latest
+                    projects, updates and activities.
+                </p>
+
+                <!-- Social links are dynamically loaded by existing JavaScript -->
+                <div id="homeFooterSocial" class="flex flex-wrap items-center gap-3"></div>
+
+                <a href="contact.html"
+                   class="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#F26522] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-1 hover:bg-orange-600">
+                    Contact Us
+                    <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="flex flex-col items-center justify-between gap-4 py-6 text-center sm:flex-row sm:text-left">
+
+            <p id="homeFooterCopyright" class="text-xs leading-6 text-blue-100/45">
+                © 2025 ASAS Construction &amp; Consultancy. All rights reserved.
+            </p>
+
+            <div class="flex items-center gap-2 text-xs font-semibold text-blue-100/50">
+                <span>Designed with</span>
+                <i class="fas fa-heart text-[#F26522]"></i>
+                <span>for better living.</span>
+            </div>
+
+            <a href="#home"
+               class="flex items-center gap-2 text-xs font-bold text-blue-100/60 transition hover:text-[#F26522]">
+                Back to Top
+                <i class="fas fa-arrow-up"></i>
+            </a>
+
+        </div>
+
+    </div>
+</footer>
+<!-- ======= END FOOTER ======= -->
+
+
+  <!-- ======= MOBILE NAV SCRIPT ======= -->
+  <script>
+    (function () {
+      const menuButton = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (!menuButton || !menu) return;
+
+      menuButton.addEventListener('click', function () {
+        const opening = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        menuButton.setAttribute('aria-expanded', String(opening));
+        menuButton.innerHTML = opening ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+      });
+
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menu.classList.add('hidden');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+    })();
+  </script>
 
   <script>
     const API_BASE_URL = 'http://127.0.0.1:5000';
@@ -117,7 +412,8 @@
     const mainImage = document.getElementById('mainImage');
     const thumbnails = document.getElementById('imageThumbnails');
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const yearElement = document.getElementById('year');
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
 
     function getImageUrl(imagePath) {
       if (!imagePath) return '';
@@ -163,7 +459,7 @@
         document.getElementById('description').textContent = project.description || 'Project description is not available.';
         document.getElementById('statusBadge').textContent = status;
         document.getElementById('statusBadge').className = 'absolute right-4 top-4 rounded-full px-4 py-2 text-xs font-bold ' +
-          (status === 'Completed' ? 'bg-green-500 text-white' : status === 'Upcoming' ? 'bg-blue-500 text-white' : 'bg-yellow-300 text-yellow-900');
+          (String(status).toLowerCase() === 'completed' ? 'bg-green-500 text-white' : String(status).toLowerCase() === 'upcoming' ? 'bg-blue-500 text-white' : 'bg-amber-300 text-amber-950');
         document.getElementById('infoTitle').textContent = title;
         document.getElementById('infoCategory').textContent = project.category || 'Not specified';
         document.getElementById('infoStatus').textContent = status;
@@ -179,12 +475,12 @@
           imageUrls.forEach((url, index) => {
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = `thumb overflow-hidden rounded-lg border border-gray-200 ${index === 0 ? 'active' : ''}`;
+            button.className = `thumb overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition ${index === 0 ? 'active' : ''}`;
             button.setAttribute('aria-label', `View project image ${index + 1}`);
             const img = document.createElement('img');
             img.src = url;
             img.alt = `${title} image ${index + 1}`;
-            img.className = 'h-16 w-full object-cover sm:h-20';
+            img.className = 'h-20 w-full object-cover sm:h-24';
             img.onerror = () => button.classList.add('hidden');
             button.appendChild(img);
             button.addEventListener('click', () => selectImage(url, img.alt, button));
@@ -208,6 +504,7 @@
 
     loadProject();
   </script>
+
   <script src="page-animations.js"></script>
 </body>
 </html>
